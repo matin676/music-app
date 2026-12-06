@@ -1,18 +1,26 @@
 /**
  * Album Routes
  *
- * PUBLIC: GET /getall, GET /getone/:id
- * ADMIN ONLY: POST /save, PUT /update/:id, DELETE /delete/:id
+ * Thin routing layer for album operations.
  */
 const router = require("express").Router();
-const Album = require("../models/album");
-const Song = require("../models/song");
-const ApiResponse = require("../src/utils/apiResponse");
+
 const {
   authenticate,
   requireAdmin,
   asyncHandler,
+  writeLimiter,
+  validateBody,
+  validateParams,
 } = require("../src/middleware");
+const {
+  idParamSchema,
+  createAlbumSchema,
+  updateAlbumSchema,
+} = require("../src/schemas");
+const { cacheMiddleware, TTL } = require("../src/utils/cache");
+
+const albumController = require("../src/controllers/album.controller");
 
 /**
  * @route   POST /api/albums/save
@@ -23,18 +31,9 @@ router.post(
   "/save",
   authenticate,
   requireAdmin,
-  asyncHandler(async (req, res) => {
-    const { name, imageURL } = req.body;
-
-    if (!name) {
-      return ApiResponse.validationError(res, null, "Album name is required");
-    }
-
-    const newAlbum = new Album({ name, imageURL });
-    const savedAlbum = await newAlbum.save();
-
-    return ApiResponse.created(res, savedAlbum, "Album created successfully");
-  }),
+  writeLimiter,
+  validateBody(createAlbumSchema),
+  asyncHandler(albumController.create),
 );
 
 /**
@@ -44,15 +43,9 @@ router.post(
  */
 router.get(
   "/getone/:id",
-  asyncHandler(async (req, res) => {
-    const album = await Album.findById(req.params.id).lean();
-
-    if (!album) {
-      return ApiResponse.notFound(res, "Album not found");
-    }
-
-    return ApiResponse.success(res, album, "Album retrieved successfully");
-  }),
+  validateParams(idParamSchema),
+  cacheMiddleware(TTL.MEDIUM),
+  asyncHandler(albumController.getOne),
 );
 
 /**
@@ -62,10 +55,8 @@ router.get(
  */
 router.get(
   "/getall",
-  asyncHandler(async (req, res) => {
-    const albums = await Album.find().sort({ createdAt: -1 }).lean();
-    return ApiResponse.success(res, albums, "Albums retrieved successfully");
-  }),
+  cacheMiddleware(TTL.MEDIUM),
+  asyncHandler(albumController.getAll),
 );
 
 /**
@@ -73,36 +64,17 @@ router.get(
  * @desc    Update an album (Admin only) - Also updates album name in all songs
  * @access  Private/Admin
  */
-router.put(
-  "/update/:id",
+const updateAlbumMiddlewares = [
   authenticate,
   requireAdmin,
-  asyncHandler(async (req, res) => {
-    const { name, imageURL } = req.body;
+  writeLimiter,
+  validateParams(idParamSchema),
+  validateBody(updateAlbumSchema),
+  asyncHandler(albumController.update),
+];
 
-    // Get old album to check for name change
-    const oldAlbum = await Album.findById(req.params.id);
-    if (!oldAlbum) {
-      return ApiResponse.notFound(res, "Album not found");
-    }
-
-    const oldName = oldAlbum.name;
-
-    // Update the album
-    const album = await Album.findByIdAndUpdate(
-      req.params.id,
-      { name, imageURL },
-      { new: true, runValidators: true },
-    );
-
-    // If name changed, update all songs referencing this album
-    if (name && oldName !== name) {
-      await Song.updateMany({ album: oldName }, { $set: { album: name } });
-    }
-
-    return ApiResponse.success(res, album, "Album updated successfully");
-  }),
-);
+router.put("/update/:id", ...updateAlbumMiddlewares);
+router.patch("/update/:id", ...updateAlbumMiddlewares);
 
 /**
  * @route   DELETE /api/albums/delete/:id
@@ -113,15 +85,9 @@ router.delete(
   "/delete/:id",
   authenticate,
   requireAdmin,
-  asyncHandler(async (req, res) => {
-    const result = await Album.findByIdAndDelete(req.params.id);
-
-    if (!result) {
-      return ApiResponse.notFound(res, "Album not found");
-    }
-
-    return ApiResponse.success(res, null, "Album deleted successfully");
-  }),
+  writeLimiter,
+  validateParams(idParamSchema),
+  asyncHandler(albumController.delete),
 );
 
 module.exports = router;

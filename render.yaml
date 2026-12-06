@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: apna-player-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Automatically configured production defaults
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: REQUEST_BODY_LIMIT
+        value: 512kb
+      - key: REQUIRE_EMAIL_VERIFIED
+        value: "true"
+      # Matches netlify.toml VITE_PAYLOAD_ENCRYPTION_ENABLED & VITE_REQUEST_SIGNING_ENABLED automatically.
+      - key: PAYLOAD_ENCRYPTION_ENABLED
+        value: "true"
+      - key: PAYLOAD_ENCRYPTION_KEY_ID
+        value: v1
+      - key: REQUEST_SIGNING_ENABLED
+        value: "true"
+      - key: REQUEST_SIGNING_WINDOW_SEC
+        value: "60"
+      # Secrets & deployment-specific credentials (prompted by Render Blueprint on setup)
+      - key: DB_STRING
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      # Must match Netlify VITE_PAYLOAD_ENCRYPTION_KEY and VITE_REQUEST_SIGNING_SECRET
+      - key: PAYLOAD_ENCRYPTION_KEY
+        sync: false
+      - key: REQUEST_SIGNING_SECRET
+        sync: false

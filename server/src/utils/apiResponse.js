@@ -60,6 +60,16 @@ class ApiResponse {
   }
 
   /**
+   * Send a bad request response (400)
+   * @param {import('express').Response} res
+   * @param {string} message - Bad request message
+   * @param {any} errors - Additional error details
+   */
+  static badRequest(res, message = "Bad request", errors = null) {
+    return this.error(res, message, 400, errors);
+  }
+
+  /**
    * Send a not found response (404)
    * @param {import('express').Response} res
    * @param {string} message - Not found message

@@ -4,13 +4,42 @@
 import apiClient from "./client";
 
 export const playlistsApi = {
-  getAll: async () => {
-    const response = await apiClient.get("/api/playlists/getall");
+  getAll: async (config = {}) => {
+    const response = await apiClient.get("/api/playlists/getall", config);
     return response.data;
   },
 
-  getOne: async (id) => {
-    const response = await apiClient.get(`/api/playlists/getplaylist/${id}`);
+  getPublic: async (params = {}, config = {}) => {
+    const response = await apiClient.get("/api/playlists/public", {
+      ...config,
+      params,
+    });
+    return response.data;
+  },
+
+  getOne: async (id, config = {}) => {
+    const response = await apiClient.get(
+      `/api/playlists/getplaylist/${id}`,
+      config,
+    );
+    return response.data;
+  },
+
+  getByShareId: async (shareId, config = {}) => {
+    const response = await apiClient.get(
+      `/api/playlists/share/${shareId}`,
+      config,
+    );
+    return response.data;
+  },
+
+  generateShareLink: async (id) => {
+    const response = await apiClient.post(`/api/playlists/${id}/share`, {});
+    return response.data;
+  },
+
+  revokeShareLink: async (id) => {
+    const response = await apiClient.delete(`/api/playlists/${id}/share`);
     return response.data;
   },
 

@@ -4,13 +4,16 @@
 import apiClient from "./client";
 
 export const albumsApi = {
-  getAll: async () => {
-    const response = await apiClient.get("/api/albums/getall");
+  getAll: async (params = {}, config = {}) => {
+    const response = await apiClient.get("/api/albums/getall", {
+      ...config,
+      params,
+    });
     return response.data;
   },
 
-  getOne: async (id) => {
-    const response = await apiClient.get(`/api/albums/getone/${id}`);
+  getOne: async (id, config = {}) => {
+    const response = await apiClient.get(`/api/albums/getone/${id}`, config);
     return response.data;
   },
 

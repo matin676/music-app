@@ -1,54 +1,63 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#6366F1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#f59e0b" />
 
     <!-- Primary Meta Tags -->
-    <title>MusicApp - Stream Your Favorite Music</title>
+    <title>Apna Player — Studio-Grade Music Streaming</title>
     <meta
       name="description"
-      content="A music player web app built on the MERN stack with Firebase authentication. Enjoy seamless playback, manage playlists, upload songs, and explore a vast music library."
+      content="Stream curated tracks, explore multi-artist collaborations, craft custom playlists, and listen uninterrupted on Apna Player."
     />
     <meta
       name="keywords"
-      content="Music player, Web app, musicapp, MusicApp, playback, music library, personalized streaming, seamless listening experience, playlists, online music player"
+      content="Apna Player, music streaming, playlists, artists, albums, online music player"
     />
     <meta name="author" content="Matin Imam" />
 
     <!-- Open Graph / Facebook -->
+    <meta property="og:site_name" content="Apna Player" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="MusicApp - Stream Your Favorite Music" />
+    <meta
+      property="og:title"
+      content="Apna Player — Studio-Grade Music Streaming"
+    />
     <meta
       property="og:description"
-      content="A modern music streaming app with playlists, favourites, and seamless playback. Built with React, Node.js and Firebase."
+      content="Stream curated tracks, explore multi-artist collaborations, craft custom playlists, and listen uninterrupted on Apna Player."
     />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image" content="/logo512.png" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="MusicApp - Stream Your Favorite Music"
+      content="Apna Player — Studio-Grade Music Streaming"
     />
     <meta
       name="twitter:description"
-      content="A modern music streaming app with playlists, favourites, and seamless playback."
+      content="Stream curated tracks, explore multi-artist collaborations, craft custom playlists, and listen uninterrupted on Apna Player."
     />
-    <meta name="twitter:image" content="/og-image.png" />
+    <meta name="twitter:image" content="/logo512.png" />
 
-    <!-- Performance hints -->
+    <!-- Preconnect Hints -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Google Fonts: Righteous (headings) + Poppins (body) -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Righteous&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+
+    <!-- Intentional Display, UI & Monospace Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.json" />
   </head>
-  <body>
+  <body class="bg-background-dark text-white overflow-hidden">
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/index.jsx"></script>

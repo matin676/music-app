@@ -1,63 +1,71 @@
 # Dependencies
 node_modules/
+client/node_modules/
+server/node_modules/
 .pnp
-.pnp.js
+.pnp.*
 
 # Build outputs
 dist/
 build/
+client/dist/
+client/dev-dist/
+server/dist/
 .next/
 out/
 
-# Testing
+# Testing & coverage
 coverage/
+client/coverage/
+server/coverage/
 
-# Environment variables
+# Environment variables (keep .env.example tracked)
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
+client/.env
+client/.env.*
+!client/.env.example
+server/.env
+server/.env.*
+!server/.env.example
+
+# Secrets & service account keys
+**/serviceAccountKey*.json
+*firebase-adminsdk*.json
 
 # Logs
 logs/
+server/logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# OS files
+# OS artifacts
 .DS_Store
 Thumbs.db
+desktop.ini
 *.swp
 *.swo
 *~
 
-# IDE
+# Editors & IDEs
 .idea/
 .vscode/
 *.sublime-project
 *.sublime-workspace
 
-# Debug
-*.log
-.pnpm-debug.log*
-
-# Firebase
+# Caches & temporary files
+.cache/
+.vite/
+*.local
 .firebase/
 firebase-debug.log
 firestore-debug.log
 ui-debug.log
 database-debug.log
-
-# Misc
-*.local
-.cache/
-
-# Design system (generated)
 design-system/
-
-# Agent/AI skill files (local only)
 .agent/
 .shared/

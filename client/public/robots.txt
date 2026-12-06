@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /browse
+Disallow: /admin
+Disallow: /admin/
+Disallow: /userprofile
+Disallow: /library/
+Disallow: /onboarding/
+
+Sitemap: /sitemap.xml

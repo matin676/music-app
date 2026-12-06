@@ -3,15 +3,51 @@
  *
  * Centralized Axios instance with:
  * - Base URL configuration
- * - Request interceptor for auth tokens
- * - Response interceptor for error handling
- * - Standardized response parsing
+ * - Request interceptor for Firebase ID tokens, optional AES-256-GCM payload
+ *   encryption, and optional HMAC-SHA256 anti-replay signing headers
+ * - Response interceptor for payload decryption and normalized errors
  */
 import axios from "axios";
 import { getAuth } from "firebase/auth";
+import securityConfig from "../../config/security";
+import {
+  decryptJsonPayload,
+  encryptJsonPayload,
+  isEncryptedEnvelope,
+  signRequestHeaders,
+} from "../../utils/securityCrypto";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:4000";
+const rawApiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+if (import.meta.env.PROD && !rawApiBaseUrl) {
+  console.error(
+    "[Config Error] VITE_API_BASE_URL is not configured for production build.",
+  );
+}
+if (
+  import.meta.env.PROD &&
+  securityConfig.payloadEncryptionEnabled &&
+  !securityConfig.payloadEncryptionKey
+) {
+  console.error(
+    "[Config Error] VITE_PAYLOAD_ENCRYPTION_ENABLED is true, but VITE_PAYLOAD_ENCRYPTION_KEY is missing.",
+  );
+}
+if (
+  import.meta.env.PROD &&
+  securityConfig.requestSigningEnabled &&
+  securityConfig.requestSigningSecret.length < 32
+) {
+  console.error(
+    "[Config Error] VITE_REQUEST_SIGNING_ENABLED is true, but VITE_REQUEST_SIGNING_SECRET is missing or shorter than 32 characters.",
+  );
+}
+
+const API_BASE_URL = (rawApiBaseUrl || "http://localhost:4000").replace(
+  /\/+$/,
+  "",
+);
+
+const METHODS_WITH_BODY = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -22,20 +58,76 @@ const apiClient = axios.create({
 });
 
 /**
- * Request interceptor - Adds auth token to requests
+ * Resolves relative `/api/...?...` path+query matching Express `req.originalUrl`.
+ */
+const resolvePathWithQuery = (config) => {
+  const fullUri = apiClient.getUri(config);
+  try {
+    const parsed = new URL(fullUri, API_BASE_URL);
+    return `${parsed.pathname}${parsed.search}`;
+  } catch {
+    return config.url || "/";
+  }
+};
+
+/**
+ * Request interceptor - Adds Firebase ID token, optional payload encryption,
+ * and optional HMAC-SHA256 anti-replay signing headers.
  */
 apiClient.interceptors.request.use(
   async (config) => {
+    // 1. Attach verified Firebase ID token when signed in
     try {
       const auth = getAuth();
+      await auth.authStateReady();
       const user = auth.currentUser;
-
-      if (user) {
+      if (user && !config.headers?.Authorization) {
         const token = await user.getIdToken();
+        config.headers = config.headers || {};
         config.headers.Authorization = `Bearer ${token}`;
       }
-    } catch (error) {
+    } catch {
       // Silently continue without token if auth fails
+    }
+
+    const method = (config.method || "GET").toUpperCase();
+    const isMultipart =
+      typeof FormData !== "undefined" && config.data instanceof FormData;
+
+    // 2. Serialize body cleanly so encryption & HMAC signature operate on exact wire bytes
+    let wireBodyText = "";
+    if (!isMultipart && METHODS_WITH_BODY.has(method) && config.data !== undefined) {
+      if (securityConfig.payloadEncryptionEnabled) {
+        const payloadObj =
+          typeof config.data === "string" ? JSON.parse(config.data) : config.data;
+        const envelope = await encryptJsonPayload(payloadObj, securityConfig);
+        wireBodyText = JSON.stringify(envelope);
+        config.data = wireBodyText;
+        config.headers = config.headers || {};
+        config.headers["X-Payload-Encrypted"] = "1";
+      } else {
+        wireBodyText =
+          typeof config.data === "string"
+            ? config.data
+            : JSON.stringify(config.data);
+        config.data = wireBodyText;
+      }
+    }
+
+    // 3. Attach anti-replay HMAC signature headers when enabled
+    if (securityConfig.requestSigningEnabled) {
+      const pathWithQuery = resolvePathWithQuery(config);
+      const sigHeaders = await signRequestHeaders({
+        method,
+        pathWithQuery,
+        bodyText: wireBodyText,
+        isMultipart,
+        signingSecret: securityConfig.requestSigningSecret,
+      });
+      config.headers = {
+        ...config.headers,
+        ...sigHeaders,
+      };
     }
 
     return config;
@@ -44,15 +136,28 @@ apiClient.interceptors.request.use(
 );
 
 /**
- * Response interceptor - Handles errors and normalizes responses
+ * Decrypts response payloads transparently if encrypted by server.
+ */
+const maybeDecryptPayload = async (data) => {
+  if (!isEncryptedEnvelope(data)) return data;
+  if (!securityConfig.payloadEncryptionKey) {
+    throw new Error("Encrypted response received without VITE_PAYLOAD_ENCRYPTION_KEY");
+  }
+  return decryptJsonPayload(data, securityConfig);
+};
+
+/**
+ * Response interceptor - Decrypts payloads and normalizes responses/errors
  */
 apiClient.interceptors.response.use(
-  (response) => {
-    // Return the data directly (already standardized from server)
-    return response.data;
+  async (response) => {
+    return maybeDecryptPayload(response.data);
   },
-  (error) => {
-    // Create standardized error object
+  async (error) => {
+    if (axios.isCancel(error) || error?.code === "ERR_CANCELED") {
+      return Promise.reject(error);
+    }
+
     const errorResponse = {
       success: false,
       message: "An unexpected error occurred",
@@ -61,16 +166,19 @@ apiClient.interceptors.response.use(
     };
 
     if (error.response) {
-      // Server responded with an error
-      errorResponse.message = error.response.data?.message || error.message;
+      let payload = error.response.data;
+      try {
+        payload = await maybeDecryptPayload(payload);
+      } catch {
+        // Keep original payload if decryption fails on error response
+      }
+      errorResponse.message = payload?.message || error.message;
       errorResponse.status = error.response.status;
-      errorResponse.data = error.response.data;
+      errorResponse.data = payload;
     } else if (error.request) {
-      // Request made but no response
       errorResponse.message = "No response from server. Check your connection.";
       errorResponse.status = 0;
     } else {
-      // Request setup error
       errorResponse.message = error.message;
     }
 

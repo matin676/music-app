@@ -1,97 +1,146 @@
-import { useEffect, Suspense, lazy } from "react";
+import { Suspense } from "react";
 import { Route, Routes, Navigate } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 
-import { Loader } from "./components";
-import { ErrorBoundary } from "./shared/components";
-import { useStateValue } from "./context/StateProvider";
-import { actionType } from "./context/reducer";
-import "./App.css";
-
-// Lazy Loaded Components
-const Home = lazy(() => import("./components/Home/Home"));
-const Login = lazy(() => import("./components/Auth/Login"));
-const Dashboard = lazy(() => import("./components/Dashboard/Dashboard"));
-const UserProfile = lazy(() => import("./components/Profile/UserProfile"));
-const EditProfile = lazy(() => import("./components/Profile/EditProfile"));
-const Favourite = lazy(() => import("./components/Profile/Favourite"));
-const Library = lazy(() => import("./components/Library/Library"));
-const AddNewPlaylist = lazy(
-  () => import("./components/Library/AddNewPlaylist"),
-);
-const PlaylistSongs = lazy(() => import("./components/Library/PlaylistSongs"));
-
-// Using the polished react-h5-audio-player based MusicPlayer
-const MusicPlayer = lazy(() => import("./components/Player/MusicPlayer"));
-
-import { useAuth } from "./hooks/useAuth";
-import { useData } from "./hooks/useData";
+import { Pages } from "@/app/routes";
+import { ShellLayout, Loader, ErrorBoundary } from "@/modules/shared";
+import { ProtectedRoute, useAuth } from "@/modules/auth";
+import { AudioController } from "@/modules/playback";
 
 function App() {
-  const { isLoading, setAuth } = useAuth();
-  const { fetchSongs } = useData();
-  const [{ user, allSongs, songIndex, isSongPlaying }, dispatch] =
-    useStateValue();
-
-  useEffect(() => {
-    fetchSongs();
-
-    // Global favourites sync from user object
-    if (user?.user?.favourites) {
-      dispatch({
-        type: actionType.SET_FAVOURITES,
-        favourites: user.user.favourites,
-      });
-    }
-  }, [user, dispatch, fetchSongs]);
+  // Runs non-blocking background Firebase session verification
+  useAuth();
 
   return (
-    <AnimatePresence mode="wait">
-      <div className="h-auto w-full min-h-screen flex flex-col bg-primary">
-        {isLoading && (
-          <div className="fixed inset-0 bg-loaderOverlay backdrop-blur-sm z-50 flex items-center justify-center">
-            <Loader />
-          </div>
-        )}
+    <MotionConfig reducedMotion="user">
+      <AnimatePresence mode="wait">
+        <div className="app-container">
+          <AudioController />
 
-        <ErrorBoundary message="Something went wrong loading this page.">
-          <Suspense
-            fallback={
-              <div className="h-screen w-full flex items-center justify-center bg-primary">
-                <Loader />
-              </div>
-            }
-          >
-            <Routes>
-              <Route path="/login" element={<Login setAuth={setAuth} />} />
-              <Route path="/home/*" element={<Home />} />
-              <Route path="/dashboard/*" element={<Dashboard />} />
-              <Route path="/userprofile/*" element={<UserProfile />} />
-              <Route
-                path="/userprofile/editprofile/*"
-                element={<EditProfile />}
-              />
-              <Route path="/favourite" element={<Favourite />} />
-              <Route path="/library" element={<Library />} />
-              <Route path="/library/newPlaylist" element={<AddNewPlaylist />} />
-              <Route
-                path="/library/playlistSongs/:id"
-                element={<PlaylistSongs />}
-              />
-              {/* Catch-all redirect to home */}
-              <Route path="/" element={<Navigate to="/home" />} />
-              <Route path="*" element={<Navigate to="/home" />} />
-            </Routes>
-          </Suspense>
-        </ErrorBoundary>
+          <ErrorBoundary message="Something went wrong loading this page.">
+            <Suspense
+              fallback={
+                <div className="h-screen w-full flex items-center justify-center bg-[#09090d]">
+                  <Loader />
+                </div>
+              }
+            >
+              <Routes>
+                <Route path="/welcome" element={<Pages.WelcomeScreen />} />
+                <Route path="/player" element={<Pages.ExpandedPlayer />} />
 
-        {isSongPlaying && (
-          <Suspense fallback={<Loader />}>
-            <MusicPlayer />
-          </Suspense>
-        )}
-      </div>
-    </AnimatePresence>
+                {/* Main Studio Shell */}
+                <Route element={<ShellLayout />}>
+                  <Route path="/" element={<Pages.ListenPage />} />
+                  <Route path="/home" element={<Navigate to="/" replace />} />
+                  <Route path="/browse" element={<Pages.BrowsePage />} />
+                  <Route
+                    path="/explore"
+                    element={<Navigate to="/browse" replace />}
+                  />
+                  <Route path="/artist/:id" element={<Pages.ArtistProfile />} />
+                  <Route path="/album/:id" element={<Pages.AlbumView />} />
+                  <Route
+                    path="/playlist/share/:shareId"
+                    element={<Pages.PlaylistSongs isShared />}
+                  />
+
+                  <Route element={<ProtectedRoute />}>
+                    <Route
+                      path="/library"
+                      element={<Navigate to="/userprofile" replace />}
+                    />
+                    <Route
+                      path="/playlist/:id"
+                      element={<Pages.PlaylistSongs />}
+                    />
+                    <Route
+                      path="/library/playlistSongs/:id"
+                      element={<Navigate to="/playlist/:id" replace />}
+                    />
+                    <Route
+                      path="/library/newPlaylist"
+                      element={<Pages.AddNewPlaylist />}
+                    />
+                    <Route
+                      path="/userprofile"
+                      element={<Pages.UserProfile />}
+                    />
+                    <Route
+                      path="/userprofile/editprofile"
+                      element={<Pages.EditProfile />}
+                    />
+                    <Route
+                      path="/onboarding/genres"
+                      element={<Pages.GenreSelection />}
+                    />
+                    <Route
+                      path="/onboarding/artists"
+                      element={<Pages.ArtistSelection />}
+                    />
+                    <Route
+                      path="/welcome-back"
+                      element={<Pages.WelcomeBack />}
+                    />
+                  </Route>
+                </Route>
+
+                {/* Admin Studio */}
+                <Route element={<ProtectedRoute adminOnly />}>
+                  <Route
+                    path="/admin"
+                    element={
+                      <ErrorBoundary message="Something went wrong in the admin studio.">
+                        <Pages.AdminLayout />
+                      </ErrorBoundary>
+                    }
+                  >
+                    <Route index element={<Pages.AdminDashboard />} />
+                    <Route
+                      path="analytics"
+                      element={<Pages.AdminDashboard />}
+                    />
+                    <Route path="users" element={<Pages.DashboardUsers />} />
+                    <Route path="songs" element={<Pages.DashboardSongs />} />
+                    <Route
+                      path="songs/upload"
+                      element={<Pages.SongUploadForm />}
+                    />
+                    <Route
+                      path="artists"
+                      element={<Pages.DashboardArtists />}
+                    />
+                    <Route
+                      path="artists/new"
+                      element={<Pages.DashboardNewArtist />}
+                    />
+                    <Route path="albums" element={<Pages.DashboardAlbums />} />
+                    <Route
+                      path="albums/:id"
+                      element={<Pages.AdminAlbumDetails />}
+                    />
+                    <Route
+                      path="albums/new"
+                      element={<Pages.DashboardNewAlbum />}
+                    />
+                    <Route
+                      path="promotions"
+                      element={<Pages.AdminPromotions />}
+                    />
+                  </Route>
+                </Route>
+                <Route
+                  path="/dashboard/*"
+                  element={<Navigate to="/admin" replace />}
+                />
+
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
+        </div>
+      </AnimatePresence>
+    </MotionConfig>
   );
 }
 

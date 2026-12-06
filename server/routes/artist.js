@@ -1,18 +1,26 @@
 /**
  * Artist Routes
  *
- * PUBLIC: GET /getall, GET /getone/:id
- * ADMIN ONLY: POST /save, PUT /update/:id, DELETE /delete/:id
+ * Thin routing layer for artist operations.
  */
 const router = require("express").Router();
-const Artist = require("../models/artist");
-const Song = require("../models/song");
-const ApiResponse = require("../src/utils/apiResponse");
+
 const {
   authenticate,
   requireAdmin,
   asyncHandler,
+  writeLimiter,
+  validateBody,
+  validateParams,
 } = require("../src/middleware");
+const {
+  idParamSchema,
+  createArtistSchema,
+  updateArtistSchema,
+} = require("../src/schemas");
+const { cacheMiddleware, TTL } = require("../src/utils/cache");
+
+const artistController = require("../src/controllers/artist.controller");
 
 /**
  * @route   POST /api/artists/save
@@ -23,18 +31,9 @@ router.post(
   "/save",
   authenticate,
   requireAdmin,
-  asyncHandler(async (req, res) => {
-    const { name, imageURL, twitter, instagram } = req.body;
-
-    if (!name) {
-      return ApiResponse.validationError(res, null, "Artist name is required");
-    }
-
-    const newArtist = new Artist({ name, imageURL, twitter, instagram });
-    const savedArtist = await newArtist.save();
-
-    return ApiResponse.created(res, savedArtist, "Artist created successfully");
-  }),
+  writeLimiter,
+  validateBody(createArtistSchema),
+  asyncHandler(artistController.create),
 );
 
 /**
@@ -44,15 +43,9 @@ router.post(
  */
 router.get(
   "/getone/:id",
-  asyncHandler(async (req, res) => {
-    const artist = await Artist.findById(req.params.id).lean();
-
-    if (!artist) {
-      return ApiResponse.notFound(res, "Artist not found");
-    }
-
-    return ApiResponse.success(res, artist, "Artist retrieved successfully");
-  }),
+  validateParams(idParamSchema),
+  cacheMiddleware(TTL.MEDIUM),
+  asyncHandler(artistController.getOne),
 );
 
 /**
@@ -62,10 +55,8 @@ router.get(
  */
 router.get(
   "/getall",
-  asyncHandler(async (req, res) => {
-    const artists = await Artist.find().sort({ createdAt: -1 }).lean();
-    return ApiResponse.success(res, artists, "Artists retrieved successfully");
-  }),
+  cacheMiddleware(TTL.MEDIUM),
+  asyncHandler(artistController.getAll),
 );
 
 /**
@@ -73,40 +64,17 @@ router.get(
  * @desc    Update an artist (Admin only) - Also updates artist name in all songs
  * @access  Private/Admin
  */
-router.put(
-  "/update/:id",
+const updateArtistMiddlewares = [
   authenticate,
   requireAdmin,
-  asyncHandler(async (req, res) => {
-    const { name, imageURL, twitter, instagram } = req.body;
+  writeLimiter,
+  validateParams(idParamSchema),
+  validateBody(updateArtistSchema),
+  asyncHandler(artistController.update),
+];
 
-    // Get old artist to check for name change
-    const oldArtist = await Artist.findById(req.params.id);
-    if (!oldArtist) {
-      return ApiResponse.notFound(res, "Artist not found");
-    }
-
-    const oldName = oldArtist.name;
-
-    // Update the artist
-    const artist = await Artist.findByIdAndUpdate(
-      req.params.id,
-      { name, imageURL, twitter, instagram },
-      { new: true, runValidators: true },
-    );
-
-    // If name changed, update all songs referencing this artist
-    if (name && oldName !== name) {
-      await Song.updateMany(
-        { artist: oldName },
-        { $set: { "artist.$[elem]": name } },
-        { arrayFilters: [{ elem: oldName }] },
-      );
-    }
-
-    return ApiResponse.success(res, artist, "Artist updated successfully");
-  }),
-);
+router.put("/update/:id", ...updateArtistMiddlewares);
+router.patch("/update/:id", ...updateArtistMiddlewares);
 
 /**
  * @route   DELETE /api/artists/delete/:id
@@ -117,15 +85,9 @@ router.delete(
   "/delete/:id",
   authenticate,
   requireAdmin,
-  asyncHandler(async (req, res) => {
-    const result = await Artist.findByIdAndDelete(req.params.id);
-
-    if (!result) {
-      return ApiResponse.notFound(res, "Artist not found");
-    }
-
-    return ApiResponse.success(res, null, "Artist deleted successfully");
-  }),
+  writeLimiter,
+  validateParams(idParamSchema),
+  asyncHandler(artistController.delete),
 );
 
 module.exports = router;

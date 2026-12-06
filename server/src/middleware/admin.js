@@ -6,6 +6,7 @@
  * USAGE: router.delete("/song/:id", authenticate, requireAdmin, deleteHandler);
  */
 const User = require("../../models/user");
+const logger = require("../utils/logger");
 
 /**
  * Middleware to require admin role for protected admin-only routes
@@ -52,10 +53,11 @@ const requireAdmin = async (req, res, next) => {
     req.dbUser = dbUser;
     next();
   } catch (error) {
+    logger.error("Admin authorization check failed:", error);
     return res.status(500).json({
       success: false,
       message: "Authorization check failed",
-      error: error.message,
+      ...(process.env.NODE_ENV !== "production" && { error: error.message }),
       timestamp: new Date().toISOString(),
     });
   }

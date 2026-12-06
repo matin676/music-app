@@ -12,30 +12,69 @@ const UserSchema = mongoose.Schema(
     },
     imageURL: {
       type: String,
-      required: true,
+      default: "",
     },
     user_id: {
-      type: String,
+      type: String, // Firebase UID
       required: true,
+      unique: true,
     },
     email_verified: {
       type: Boolean,
-      required: true,
+      default: false,
     },
     role: {
       type: String,
-      required: true,
+      enum: ["member", "user", "admin", "artist"],
+      default: "member",
     },
     auth_time: {
       type: String,
-      required: true,
     },
-    favourites: {
-      type: [String],
-      default: [],
+    // Library
+    likedSongs: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "song",
+      },
+    ],
+    savedPlaylists: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "playlist",
+      },
+    ],
+    followedArtists: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "artist",
+      },
+    ],
+    // Activity
+    history: [
+      {
+        song: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "song",
+        },
+        playedAt: {
+          type: Date,
+          default: Date.now,
+        },
+      },
+    ],
+    // Settings
+    preferences: {
+      theme: { type: String, default: "dark" },
+      // Onboarding
+      genres: [{ type: String }],
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
+
+UserSchema.index({ email: 1 });
+UserSchema.index({ role: 1, createdAt: -1 });
+UserSchema.index({ followedArtists: 1 });
 
 module.exports = mongoose.model("user", UserSchema);

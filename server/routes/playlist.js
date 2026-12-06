@@ -1,13 +1,32 @@
 /**
- * Playlist Routes
+ * Playlist Routes (Refactored)
  *
- * All playlist operations require authentication
- * Users can only manage their own playlists
+ * Thin routing layer that delegates to controllers.
+ *
+ * PUBLIC: GET /public, GET /share/:shareId
+ * PRIVATE: All other operations
  */
 const router = require("express").Router();
-const Playlist = require("../models/playlist");
-const ApiResponse = require("../src/utils/apiResponse");
-const { authenticate, asyncHandler } = require("../src/middleware");
+
+// Middleware
+const {
+  authenticate,
+  requireRegisteredUser,
+  asyncHandler,
+  writeLimiter,
+  validateBody,
+  validateParams,
+} = require("../src/middleware");
+const {
+  idParamSchema,
+  createPlaylistSchema,
+  updatePlaylistSchema,
+  playlistSongSchema,
+} = require("../src/schemas");
+const { cacheMiddleware, TTL } = require("../src/utils/cache");
+
+// Controller
+const playlistController = require("../src/controllers/playlist.controller");
 
 /**
  * @route   POST /api/playlists/savePlaylist
@@ -17,34 +36,10 @@ const { authenticate, asyncHandler } = require("../src/middleware");
 router.post(
   "/savePlaylist",
   authenticate,
-  asyncHandler(async (req, res) => {
-    const { name, imageURL, songs = [] } = req.body;
-
-    if (!name) {
-      return ApiResponse.validationError(
-        res,
-        null,
-        "Playlist name is required",
-      );
-    }
-
-    const newPlaylist = new Playlist({
-      name,
-      imageURL,
-      songs: songs.map((songId) => ({
-        songId,
-        addedAt: Date.now(),
-      })),
-      user: req.user._id, // Associate with authenticated user's MongoDB _id
-    });
-
-    const savedPlaylist = await newPlaylist.save();
-    return ApiResponse.created(
-      res,
-      savedPlaylist,
-      "Playlist created successfully",
-    );
-  }),
+  requireRegisteredUser,
+  writeLimiter,
+  validateBody(createPlaylistSchema),
+  asyncHandler(playlistController.create),
 );
 
 /**
@@ -55,84 +50,83 @@ router.post(
 router.get(
   "/getall",
   authenticate,
-  asyncHandler(async (req, res) => {
-    // Only return playlists belonging to the authenticated user
-    const playlists = await Playlist.find({ user: req.user._id })
-      .sort({ createdAt: -1 })
-      .lean();
+  requireRegisteredUser,
+  cacheMiddleware(TTL.SHORT, (req) => `playlists:${req.user._id}`),
+  asyncHandler(playlistController.getAll),
+);
 
-    return ApiResponse.success(
-      res,
-      playlists,
-      "Playlists retrieved successfully",
-    );
-  }),
+/**
+ * @route   GET /api/playlists/public
+ * @desc    Get all public playlists (for discovery)
+ * @access  Public
+ */
+router.get(
+  "/public",
+  cacheMiddleware(TTL.MEDIUM),
+  asyncHandler(playlistController.getPublic),
 );
 
 /**
  * @route   GET /api/playlists/getplaylist/:id
  * @desc    Get a single playlist by ID
- * @access  Private (owner only)
+ * @access  Private (owner only or public)
  */
 router.get(
   "/getplaylist/:id",
   authenticate,
-  asyncHandler(async (req, res) => {
-    const playlist = await Playlist.findById(req.params.id).lean();
+  requireRegisteredUser,
+  validateParams(idParamSchema),
+  asyncHandler(playlistController.getById),
+);
 
-    if (!playlist) {
-      return ApiResponse.notFound(res, "Playlist not found");
-    }
+/**
+ * @route   GET /api/playlists/share/:shareId
+ * @desc    Get a playlist by its share link (public access)
+ * @access  Public
+ */
+router.get("/share/:shareId", asyncHandler(playlistController.getByShareId));
 
-    // Check ownership (use toString() to handle ObjectId vs String comparison)
-    if (playlist.user.toString() !== req.user._id.toString()) {
-      return ApiResponse.forbidden(res, "You can only view your own playlists");
-    }
+/**
+ * @route   POST /api/playlists/:id/share
+ * @desc    Generate or get share link for a playlist
+ * @access  Private (owner only)
+ */
+router.post(
+  "/:id/share",
+  authenticate,
+  requireRegisteredUser,
+  writeLimiter,
+  validateParams(idParamSchema),
+  asyncHandler(playlistController.generateShareLink),
+);
 
-    return ApiResponse.success(
-      res,
-      playlist,
-      "Playlist retrieved successfully",
-    );
-  }),
+/**
+ * @route   DELETE /api/playlists/:id/share
+ * @desc    Revoke share link for a playlist
+ * @access  Private (owner only)
+ */
+router.delete(
+  "/:id/share",
+  authenticate,
+  requireRegisteredUser,
+  writeLimiter,
+  validateParams(idParamSchema),
+  asyncHandler(playlistController.revokeShareLink),
 );
 
 /**
  * @route   PUT /api/playlists/update/:id
- * @desc    Update playlist name and image
+ * @desc    Update playlist name, image, and visibility
  * @access  Private (owner only)
  */
 router.put(
   "/update/:id",
   authenticate,
-  asyncHandler(async (req, res) => {
-    const { name, imageURL } = req.body;
-
-    const playlist = await Playlist.findById(req.params.id);
-    if (!playlist) {
-      return ApiResponse.notFound(res, "Playlist not found");
-    }
-
-    // Check ownership (use toString() to handle ObjectId vs String comparison)
-    if (playlist.user.toString() !== req.user._id.toString()) {
-      return ApiResponse.forbidden(
-        res,
-        "You can only update your own playlists",
-      );
-    }
-
-    const updatedPlaylist = await Playlist.findByIdAndUpdate(
-      req.params.id,
-      { name, imageURL },
-      { new: true },
-    );
-
-    return ApiResponse.success(
-      res,
-      updatedPlaylist,
-      "Playlist updated successfully",
-    );
-  }),
+  requireRegisteredUser,
+  writeLimiter,
+  validateParams(idParamSchema),
+  validateBody(updatePlaylistSchema),
+  asyncHandler(playlistController.update),
 );
 
 /**
@@ -143,37 +137,11 @@ router.put(
 router.put(
   "/update/:id/add",
   authenticate,
-  asyncHandler(async (req, res) => {
-    const { songId } = req.body;
-
-    if (!songId) {
-      return ApiResponse.validationError(res, null, "Song ID is required");
-    }
-
-    const playlist = await Playlist.findById(req.params.id);
-    if (!playlist) {
-      return ApiResponse.notFound(res, "Playlist not found");
-    }
-
-    // Check ownership (use toString() to handle ObjectId vs String comparison)
-    if (playlist.user.toString() !== req.user._id.toString()) {
-      return ApiResponse.forbidden(
-        res,
-        "You can only modify your own playlists",
-      );
-    }
-
-    // Check if song already exists
-    const songExists = playlist.songs.some((item) => item.songId === songId);
-    if (songExists) {
-      return ApiResponse.success(res, playlist, "Song already in playlist");
-    }
-
-    playlist.songs.push({ songId, addedAt: Date.now() });
-    const updatedPlaylist = await playlist.save();
-
-    return ApiResponse.success(res, updatedPlaylist, "Song added to playlist");
-  }),
+  requireRegisteredUser,
+  writeLimiter,
+  validateParams(idParamSchema),
+  validateBody(playlistSongSchema),
+  asyncHandler(playlistController.addSong),
 );
 
 /**
@@ -184,35 +152,11 @@ router.put(
 router.put(
   "/update/:id/remove",
   authenticate,
-  asyncHandler(async (req, res) => {
-    const { songId } = req.body;
-
-    if (!songId) {
-      return ApiResponse.validationError(res, null, "Song ID is required");
-    }
-
-    const playlist = await Playlist.findById(req.params.id);
-    if (!playlist) {
-      return ApiResponse.notFound(res, "Playlist not found");
-    }
-
-    // Check ownership (use toString() to handle ObjectId vs String comparison)
-    if (playlist.user.toString() !== req.user._id.toString()) {
-      return ApiResponse.forbidden(
-        res,
-        "You can only modify your own playlists",
-      );
-    }
-
-    playlist.songs = playlist.songs.filter((item) => item.songId !== songId);
-    const updatedPlaylist = await playlist.save();
-
-    return ApiResponse.success(
-      res,
-      updatedPlaylist,
-      "Song removed from playlist",
-    );
-  }),
+  requireRegisteredUser,
+  writeLimiter,
+  validateParams(idParamSchema),
+  validateBody(playlistSongSchema),
+  asyncHandler(playlistController.removeSong),
 );
 
 /**
@@ -223,25 +167,10 @@ router.put(
 router.delete(
   "/deleteplaylist/:id",
   authenticate,
-  asyncHandler(async (req, res) => {
-    const playlist = await Playlist.findById(req.params.id);
-
-    if (!playlist) {
-      return ApiResponse.notFound(res, "Playlist not found");
-    }
-
-    // Check ownership (use toString() to handle ObjectId vs String comparison)
-    if (playlist.user.toString() !== req.user._id.toString()) {
-      return ApiResponse.forbidden(
-        res,
-        "You can only delete your own playlists",
-      );
-    }
-
-    await Playlist.findByIdAndDelete(req.params.id);
-
-    return ApiResponse.success(res, null, "Playlist deleted successfully");
-  }),
+  requireRegisteredUser,
+  writeLimiter,
+  validateParams(idParamSchema),
+  asyncHandler(playlistController.delete),
 );
 
 module.exports = router;
