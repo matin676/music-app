@@ -46,7 +46,7 @@ musicapp/
 
 ### 1. Prerequisites
 
-- Node.js 20+
+- Node.js 22+ (`>=22.12.0`)
 - MongoDB Atlas or local MongoDB instance
 - Firebase project with Google Sign-In enabled
 - Cloudinary account
@@ -92,7 +92,7 @@ Configured via [`netlify.toml`](./netlify.toml):
 - **Base directory:** `client`
 - **Build command:** `npm run build`
 - **Publish directory:** `dist`
-- **Automatic build environment (`[build.environment]`):** `NODE_VERSION=20`, `VITE_PAYLOAD_ENCRYPTION_ENABLED=true`, `VITE_PAYLOAD_ENCRYPTION_KEY_ID=v1`, `VITE_REQUEST_SIGNING_ENABLED=true`, and `SECRETS_SCAN_OMIT_KEYS` covering `VITE_FIREBASE_*` and client payload/signing `VITE_*` variables.
+- **Automatic build environment (`[build.environment]`):** `NODE_VERSION=22`, `VITE_PAYLOAD_ENCRYPTION_ENABLED=true`, `VITE_PAYLOAD_ENCRYPTION_KEY_ID=v1`, `VITE_REQUEST_SIGNING_ENABLED=true`, and `SECRETS_SCAN_OMIT_KEYS` covering `VITE_FIREBASE_*` and client payload/signing `VITE_*` variables.
 - **Headers:** `Cross-Origin-Opener-Policy: same-origin-allow-popups` (required for Firebase Google OAuth popups), immutable asset caching, and non-cached service worker updates.
 - **Dashboard / CLI environment variables:** Set `VITE_API_BASE_URL` (your Render URL), `VITE_FIREBASE_*`, `VITE_PAYLOAD_ENCRYPTION_KEY`, and `VITE_REQUEST_SIGNING_SECRET` (matching Render) in Netlify Site Settings (or push your local file once with `netlify env:import client/.env` and override `VITE_API_BASE_URL` to your Render URL). Add your Netlify domain to Firebase Authentication → Settings → Authorized domains.
 
@@ -104,5 +104,5 @@ Configured via [`render.yaml`](./render.yaml):
 - **Build command:** `npm ci --omit=dev`
 - **Start command:** `npm start`
 - **Health check path:** `/api/health`
-- **Automatic Blueprint environment:** `NODE_ENV=production`, `PORT=4000`, `REQUEST_BODY_LIMIT=512kb`, `REQUIRE_EMAIL_VERIFIED=true`, `PAYLOAD_ENCRYPTION_ENABLED=true`, `PAYLOAD_ENCRYPTION_KEY_ID=v1`, `REQUEST_SIGNING_ENABLED=true`, `REQUEST_SIGNING_WINDOW_SEC=60`.
+- **Automatic Blueprint environment:** `NODE_VERSION=22.12.0`, `NODE_ENV=production`, `PORT=4000`, `REQUEST_BODY_LIMIT=512kb`, `REQUIRE_EMAIL_VERIFIED=true`, `PAYLOAD_ENCRYPTION_ENABLED=true`, `PAYLOAD_ENCRYPTION_KEY_ID=v1`, `REQUEST_SIGNING_ENABLED=true`, `REQUEST_SIGNING_WINDOW_SEC=60`.
 - **Prompted Blueprint secrets (`sync: false`):** `DB_STRING`, `ALLOWED_ORIGINS` (comma-separated Netlify production & wildcard preview URLs, e.g. `https://your-app.netlify.app,https://*--your-app.netlify.app`), `FIREBASE_PROJECT_ID`, `FIREBASE_SERVICE_ACCOUNT`, `CLOUDINARY_*`, `PAYLOAD_ENCRYPTION_KEY`, and `REQUEST_SIGNING_SECRET`.

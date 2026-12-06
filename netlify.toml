@@ -7,7 +7,7 @@
 # Also set these variables in Netlify UI (or via `netlify env:import client/.env`):
 #   VITE_API_BASE_URL, VITE_FIREBASE_*, VITE_PAYLOAD_ENCRYPTION_KEY, VITE_REQUEST_SIGNING_SECRET
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "22"
   VITE_PAYLOAD_ENCRYPTION_ENABLED = "true"
   VITE_PAYLOAD_ENCRYPTION_KEY_ID = "v1"
   VITE_REQUEST_SIGNING_ENABLED = "true"
