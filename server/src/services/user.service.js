@@ -330,6 +330,85 @@ class UserService {
   }
 
   /**
+   * Read cross-device playback continuity state for a user, hydrating currentSong
+   * and queue tracks in order.
+   */
+  async getPlaybackState(userId) {
+    const user = await User.findById(userId).select("playbackState role").lean();
+    if (!user) throw new Error("User not found");
+
+    const state = user.playbackState || {};
+    const rawQueueIds = Array.isArray(state.queue)
+      ? state.queue.map((id) => String(id))
+      : [];
+    const currentSongId = state.currentSong ? String(state.currentSong) : null;
+    const allIds = [...new Set([currentSongId, ...rawQueueIds].filter(Boolean))];
+
+    const hydratedSongs =
+      allIds.length > 0
+        ? await songService.getByIds(allIds, { includePrivate: user.role === "admin" })
+        : [];
+    const songMap = new Map(hydratedSongs.map((s) => [String(s._id), s]));
+
+    return {
+      currentSong: currentSongId ? songMap.get(currentSongId) || null : null,
+      queue: rawQueueIds.map((id) => songMap.get(id)).filter(Boolean),
+      positionSeconds: state.positionSeconds || 0,
+      isShuffling: Boolean(state.isShuffling),
+      repeatMode: state.repeatMode || "off",
+      deviceName: state.deviceName || "",
+      updatedAt: state.updatedAt || null,
+    };
+  }
+
+  /**
+   * Persist cross-device playback continuity state atomically.
+   */
+  async updatePlaybackState(
+    userId,
+    {
+      currentSongId = null,
+      queueIds = [],
+      positionSeconds = 0,
+      isShuffling = false,
+      repeatMode = "off",
+      deviceName = "",
+    },
+  ) {
+    const validQueue = (Array.isArray(queueIds) ? queueIds : [])
+      .filter((id) => mongoose.Types.ObjectId.isValid(id))
+      .map((id) => new mongoose.Types.ObjectId(id));
+
+    const validCurrent =
+      currentSongId && mongoose.Types.ObjectId.isValid(currentSongId)
+        ? new mongoose.Types.ObjectId(currentSongId)
+        : null;
+
+    const updated = await User.findByIdAndUpdate(
+      userId,
+      {
+        $set: {
+          playbackState: {
+            currentSong: validCurrent,
+            queue: validQueue,
+            positionSeconds: Math.max(0, Number(positionSeconds) || 0),
+            isShuffling: Boolean(isShuffling),
+            repeatMode,
+            deviceName: String(deviceName || "").slice(0, 80),
+            updatedAt: new Date(),
+          },
+        },
+      },
+      { returnDocument: "after" },
+    )
+      .select("playbackState")
+      .lean();
+
+    if (!updated) throw new Error("User not found");
+    return this.getPlaybackState(userId);
+  }
+
+  /**
    * Get user by ID
    * @param {string} userId
    */

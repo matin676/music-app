@@ -31,6 +31,12 @@ musicapp/
 │   ├── routes/              # REST endpoints (/api/discover, /songs, /artists, /albums, /playlists, /users, /recommendations, /admin, /upload, /health)
 │   ├── scripts/             # DB backfill, multi-artist/genre migration, stats reconciliation, security verification
 │   └── src/                 # Controllers, atomic Mongoose services, Zod schemas, middlewares, cache
+├── android/                 # Native Kotlin + Jetpack Compose Android app (Media3 ExoPlayer, Credential Manager)
+│   └── app/src/main/java/com/apnaplayer/music/
+│       ├── core/            # model, crypto (AES-GCM + HMAC), network, auth, data, playback, designsystem (Liquid Glass)
+│       ├── di/              # AppContainer manual dependency injection
+│       ├── feature/         # home, search, player, artist, album, library, manage (Admin studio)
+│       └── navigation/      # Floating nav capsule, docked MiniPlayer pill & Now Playing sheet
 ├── netlify.toml             # Netlify build, SPA fallback, COOP header, and asset caching rules
 └── render.yaml              # Render Node web service blueprint & /api/health probe
 ```
@@ -82,6 +88,24 @@ Useful frontend scripts:
 
 - `npm run build` — Build production bundle to `client/dist`
 - `npm run preview` — Preview production build locally
+
+### 4. Android (`./android`)
+
+1. Copy [`android/local.properties.example`](./android/local.properties.example) to `android/local.properties`, point `sdk.dir` to your Android SDK, and configure:
+   - `API_BASE_URL=http://10.0.2.2:4000` (Android emulator localhost) or your Render production URL (`https://...`)
+   - `PAYLOAD_ENCRYPTION_ENABLED` / `PAYLOAD_ENCRYPTION_KEY` / `PAYLOAD_ENCRYPTION_KEY_ID` (must match `./server`)
+   - `REQUEST_SIGNING_ENABLED` / `REQUEST_SIGNING_SECRET` (must match `./server` when enabled)
+   - `GOOGLE_WEB_CLIENT_ID` (Firebase Authentication → Google → Web client ID for Credential Manager)
+2. Register the Android app in **Firebase Console → Project Settings**:
+   - Package name: `com.apnaplayer.music`
+   - Add both **debug** and **release** **SHA-1** and **SHA-256** fingerprints (`./gradlew signingReport` inside `./android`).
+   - Download `google-services.json` into `android/app/google-services.json` (gitignored; see [`android/app/google-services.json.example`](./android/app/google-services.json.example)).
+3. Build debug APK:
+
+```bash
+cd android
+./gradlew assembleDebug
+```
 
 ## Deployment
 

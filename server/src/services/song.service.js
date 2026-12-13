@@ -153,6 +153,34 @@ class SongService {
   }
 
   /**
+   * Hydrate an ordered list of song ObjectIds in a single query.
+   * Preserves requested order and filters private tracks for non-admin callers.
+   */
+  async getByIds(ids = [], { includePrivate = false } = {}) {
+    const validIds = [
+      ...new Set(
+        (Array.isArray(ids) ? ids : [])
+          .map((id) => String(id || "").trim())
+          .filter((id) => mongoose.Types.ObjectId.isValid(id)),
+      ),
+    ];
+    if (validIds.length === 0) return [];
+
+    const query = {
+      _id: { $in: validIds.map((id) => new mongoose.Types.ObjectId(id)) },
+      ...(!includePrivate && { isPublic: true }),
+    };
+
+    const songs = await Song.find(query).select(SONG_PROJECTION).lean();
+    const hydrated = await this.hydrateSongs(songs);
+    const map = new Map(hydrated.map((s) => [String(s._id), s]));
+
+    return ids
+      .map((id) => map.get(String(id)))
+      .filter(Boolean);
+  }
+
+  /**
    * Get all songs with filters, search, sort, and pagination
    * @param {Object} options - Query options
    * @returns {Promise<{data: Array, pagination: Object}>}

@@ -23,6 +23,7 @@ const {
   idParamSchema,
   createSongSchema,
   updateSongSchema,
+  hydrateSongsSchema,
 } = require("../src/schemas");
 const { cacheMiddleware, TTL } = require("../src/utils/cache");
 
@@ -55,6 +56,18 @@ router.get(
       `route:${req.originalUrl}:role=${req.user?.role === "admin" ? "admin" : "public"}`,
   ),
   asyncHandler(songController.getAll),
+);
+
+/**
+ * @route   POST /api/songs/hydrate
+ * @desc    Hydrate an ordered batch of song IDs (queue/offline resume for mobile)
+ * @access  Public (private songs require Admin)
+ */
+router.post(
+  "/hydrate",
+  optionalAuth,
+  validateBody(hydrateSongsSchema),
+  asyncHandler(songController.hydrateByIds),
 );
 
 /**

@@ -257,6 +257,25 @@ const clearHistory = async (req, res) => {
   return ApiResponse.success(res, null, "Play history cleared");
 };
 
+const getPlaybackState = async (req, res) => {
+  if (req.params.userId !== req.user._id) {
+    return ApiResponse.forbidden(res, "You can only access your own playback state");
+  }
+  const playbackState = await userService.getPlaybackState(req.params.userId);
+  return ApiResponse.success(res, playbackState, "Playback state retrieved");
+};
+
+const updatePlaybackState = async (req, res) => {
+  if (req.params.userId !== req.user._id) {
+    return ApiResponse.forbidden(res, "You can only update your own playback state");
+  }
+  const playbackState = await userService.updatePlaybackState(
+    req.params.userId,
+    req.body,
+  );
+  return ApiResponse.success(res, playbackState, "Playback state synced");
+};
+
 module.exports = {
   syncSession,
   login: syncSession,
@@ -269,4 +288,6 @@ module.exports = {
   toggleFavouriteArtist,
   getHistory,
   clearHistory,
+  getPlaybackState,
+  updatePlaybackState,
 };

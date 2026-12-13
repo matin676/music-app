@@ -6,6 +6,16 @@ const getFeed = async (_req, res) => {
   return ApiResponse.success(res, feed, "Discover feed retrieved successfully");
 };
 
+const getBootstrap = async (req, res) => {
+  const bootstrap = await discoverService.getMobileBootstrap(req.user);
+  return ApiResponse.success(
+    res,
+    bootstrap,
+    "Mobile bootstrap feed retrieved successfully",
+  );
+};
+
 module.exports = {
   getFeed,
+  getBootstrap,
 };

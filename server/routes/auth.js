@@ -23,6 +23,7 @@ const {
   updateProfileSchema,
   updateRoleSchema,
   toggleFavouriteSchema,
+  playbackSyncSchema,
 } = require("../src/schemas");
 const { cacheMiddleware, TTL } = require("../src/utils/cache");
 
@@ -158,6 +159,32 @@ router.get(
   validateParams(userIdParamSchema),
   cacheMiddleware(TTL.SHORT),
   asyncHandler(userController.getFavouriteArtists),
+);
+
+/**
+ * @route   GET /api/users/:userId/playback
+ * @desc    Get user's cross-device playback resume state
+ * @access  Private (owner only)
+ */
+router.get(
+  "/:userId/playback",
+  authenticate,
+  validateParams(userIdParamSchema),
+  asyncHandler(userController.getPlaybackState),
+);
+
+/**
+ * @route   PUT /api/users/:userId/playback
+ * @desc    Sync user's cross-device playback resume state
+ * @access  Private (owner only)
+ */
+router.put(
+  "/:userId/playback",
+  authenticate,
+  writeLimiter,
+  validateParams(userIdParamSchema),
+  validateBody(playbackSyncSchema),
+  asyncHandler(userController.updatePlaybackState),
 );
 
 module.exports = router;

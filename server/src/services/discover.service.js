@@ -8,6 +8,9 @@ const songService = require("./song.service");
 const artistService = require("./artist.service");
 const albumService = require("./album.service");
 const playlistService = require("./playlist.service");
+const recommendationService = require("./recommendation.service");
+const userService = require("./user.service");
+const User = require("../../models/user");
 
 class DiscoverService {
   async getHomeFeed() {
@@ -43,6 +46,48 @@ class DiscoverService {
       albums,
       publicPlaylists,
       moods: Array.isArray(moods) ? moods : [],
+    };
+  }
+
+  /**
+   * Consolidated mobile bootstrap feed: returns public discovery sections plus,
+   * when authenticated, the user's profile, playlists, personalized recommendations,
+   * recently played tracks, and cross-device playback resume state in one round-trip.
+   */
+  async getMobileBootstrap(authUser) {
+    const publicFeed = await this.getHomeFeed();
+    const userId = authUser?._id;
+
+    if (!userId) {
+      return {
+        ...publicFeed,
+        user: null,
+        playlists: [],
+        recommendations: null,
+        recentlyPlayed: [],
+        playbackState: null,
+      };
+    }
+
+    const [dbUser, playlists, recommendations, recentlyPlayed, playbackState] =
+      await Promise.all([
+        User.findById(userId)
+          .select("-history -__v")
+          .lean()
+          .catch(() => null),
+        playlistService.getUserPlaylists(userId).catch(() => []),
+        recommendationService.getRecommendations(userId, 12).catch(() => null),
+        userService.getHistory(userId, 15).catch(() => []),
+        userService.getPlaybackState(userId).catch(() => null),
+      ]);
+
+    return {
+      ...publicFeed,
+      user: dbUser,
+      playlists: Array.isArray(playlists) ? playlists : [],
+      recommendations,
+      recentlyPlayed: Array.isArray(recentlyPlayed) ? recentlyPlayed : [],
+      playbackState,
     };
   }
 }

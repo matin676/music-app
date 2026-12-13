@@ -69,6 +69,43 @@ const UserSchema = mongoose.Schema(
       // Onboarding
       genres: [{ type: String }],
     },
+    // Cross-device playback continuity (resume context only, never auto-plays)
+    playbackState: {
+      currentSong: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "song",
+        default: null,
+      },
+      queue: [
+        {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "song",
+        },
+      ],
+      positionSeconds: {
+        type: Number,
+        default: 0,
+        min: 0,
+      },
+      isShuffling: {
+        type: Boolean,
+        default: false,
+      },
+      repeatMode: {
+        type: String,
+        enum: ["off", "all", "one"],
+        default: "off",
+      },
+      deviceName: {
+        type: String,
+        default: "",
+        trim: true,
+      },
+      updatedAt: {
+        type: Date,
+        default: null,
+      },
+    },
   },
   { timestamps: true },
 );

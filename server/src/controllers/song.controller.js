@@ -552,9 +552,17 @@ const incrementPlay = async (req, res) => {
   return ApiResponse.success(res, song, "Play count updated");
 };
 
+const hydrateByIds = async (req, res) => {
+  const { ids } = req.body;
+  const includePrivate = req.user?.role === "admin";
+  const songs = await songService.getByIds(ids, { includePrivate });
+  return ApiResponse.success(res, songs, "Songs hydrated successfully");
+};
+
 module.exports = {
   getOne,
   getAll,
+  hydrateByIds,
   getStats,
   getMoods,
   getByMood,

@@ -64,6 +64,23 @@ const toggleFavouriteSchema = z
   })
   .strip();
 
+const playbackSyncSchema = z
+  .object({
+    currentSongId: objectIdSchema.nullable().optional(),
+    queueIds: z.array(objectIdSchema).max(200).optional().default([]),
+    positionSeconds: z.coerce.number().min(0).max(86400).optional().default(0),
+    isShuffling: z.boolean().optional().default(false),
+    repeatMode: z.enum(["off", "all", "one"]).optional().default("off"),
+    deviceName: z.string().trim().max(80).optional().default(""),
+  })
+  .strip();
+
+const hydrateSongsSchema = z
+  .object({
+    ids: z.array(objectIdSchema).min(1).max(100),
+  })
+  .strip();
+
 // Album schemas
 const releaseYearSchema = z
   .union([
@@ -113,6 +130,8 @@ module.exports = {
   updateProfileSchema,
   updateRoleSchema,
   toggleFavouriteSchema,
+  playbackSyncSchema,
+  hydrateSongsSchema,
   createAlbumSchema,
   updateAlbumSchema,
   createArtistSchema,
