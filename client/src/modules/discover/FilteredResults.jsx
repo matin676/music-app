@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { useSongs } from "@/hooks/queries";
 import usePlayerStore from "@/stores/usePlayerStore";
 import { SongCard } from "@/modules/catalog";
+import { SongCardSkeleton } from "@/modules/shared/Skeleton";
+import { PILL_SPRING } from "@/utils/motion";
 import { GENRES, MOODS } from "@/constants/musicData";
 
 const genreLabels = GENRES.reduce((acc, g) => ({ ...acc, [g.id]: g.name }), {});
@@ -53,7 +55,7 @@ const FilteredResults = ({ genre, mood }) => {
 
   const subtitle = genre ? "Genre Mix" : "Mood Session";
   const icon = mood ? moodIcons[mood] || "music_note" : "library_music";
-  const accentColor = mood ? moodColors[mood] || "#f59e0b" : "#f59e0b";
+  const accentColor = mood ? moodColors[mood] || "#14b8a6" : "#14b8a6";
 
   const handlePlayAll = () => {
     if (songs.length > 0) play(songs[0], songs, 0);
@@ -69,14 +71,14 @@ const FilteredResults = ({ genre, mood }) => {
         <button
           type="button"
           onClick={() => navigate("/browse")}
-          className="w-10 h-10 rounded-xl bg-white/6 hover:bg-white/12 flex items-center justify-center text-zinc-300 hover:text-white transition-colors shrink-0"
+          className="w-10 h-10 rounded-full bg-surface-card hover:bg-surface-high border border-white/8 flex items-center justify-center text-zinc-300 hover:text-white transition-colors shrink-0 cursor-pointer"
           aria-label="Back to Explore"
         >
           <span className="material-symbols-outlined">arrow_back</span>
         </button>
 
         <div
-          className="w-13 h-13 rounded-2xl flex items-center justify-center shrink-0 border border-white/10"
+          className="w-13 h-13 rounded-[18px] flex items-center justify-center shrink-0 border border-white/10"
           style={{ backgroundColor: `${accentColor}22` }}
         >
           <span
@@ -100,7 +102,7 @@ const FilteredResults = ({ genre, mood }) => {
           <button
             type="button"
             onClick={handlePlayAll}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition-colors shadow-lg shrink-0 cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-teal-500 hover:bg-teal-400 text-black font-bold text-sm transition-colors shadow-[0_6px_24px_rgba(20,184,166,0.3)] shrink-0 cursor-pointer"
           >
             <span className="material-symbols-outlined filled text-lg">
               play_arrow
@@ -111,35 +113,40 @@ const FilteredResults = ({ genre, mood }) => {
       </div>
 
       {genre && (
-        <div className="flex flex-col gap-3 bg-[#14141d] border border-white/8 rounded-2xl p-4">
+        <div className="flex flex-col gap-3 bg-surface-low border border-white/8 rounded-[24px] p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400">
               Combine Genres
             </span>
             {selectedGenres.length > 1 && (
-              <div className="inline-flex rounded-xl bg-white/6 p-0.5 text-xs">
-                <button
-                  type="button"
-                  onClick={() => setGenreMatch("any")}
-                  className={`px-3 py-1 rounded-lg font-semibold transition-colors ${
-                    genreMatch === "any"
-                      ? "bg-amber-500 text-zinc-950"
-                      : "text-zinc-400 hover:text-white"
-                  }`}
-                >
-                  Match Any
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setGenreMatch("all")}
-                  className={`px-3 py-1 rounded-lg font-semibold transition-colors ${
-                    genreMatch === "all"
-                      ? "bg-amber-500 text-zinc-950"
-                      : "text-zinc-400 hover:text-white"
-                  }`}
-                >
-                  Match All
-                </button>
+              <div className="inline-flex rounded-full bg-surface-card border border-white/8 p-1 text-xs">
+                {[
+                  { id: "any", label: "Match Any" },
+                  { id: "all", label: "Match All" },
+                ].map((opt) => {
+                  const selected = genreMatch === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setGenreMatch(opt.id)}
+                      className={`relative px-3.5 py-1 rounded-full font-semibold transition-colors cursor-pointer ${
+                        selected
+                          ? "text-black"
+                          : "text-zinc-400 hover:text-white"
+                      }`}
+                    >
+                      {selected && (
+                        <motion.div
+                          layoutId="genreMatchPill"
+                          className="absolute inset-0 rounded-full bg-teal-500"
+                          transition={PILL_SPRING}
+                        />
+                      )}
+                      <span className="relative z-10">{opt.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -152,10 +159,10 @@ const FilteredResults = ({ genre, mood }) => {
                   type="button"
                   onClick={() => toggleGenreFilter(g.id)}
                   aria-pressed={active}
-                  className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all border cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border cursor-pointer ${
                     active
-                      ? "bg-amber-500 text-zinc-950 border-amber-400"
-                      : "bg-white/[0.04] text-zinc-300 border-white/10 hover:text-white hover:border-white/25"
+                      ? "bg-teal-500 text-black border-teal-400"
+                      : "bg-surface-card text-zinc-300 border-white/8 hover:text-white hover:border-white/25"
                   }`}
                 >
                   {g.name}
@@ -167,7 +174,7 @@ const FilteredResults = ({ genre, mood }) => {
       )}
 
       {!isLoading && (
-        <p className="text-xs font-mono text-zinc-400">
+        <p className="text-xs font-mono text-zinc-400 tabular-nums">
           {songs.length} {songs.length === 1 ? "track" : "tracks"} found
         </p>
       )}
@@ -175,11 +182,7 @@ const FilteredResults = ({ genre, mood }) => {
       {isLoading && (
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
           {Array.from({ length: 12 }).map((_, i) => (
-            <div key={i} className="flex flex-col gap-2.5 p-3 animate-pulse">
-              <div className="w-full aspect-square rounded-xl bg-white/5" />
-              <div className="h-4 w-3/4 rounded bg-white/5" />
-              <div className="h-3 w-1/2 rounded bg-white/5" />
-            </div>
+            <SongCardSkeleton key={i} />
           ))}
         </div>
       )}
@@ -203,7 +206,7 @@ const FilteredResults = ({ genre, mood }) => {
       )}
 
       {!isLoading && !isError && songs.length === 0 && (
-        <div className="flex flex-col items-center justify-center py-16 text-center rounded-2xl bg-[#14141d] border border-white/8">
+        <div className="flex flex-col items-center justify-center py-16 text-center rounded-[26px] bg-surface-low border border-white/8">
           <span className="material-symbols-outlined text-5xl text-zinc-600 mb-3">
             music_off
           </span>
@@ -214,7 +217,7 @@ const FilteredResults = ({ genre, mood }) => {
           <button
             type="button"
             onClick={() => navigate("/browse")}
-            className="px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 text-sm font-bold"
+            className="px-5 py-2.5 rounded-full bg-teal-500 hover:bg-teal-400 text-black text-sm font-bold transition-colors cursor-pointer"
           >
             Explore All Categories
           </button>

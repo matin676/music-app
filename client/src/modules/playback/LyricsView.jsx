@@ -16,7 +16,11 @@ const LyricsView = ({ song, compact = false }) => {
         exit={{ opacity: 0, y: -10 }}
         className="h-full w-full overflow-y-auto custom-scrollbar pr-1 py-2"
       >
-        <div className={compact ? "space-y-2 text-left" : "space-y-3 text-left max-w-xl"}>
+        <div
+          className={
+            compact ? "space-y-2.5 text-left" : "space-y-3.5 text-left max-w-xl"
+          }
+        >
           {lines.map((line, idx) =>
             line.trim() ? (
               <p
@@ -46,7 +50,7 @@ const LyricsView = ({ song, compact = false }) => {
       className="h-full w-full flex flex-col items-center justify-center text-center gap-5 px-4 py-8"
     >
       {!compact && (
-        <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+        <div className="w-20 h-20 rounded-[22px] overflow-hidden shadow-2xl border border-white/12 bg-surface-card">
           <img
             src={getOptimizedImageUrl(song?.imageURL, { width: 200 })}
             alt={song?.name || "Track artwork"}
@@ -61,12 +65,12 @@ const LyricsView = ({ song, compact = false }) => {
       </div>
 
       <div className="flex flex-col items-center gap-2 max-w-xs">
-        <div className="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
+        <div className="w-11 h-11 rounded-full bg-surface-card border border-white/8 flex items-center justify-center">
           <span className="material-symbols-outlined text-xl text-zinc-500">
             lyrics
           </span>
         </div>
-        <p className="text-xs font-medium text-zinc-300">
+        <p className="text-xs font-medium text-zinc-400">
           No lyrics saved for this track
         </p>
       </div>
@@ -75,8 +79,12 @@ const LyricsView = ({ song, compact = false }) => {
         {BAR_HEIGHTS.map((ratio, i) => (
           <div
             key={i}
-            className={`w-1 bg-amber-400/50 rounded-full origin-bottom ${
-              i % 3 === 0 ? "animate-eq-1" : i % 3 === 1 ? "animate-eq-2" : "animate-eq-3"
+            className={`w-1 bg-teal-400/55 rounded-full origin-bottom ${
+              i % 3 === 0
+                ? "animate-eq-1"
+                : i % 3 === 1
+                  ? "animate-eq-2"
+                  : "animate-eq-3"
             }`}
             style={{ height: `${Math.round(ratio * 100)}%` }}
           />

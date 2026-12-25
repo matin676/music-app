@@ -15,10 +15,9 @@ const toAbsoluteUrl = (maybeRelative, origin) => {
 const SEO = ({ title, description, keywords, image, canonicalPath }) => {
   const fullTitle = title
     ? `${title} | ${SITE_NAME}`
-    : `${SITE_NAME} — Studio-Grade Music Streaming`;
+    : `${SITE_NAME} - Studio-Grade Music Streaming`;
   const siteDescription = description || DEFAULT_DESCRIPTION;
-  const origin =
-    typeof window !== "undefined" ? window.location.origin : "";
+  const origin = typeof window !== "undefined" ? window.location.origin : "";
   const ogImage = toAbsoluteUrl(image || DEFAULT_IMAGE, origin);
   const canonicalUrl =
     canonicalPath && origin

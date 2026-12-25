@@ -8,11 +8,6 @@
     "start": "node app.js",
     "check": "node --check app.js",
     "verify:security": "node scripts/verifySecurity.js",
-    "reconcile:db": "node scripts/reconcileStats.js",
-    "backfill:catalog": "node scripts/backfillCatalog.js --dry-run",
-    "backfill:catalog:apply": "node scripts/backfillCatalog.js --apply",
-    "migrate:songs-multi": "node scripts/migrateSongsMultiArtistGenre.js --dry-run",
-    "migrate:songs-multi:apply": "node scripts/migrateSongsMultiArtistGenre.js --apply",
     "audit:ci": "npm audit --audit-level=high --omit=dev"
   },
   "author": "Matin Imam",

@@ -25,9 +25,9 @@ const MoodGrid = () => {
       {moods.map((mood) => (
         <motion.div
           key={mood.id}
-          className="group relative h-32 md:h-40 rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl border border-white/[0.06] transition-all duration-300"
+          className="group relative h-32 md:h-40 rounded-[24px] overflow-hidden cursor-pointer border border-white/8 hover:border-white/20 bg-surface-low transition-colors duration-300"
           onClick={() => handleMoodClick(mood.id)}
-          whileHover={{ scale: 1.03 }}
+          whileHover={{ y: -4 }}
           whileTap={{ scale: 0.97 }}
         >
           <img
@@ -39,7 +39,7 @@ const MoodGrid = () => {
             }
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-black/75 via-black/40 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-br from-black/75 via-black/40 to-transparent" />
           <div
             className="absolute inset-0 mix-blend-overlay opacity-40 group-hover:opacity-60 transition-opacity duration-300"
             style={{ backgroundColor: mood.color }}

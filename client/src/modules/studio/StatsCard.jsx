@@ -13,7 +13,7 @@ const StatsCard = ({
 
   return (
     <motion.div
-      className="bg-[#13131b] border border-white/[0.08] hover:border-white/[0.16] p-5 sm:p-6 rounded-2xl flex flex-col justify-between relative overflow-hidden group transition-colors shadow-lg"
+      className="bg-surface-low hover:bg-surface-card border border-white/8 hover:border-white/16 p-5 sm:p-6 rounded-[24px] flex flex-col justify-between relative overflow-hidden group transition-colors shadow-lg"
       whileHover={{ translateY: -3 }}
       transition={{ type: "spring", stiffness: 320, damping: 24 }}
     >
@@ -25,7 +25,7 @@ const StatsCard = ({
 
       <div className="flex justify-between items-start mb-4 relative z-10">
         <div
-          className="w-11 h-11 rounded-xl flex items-center justify-center text-2xl border border-white/[0.06]"
+          className="w-11 h-11 rounded-full flex items-center justify-center text-2xl border border-white/8"
           style={{ backgroundColor: `${color}18`, color }}
         >
           <span className="material-symbols-outlined">{icon}</span>
@@ -36,7 +36,7 @@ const StatsCard = ({
               ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
               : isNegative
                 ? "text-rose-400 bg-rose-500/10 border-rose-500/20"
-                : "text-zinc-400 bg-white/[0.04] border-white/[0.08]"
+                : "text-zinc-400 bg-white/4 border-white/8"
           }`}
         >
           <span className="material-symbols-outlined text-sm">
@@ -54,7 +54,7 @@ const StatsCard = ({
         <h3 className="text-zinc-400 text-xs font-semibold uppercase tracking-wider mb-1">
           {title}
         </h3>
-        <p className="font-mono text-2xl sm:text-3xl font-bold text-white tracking-tight">
+        <p className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-white tracking-tight">
           {value}
         </p>
       </div>

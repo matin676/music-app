@@ -2,7 +2,7 @@ import { useState } from "react";
 import { getOptimizedImageUrl } from "@/utils/cloudinary";
 
 /**
- * ProgressiveImage — Aspect-locked image with smooth decode fade-in & zero CLS.
+ * ProgressiveImage - Aspect-locked image with smooth AMOLED shimmer decode fade-in & zero CLS.
  */
 const ProgressiveImage = ({
   src,
@@ -20,13 +20,13 @@ const ProgressiveImage = ({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#12121a] ${wrapperClassName}`}
+      className={`relative overflow-hidden bg-surface-low ${wrapperClassName}`}
     >
       {optimizedSrc && !errored ? (
         <>
           {!loaded && (
             <div
-              className="absolute inset-0 bg-white/[0.04] animate-pulse"
+              className="absolute inset-0 bg-surface-card before:absolute before:inset-0 before:bg-linear-to-r before:from-transparent before:via-white/6 before:to-transparent before:animate-shimmer before:translate-x-[-200%]"
               aria-hidden="true"
             />
           )}
@@ -44,7 +44,7 @@ const ProgressiveImage = ({
           />
         </>
       ) : (
-        <div className="w-full h-full flex items-center justify-center bg-[#15151e] text-zinc-600">
+        <div className="w-full h-full flex items-center justify-center bg-surface-card text-zinc-600">
           <span className="material-symbols-outlined text-3xl">
             {fallbackIcon}
           </span>

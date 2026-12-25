@@ -10,7 +10,7 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
-// FIX: getApps is a function, not an array — must call getApps() to get the apps list
+// FIX: getApps is a function, not an array - must call getApps() to get the apps list
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 

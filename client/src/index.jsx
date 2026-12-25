@@ -10,9 +10,15 @@ import { HelmetProvider } from "@dr.pogodin/react-helmet";
 
 import { QueryProvider } from "./app/providers";
 import App from "./App";
-import "./styles/tokens.css";
-import "./styles/components.css";
 import "./index.css";
+
+// Unregister any leftover dev Service Worker (e.g. older devOptions builds) so localhost dev hits the network cleanly
+if (import.meta.env.DEV && typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+  navigator.serviceWorker
+    .getRegistrations()
+    .then((regs) => regs.forEach((reg) => reg.unregister()))
+    .catch(() => {});
+}
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -27,23 +33,24 @@ root.render(
             toastOptions={{
               duration: 3800,
               style: {
-                background: "#171720",
-                color: "#f4f4f6",
-                border: "1px solid rgba(255, 255, 255, 0.14)",
-                borderRadius: "12px",
+                background: "#09090b",
+                color: "#f5f5f7",
+                border: "1px solid rgba(255, 255, 255, 0.1)",
+                borderRadius: "9999px",
+                padding: "10px 16px",
                 fontSize: "0.875rem",
-                boxShadow: "0 12px 32px rgba(0, 0, 0, 0.45)",
+                boxShadow: "0 16px 40px rgba(0, 0, 0, 0.85)",
               },
               success: {
                 iconTheme: {
                   primary: "#34d399",
-                  secondary: "#13131a",
+                  secondary: "#000000",
                 },
               },
               error: {
                 iconTheme: {
                   primary: "#f87171",
-                  secondary: "#13131a",
+                  secondary: "#000000",
                 },
               },
             }}

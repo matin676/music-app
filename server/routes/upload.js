@@ -4,9 +4,9 @@
  * Dedicated endpoints for file uploads to Cloudinary v2.
  * Uses Multer memoryStorage + Cloudinary upload_stream for reliable uploads.
  *
- * POST   /api/upload/image  — Upload a single image
- * POST   /api/upload/audio  — Upload a single audio file (with duration extraction)
- * DELETE /api/upload/delete — Delete a Cloudinary asset by URL
+ * POST   /api/upload/image  - Upload a single image
+ * POST   /api/upload/audio  - Upload a single audio file (with duration extraction)
+ * DELETE /api/upload/delete - Delete a Cloudinary asset by URL
  */
 const router = require("express").Router();
 const { uploadImage, uploadAudio } = require("../src/middleware/upload");
@@ -141,7 +141,8 @@ router.post(
       {
         secure_url: result.secure_url,
         public_id: result.public_id,
-        duration: duration ?? (result.duration ? Math.round(result.duration) : null),
+        duration:
+          duration ?? (result.duration ? Math.round(result.duration) : null),
       },
       "Audio uploaded successfully",
     );

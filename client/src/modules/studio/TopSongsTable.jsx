@@ -34,7 +34,7 @@ const TopSongsTable = ({ songs }) => {
             className="group w-full text-left flex items-center justify-between p-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer"
           >
             <span className="flex items-center gap-3 min-w-0">
-              <span className="font-mono text-xs font-bold text-zinc-500 w-5 text-center group-hover:text-amber-400 transition-colors shrink-0">
+              <span className="font-mono text-xs font-bold text-zinc-500 w-5 text-center group-hover:text-teal-400 transition-colors shrink-0">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <img
@@ -43,11 +43,11 @@ const TopSongsTable = ({ songs }) => {
                   "/logo192.png"
                 }
                 alt={song.name || "Track artwork"}
-                className="w-10 h-10 rounded-lg object-cover bg-[#0d0d14] border border-white/6 shrink-0"
+                className="w-10 h-10 rounded-xl object-cover bg-surface-card border border-white/8 shrink-0"
                 loading="lazy"
               />
               <span className="flex flex-col min-w-0">
-                <span className="text-sm font-semibold text-white group-hover:text-amber-400 transition-colors truncate">
+                <span className="text-sm font-semibold text-white group-hover:text-teal-400 transition-colors truncate">
                   {song.name}
                 </span>
                 <span className="text-xs text-zinc-400 truncate">
@@ -56,8 +56,8 @@ const TopSongsTable = ({ songs }) => {
               </span>
             </span>
 
-            <span className="flex items-center gap-6 pr-2 shrink-0">
-              <span className="text-xs text-zinc-300 font-mono font-medium">
+            <span className="flex items-center gap-6 pr-2 shrink-0 whitespace-nowrap">
+              <span className="text-xs text-zinc-300 font-mono tabular-nums font-medium">
                 {(song.playCount || 0).toLocaleString()}
               </span>
               <span className="text-emerald-400 flex items-center">

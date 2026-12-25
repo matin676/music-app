@@ -17,10 +17,18 @@ import {
   signRequestHeaders,
 } from "../../utils/securityCrypto";
 
-const rawApiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+const rawApiBaseUrl = (
+  import.meta.env.VITE_API_BASE_URL ||
+  import.meta.env.VITE_API_URL ||
+  ""
+)
+  .trim()
+  .replace(/^['"]|['"]$/g, "")
+  .replace(/\/+$/, "");
+
 if (import.meta.env.PROD && !rawApiBaseUrl) {
   console.error(
-    "[Config Error] VITE_API_BASE_URL is not configured for production build.",
+    "[Config Error] VITE_API_BASE_URL (or VITE_API_URL) is not configured for production build.",
   );
 }
 if (
@@ -42,20 +50,39 @@ if (
   );
 }
 
-const API_BASE_URL = (rawApiBaseUrl || "http://localhost:4000").replace(
-  /\/+$/,
-  "",
-);
+const normalizeApiBaseUrl = (url) => {
+  if (!url) return "http://localhost:4000";
+  // Prevent accidental http:// mixed-content / redirect CORS failure on https:// production pages
+  if (
+    typeof window !== "undefined" &&
+    window.location?.protocol === "https:" &&
+    /^http:\/\/(?!localhost\b|127\.0\.0\.1\b)/i.test(url)
+  ) {
+    return url.replace(/^http:\/\//i, "https://");
+  }
+  return url;
+};
+
+const API_BASE_URL = normalizeApiBaseUrl(rawApiBaseUrl);
 
 const METHODS_WITH_BODY = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
   timeout: 30000,
+  withCredentials: false,
   headers: {
     "Content-Type": "application/json",
   },
 });
+
+/**
+ * Collapses accidental double slashes on relative request URLs cleanly.
+ */
+const normalizeRequestPath = (url = "") => {
+  if (!url || /^https?:\/\//i.test(url)) return url;
+  return `/${String(url).replace(/^\/+/, "").replace(/\/{2,}/g, "/")}`;
+};
 
 /**
  * Resolves relative `/api/...?...` path+query matching Express `req.originalUrl`.
@@ -76,6 +103,10 @@ const resolvePathWithQuery = (config) => {
  */
 apiClient.interceptors.request.use(
   async (config) => {
+    if (config.url) {
+      config.url = normalizeRequestPath(config.url);
+    }
+
     // 1. Attach verified Firebase ID token when signed in
     try {
       const auth = getAuth();

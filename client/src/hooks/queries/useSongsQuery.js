@@ -9,6 +9,8 @@ import toast from "react-hot-toast";
 import { songsApi } from "../../services/api/songs";
 import { queryKeys } from "./queryKeys";
 
+const EMPTY_SONGS = [];
+
 /**
  * Fetch songs list (returns flat Song[]) with AbortController signal forwarding.
  */
@@ -16,7 +18,7 @@ export const useSongs = (params = {}, options = {}) => {
   return useQuery({
     queryKey: queryKeys.songs.list(params),
     queryFn: ({ signal }) => songsApi.getAll(params, { signal }),
-    select: (result) => result?.data || [],
+    select: (result) => result?.data || EMPTY_SONGS,
     placeholderData: keepPreviousData,
     staleTime: 5 * 60 * 1000,
     ...options,

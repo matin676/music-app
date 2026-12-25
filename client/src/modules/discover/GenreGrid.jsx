@@ -25,10 +25,10 @@ const GenreGrid = () => {
       {genres.map((genre) => (
         <motion.div
           key={genre.id}
-          className="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl border border-white/[0.06] transition-all duration-300"
+          className="group relative aspect-square rounded-[24px] overflow-hidden cursor-pointer border border-white/8 hover:border-teal-500/40 bg-surface-low transition-colors duration-300"
           onClick={() => handleGenreClick(genre.id)}
-          whileHover={{ scale: 1.04 }}
-          whileTap={{ scale: 0.98 }}
+          whileHover={{ y: -4 }}
+          whileTap={{ scale: 0.97 }}
         >
           <img
             src={imageErrors[genre.id] ? PLACEHOLDER_IMAGE : genre.image}
@@ -39,12 +39,12 @@ const GenreGrid = () => {
             }
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/25 to-transparent" />
           <div className="absolute bottom-0 left-0 p-4 w-full">
-            <h3 className="text-white text-lg font-bold tracking-wide group-hover:text-amber-300 transition-colors">
+            <h3 className="text-white text-lg font-bold tracking-wide group-hover:text-teal-300 transition-colors">
               {genre.name}
             </h3>
-            <div className="h-0.5 w-8 bg-amber-400 mt-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="h-0.5 w-8 bg-teal-400 mt-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
           </div>
         </motion.div>
       ))}

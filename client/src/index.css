@@ -1,50 +1,72 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
+@import "./styles/components.css";
 
 @theme {
-  --font-display: "Syne", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --color-primary: #f59e0b;
-  --color-background-dark: #09090d;
+  --color-primary: #14b8a6;
+  --color-background-dark: #000000;
+  --color-surface-low: #09090b;
+  --color-surface-card: #111114;
+  --color-surface-high: #18181c;
+  --animate-shimmer: shimmer 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-body {
-  background: var(--md3-surface-container-lowest);
-  margin: 0;
-  font-family: var(--font-body);
-  color: var(--md3-on-surface);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  min-height: 100vh;
+@layer base {
+  html {
+    color-scheme: dark;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+    scrollbar-width: thin;
+  }
+
+  body {
+    background: #000000;
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--md3-on-surface);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  /* Expressive Focus Ring */
+  :focus-visible {
+    outline: 2px solid #2dd4bf;
+    outline-offset: 2px;
+  }
+
+  /* Respect reduced motion preference globally */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
-}
-
-/* Ambient grain overlay for tactile studio depth */
-.studio-grain {
-  background-image: radial-gradient(
-    rgba(255, 255, 255, 0.04) 1px,
-    transparent 0
-  );
-  background-size: 24px 24px;
-}
-
-/* Respect reduced motion preference */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+/* Subtle OLED grid texture for hero stages */
+@layer utilities {
+  .studio-grain {
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 0
+    );
+    background-size: 24px 24px;
   }
 }

@@ -1,5 +1,5 @@
 /**
- * Query Keys — Single source of truth for TanStack React Query cache keys.
+ * Query Keys - Single source of truth for TanStack React Query cache keys.
  */
 export const queryKeys = {
   discover: {
@@ -42,7 +42,12 @@ export const queryKeys = {
   recommendations: {
     all: ["recommendations"],
     personalized: (limit = 20) => ["recommendations", "personalized", limit],
-    similar: (songId, limit = 10) => ["recommendations", "similar", songId, limit],
+    similar: (songId, limit = 10) => [
+      "recommendations",
+      "similar",
+      songId,
+      limit,
+    ],
   },
   admin: {
     all: ["admin"],

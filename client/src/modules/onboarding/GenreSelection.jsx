@@ -112,14 +112,14 @@ const GenreSelection = ({
       className={
         embedded
           ? "w-full text-white"
-          : "min-h-screen w-full bg-[#09090d] text-white flex flex-col p-6 md:p-12 pb-28 relative overflow-y-auto"
+          : "min-h-screen w-full bg-black text-white flex flex-col p-6 md:p-12 pb-28 relative overflow-y-auto"
       }
     >
       <div className="max-w-5xl mx-auto w-full mb-8">
         {!embedded && (
           <div className="flex justify-between items-center mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+              <div className="w-8 h-8 rounded-lg bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-400">
                 <span className="material-symbols-outlined text-sm">
                   graphic_eq
                 </span>
@@ -131,7 +131,7 @@ const GenreSelection = ({
             <div className="flex items-center gap-3 text-xs font-mono text-zinc-400">
               <span>Step 1 of 2</span>
               <div className="w-28 h-1 bg-white/10 rounded-full overflow-hidden">
-                <div className="h-full w-1/2 bg-amber-500 rounded-full" />
+                <div className="h-full w-1/2 bg-teal-500 rounded-full" />
               </div>
             </div>
           </div>
@@ -157,7 +157,7 @@ const GenreSelection = ({
               className="relative aspect-4/3 rounded-2xl overflow-hidden group text-left border transition-all"
               style={{
                 borderColor: isSelected
-                  ? "#f59e0b"
+                  ? "#14b8a6"
                   : "rgba(255, 255, 255, 0.08)",
               }}
             >
@@ -167,13 +167,13 @@ const GenreSelection = ({
                 loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-transparent" />
               <div className="absolute inset-0 p-4 flex items-end justify-between">
                 <span className="text-base font-bold text-white">
                   {genre.name}
                 </span>
                 {isSelected && (
-                  <div className="w-6 h-6 rounded-full bg-amber-500 text-[#09090d] flex items-center justify-center shadow-lg">
+                  <div className="w-6 h-6 rounded-full bg-teal-500 text-black flex items-center justify-center shadow-lg">
                     <span className="material-symbols-outlined text-sm font-bold">
                       check
                     </span>
@@ -186,7 +186,7 @@ const GenreSelection = ({
       </div>
 
       {!embedded && (
-        <div className="fixed bottom-0 left-0 right-0 p-6 z-40 bg-gradient-to-t from-[#09090d] via-[#09090d]/90 to-transparent">
+        <div className="fixed bottom-0 left-0 right-0 p-6 z-40 bg-linear-to-t from-black via-black/92 to-transparent">
           <div className="max-w-5xl mx-auto flex items-center justify-between">
             <button
               type="button"
@@ -202,8 +202,8 @@ const GenreSelection = ({
               disabled={!canProceed}
               className={`px-7 py-3 rounded-full font-bold text-sm transition-all flex items-center gap-2 ${
                 canProceed
-                  ? "bg-amber-500 hover:bg-amber-400 text-[#09090d] shadow-lg shadow-amber-500/20"
-                  : "bg-white/10 text-zinc-500 cursor-not-allowed"
+                  ? "bg-teal-500 hover:bg-teal-400 text-black shadow-[0_6px_24px_rgba(20,184,166,0.3)] cursor-pointer"
+                  : "bg-surface-card text-zinc-500 border border-white/8 cursor-not-allowed"
               }`}
             >
               Next Step

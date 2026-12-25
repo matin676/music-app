@@ -18,10 +18,10 @@ const ForYouSection = () => {
   if (!user?._id) {
     return (
       <section className="w-full" aria-labelledby="for-you-guest">
-        <div className="rounded-2xl bg-[#13131b] border border-white/8 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="rounded-[24px] bg-surface-low border border-white/8 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-amber-400">
+            <div className="w-11 h-11 rounded-full bg-teal-500/15 border border-teal-500/25 flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-teal-400">
                 auto_awesome
               </span>
             </div>
@@ -38,7 +38,7 @@ const ForYouSection = () => {
           <button
             type="button"
             onClick={() => openAuthModal()}
-            className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold shrink-0 cursor-pointer transition-colors"
+            className="px-5 py-2.5 rounded-full bg-teal-500 hover:bg-teal-400 text-black text-xs font-bold shrink-0 cursor-pointer transition-colors"
           >
             Sign in with Google
           </button>
@@ -54,7 +54,7 @@ const ForYouSection = () => {
     return (
       <section className="w-full" aria-label="Loading recommendations">
         <div className="flex items-center gap-2 mb-4">
-          <span className="material-symbols-outlined text-xl text-amber-400">
+          <span className="material-symbols-outlined text-xl text-teal-400">
             auto_awesome
           </span>
           <h2 className="font-display text-xl md:text-2xl font-extrabold text-white">
@@ -78,7 +78,7 @@ const ForYouSection = () => {
     <section className="w-full" aria-labelledby="for-you-heading">
       <div className="flex items-end justify-between mb-5">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-widest text-amber-400">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-teal-400">
             Tailored Rotation
           </p>
           <h2
@@ -98,7 +98,7 @@ const ForYouSection = () => {
         </div>
         <Link
           to="/browse"
-          className="text-xs font-bold text-zinc-400 hover:text-amber-300 flex items-center gap-1 transition-colors"
+          className="text-xs font-bold text-zinc-400 hover:text-teal-300 flex items-center gap-1 transition-colors"
         >
           Explore more
           <span className="material-symbols-outlined text-sm">

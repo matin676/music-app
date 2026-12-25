@@ -1,19 +1,16 @@
 /**
  * Request Security Middleware
  *
- * 1. sanitizeRequest          — Strips NoSQL `$` operators, dot-notation keys,
+ * 1. sanitizeRequest          - Strips NoSQL `$` operators, dot-notation keys,
  *                               and prototype-pollution keys from body/query/params.
- * 2. verifyRequestSignature   — Optional HMAC-SHA256 request signing (`X-Timestamp`,
+ * 2. verifyRequestSignature   - Optional HMAC-SHA256 request signing (`X-Timestamp`,
  *                               `X-Nonce`, `X-Signature`) with replay protection.
- * 3. payloadEncryption        — Flag-controlled (`PAYLOAD_ENCRYPTION_ENABLED`) AES-256-GCM
+ * 3. payloadEncryption        - Flag-controlled (`PAYLOAD_ENCRYPTION_ENABLED`) AES-256-GCM
  *                               request body decryption and response encryption.
  */
 const crypto = require("crypto");
 const NodeCache = require("node-cache");
-const {
-  securityConfig,
-  timingSafeEqualHex,
-} = require("../../config/security");
+const { securityConfig, timingSafeEqualHex } = require("../../config/security");
 const {
   decryptJsonPayload,
   encryptJsonPayload,
@@ -203,7 +200,8 @@ const payloadEncryptionMiddleware = (req, res, next) => {
       const decrypted = decryptJsonPayload(req.body, securityConfig);
       req.body = sanitizeInPlace(decrypted);
     } catch (error) {
-      const status = error instanceof PayloadCryptoError ? error.statusCode : 400;
+      const status =
+        error instanceof PayloadCryptoError ? error.statusCode : 400;
       return res.status(status).json({
         success: false,
         code: "INVALID_ENCRYPTED_PAYLOAD",

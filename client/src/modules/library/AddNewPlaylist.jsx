@@ -6,6 +6,7 @@ import useUserStore from "@/stores/useUserStore";
 import { queryKeys } from "@/hooks/queries/queryKeys";
 import { playlistsApi, uploadApi } from "@/services/api";
 import toast from "react-hot-toast";
+import { MODAL_CARD_VARIANTS } from "@/utils/motion";
 import SEO from "@/modules/shared/SEO";
 
 export function FileUploader({ setImageURL, isLoading, setProgress }) {
@@ -30,7 +31,7 @@ export function FileUploader({ setImageURL, isLoading, setProgress }) {
   };
 
   return (
-    <label className="relative aspect-square w-full bg-[#0d0d14] rounded-2xl flex flex-col items-center justify-center cursor-pointer overflow-hidden border-2 border-dashed border-white/[0.12] hover:border-amber-500/60 transition-all hover:bg-white/[0.03] group">
+    <label className="relative aspect-square w-full bg-surface-card rounded-[24px] flex flex-col items-center justify-center cursor-pointer overflow-hidden border-2 border-dashed border-white/[0.14] hover:border-teal-500/65 transition-all hover:bg-surface-high group">
       <div className="flex flex-col items-center gap-3 text-zinc-500 group-hover:opacity-20 transition-opacity">
         <span className="material-symbols-outlined text-5xl font-light">
           add_photo_alternate
@@ -38,7 +39,7 @@ export function FileUploader({ setImageURL, isLoading, setProgress }) {
         <span className="text-xs font-medium text-zinc-400">Upload cover art</span>
       </div>
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-        <span className="material-symbols-outlined text-3xl text-amber-400">
+        <span className="material-symbols-outlined text-3xl text-teal-400">
           upload
         </span>
         <span className="text-xs font-semibold text-white tracking-wide">
@@ -118,7 +119,7 @@ export default function AddNewPlaylist() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/84 backdrop-blur-xl p-4">
       <SEO
         title="Create New Playlist"
         description="Create a new custom playlist on Apna Player"
@@ -126,13 +127,14 @@ export default function AddNewPlaylist() {
 
       {/* Modal Container */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.96 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.96 }}
-        className="relative w-full max-w-2xl bg-[#12121a] rounded-2xl shadow-2xl border border-white/[0.1] flex flex-col overflow-hidden"
+        variants={MODAL_CARD_VARIANTS}
+        initial="initial"
+        animate="animate"
+        exit="exit"
+        className="relative w-full max-w-2xl bg-surface-low rounded-[28px] shadow-[0_28px_80px_rgba(0,0,0,0.95)] border border-white/12 flex flex-col overflow-hidden"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 md:px-8 py-5 border-b border-white/[0.06]">
+        <div className="flex items-center justify-between px-6 md:px-8 py-5 border-b border-white/8">
           <h2 className="font-display text-xl md:text-2xl font-bold tracking-tight text-white">
             Create Playlist
           </h2>
@@ -140,7 +142,7 @@ export default function AddNewPlaylist() {
             type="button"
             aria-label="Close modal"
             onClick={handleClose}
-            className="w-9 h-9 rounded-full text-zinc-400 hover:text-white hover:bg-white/[0.08] flex items-center justify-center transition-colors"
+            className="w-9 h-9 rounded-full bg-surface-card hover:bg-surface-high border border-white/8 text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-xl">close</span>
           </button>
@@ -151,8 +153,8 @@ export default function AddNewPlaylist() {
           {/* Left: Image Upload */}
           <div className="w-44 mx-auto md:mx-0 md:w-56 shrink-0 flex flex-col gap-4">
             {isUploading ? (
-              <div className="aspect-square w-full bg-[#0d0d14] rounded-2xl border border-white/[0.08] flex flex-col items-center justify-center">
-                <div className="w-8 h-8 border-2 border-amber-500 border-t-transparent rounded-full animate-spin mb-2" />
+              <div className="aspect-square w-full bg-surface-card rounded-[24px] border border-white/8 flex flex-col items-center justify-center">
+                <div className="w-8 h-8 border-2 border-teal-500 border-t-transparent rounded-full animate-spin mb-2" />
                 <p className="text-xs text-zinc-400 font-mono">
                   {Math.round(playlistProgress)}% Uploading
                 </p>
@@ -164,7 +166,7 @@ export default function AddNewPlaylist() {
                 setProgress={setPlaylistProgress}
               />
             ) : (
-              <div className="relative aspect-square w-full rounded-2xl overflow-hidden group shadow-lg border border-white/[0.08]">
+              <div className="relative aspect-square w-full rounded-2xl overflow-hidden group shadow-lg border border-white/8">
                 <img
                   src={playlistCoverImage}
                   alt="Cover Preview"
@@ -193,10 +195,10 @@ export default function AddNewPlaylist() {
               <label className="text-xs font-bold uppercase tracking-wider text-zinc-400">
                 Name *
               </label>
-              <input
+                <input
                 type="text"
                 aria-label="Playlist name"
-                className="w-full bg-[#0d0d14] border border-white/[0.08] rounded-xl h-11 px-4 text-white placeholder:text-zinc-500 focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-all text-sm font-medium outline-none"
+                className="w-full bg-surface-card border border-white/9 rounded-2xl h-11 px-4 text-white placeholder:text-zinc-500 focus:border-teal-500/70 focus:ring-2 focus:ring-teal-500/20 transition-all text-sm font-medium outline-none"
                 placeholder="My Playlist #1"
                 value={playlistName}
                 onChange={(e) => setPlaylistName(e.target.value)}
@@ -210,7 +212,7 @@ export default function AddNewPlaylist() {
               </label>
               <textarea
                 aria-label="Playlist description"
-                className="w-full bg-[#0d0d14] border border-white/[0.08] rounded-xl p-3.5 text-white placeholder:text-zinc-500 focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-all text-sm resize-none min-h-28 outline-none"
+                className="w-full bg-surface-card border border-white/9 rounded-2xl p-3.5 text-white placeholder:text-zinc-500 focus:border-teal-500/70 focus:ring-2 focus:ring-teal-500/20 transition-all text-sm resize-none min-h-28 outline-none"
                 placeholder="Add an optional description..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
@@ -234,22 +236,22 @@ export default function AddNewPlaylist() {
                   checked={isPublic}
                   onChange={(e) => setIsPublic(e.target.checked)}
                 />
-                <div className="w-32 h-9 flex items-center bg-[#0d0d14] border border-white/[0.08] rounded-xl relative p-1 overflow-hidden">
+                <div className="w-34 h-9 flex items-center bg-surface-card border border-white/9 rounded-full relative p-1 overflow-hidden">
                   <div
-                    className={`absolute w-1/2 h-7 bg-amber-500 rounded-lg shadow-sm transition-transform duration-200 ease-out ${
+                    className={`absolute w-1/2 h-7 bg-teal-500 rounded-full shadow-sm transition-transform duration-200 ease-out ${
                       isPublic ? "translate-x-[calc(100%-4px)]" : "translate-x-0"
                     }`}
                   />
                   <div
                     className={`z-10 w-1/2 text-center text-xs font-bold transition-colors ${
-                      !isPublic ? "text-zinc-950" : "text-zinc-400"
+                      !isPublic ? "text-black" : "text-zinc-400"
                     }`}
                   >
                     Private
                   </div>
                   <div
                     className={`z-10 w-1/2 text-center text-xs font-bold transition-colors ${
-                      isPublic ? "text-zinc-950" : "text-zinc-400"
+                      isPublic ? "text-black" : "text-zinc-400"
                     }`}
                   >
                     Public
@@ -261,11 +263,11 @@ export default function AddNewPlaylist() {
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-end gap-3 px-6 md:px-8 py-4 bg-[#0d0d14]/70 border-t border-white/[0.06]">
+        <div className="flex items-center justify-end gap-3 px-6 md:px-8 py-4 bg-black/50 border-t border-white/8">
           <button
             type="button"
             onClick={handleClose}
-            className="px-5 h-10 rounded-full text-sm font-semibold text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors"
+            className="px-5 h-10 rounded-full text-sm font-semibold text-zinc-400 hover:text-white hover:bg-surface-high transition-colors cursor-pointer"
           >
             Cancel
           </button>
@@ -273,7 +275,7 @@ export default function AddNewPlaylist() {
             type="button"
             onClick={handleSavePlaylist}
             disabled={isUploading}
-            className="px-7 h-10 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 text-sm font-bold shadow-lg shadow-amber-500/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-7 h-10 rounded-full bg-teal-500 hover:bg-teal-400 text-black text-sm font-bold shadow-[0_6px_22px_rgba(20,184,166,0.3)] transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             Create Playlist
           </button>

@@ -148,14 +148,13 @@ const SongUploadForm = ({ onComplete }) => {
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto flex flex-col gap-8 p-5 sm:p-8 bg-[#13131b] rounded-3xl border border-white/[0.08] shadow-2xl relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-[110px] pointer-events-none -translate-y-1/2 translate-x-1/2" />
-      <div className="absolute bottom-0 left-0 w-64 h-64 bg-emerald-500/8 rounded-full blur-[90px] pointer-events-none translate-y-1/2 -translate-x-1/2" />
+    <div className="w-full max-w-4xl mx-auto flex flex-col gap-8 p-5 sm:p-8 bg-surface-low rounded-[28px] border border-white/9 shadow-2xl relative overflow-hidden">
+      <div className="studio-grain absolute inset-0 opacity-50 pointer-events-none" />
 
       {/* Header & Stepper */}
       <div className="relative z-10 flex flex-col gap-7">
         <div className="text-center">
-          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-amber-400 font-bold">
+          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-teal-400 font-bold">
             Studio Uploader
           </span>
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-1">
@@ -167,9 +166,9 @@ const SongUploadForm = ({ onComplete }) => {
         </div>
 
         <div className="flex items-center justify-between max-w-lg mx-auto w-full relative">
-          <div className="absolute top-6 left-0 w-full h-1 bg-white/[0.08] -translate-y-1/2 rounded-full overflow-hidden">
+          <div className="absolute top-6 left-0 w-full h-1 bg-white/8 -translate-y-1/2 rounded-full overflow-hidden">
             <motion.div
-              className="h-full bg-gradient-to-r from-amber-500 to-amber-300"
+              className="h-full bg-linear-to-r from-teal-500 to-teal-300"
               initial={{ width: "0%" }}
               animate={{
                 width: `${((currentStep - 1) / (steps.length - 1)) * 100}%`,
@@ -181,7 +180,7 @@ const SongUploadForm = ({ onComplete }) => {
           {steps.map((step) => (
             <div
               key={step.id}
-              className="relative z-10 flex flex-col items-center gap-2.5 bg-[#13131b] px-2.5"
+              className="relative z-10 flex flex-col items-center gap-2.5 bg-surface-low px-2.5"
             >
               <motion.div
                 initial={false}
@@ -189,20 +188,20 @@ const SongUploadForm = ({ onComplete }) => {
                   borderColor:
                     currentStep >= step.id
                       ? currentStep === step.id
-                        ? "#f59e0b"
+                        ? "#14b8a6"
                         : "#10b981"
                       : "rgba(255,255,255,0.12)",
                   backgroundColor:
                     currentStep >= step.id
                       ? currentStep === step.id
-                        ? "rgba(245,158,11,0.15)"
+                        ? "rgba(20,184,166,0.15)"
                         : "#10b981"
-                      : "#191924",
+                      : "#111114",
                   color:
                     currentStep >= step.id
                       ? currentStep === step.id
-                        ? "#fbbf24"
-                        : "#09090d"
+                        ? "#2dd4bf"
+                        : "#000000"
                       : "#71717a",
                   scale: currentStep === step.id ? 1.08 : 1,
                 }}
@@ -246,7 +245,7 @@ const SongUploadForm = ({ onComplete }) => {
                   value={formData.name}
                   onChange={handleInputChange("name")}
                   placeholder="e.g. Blinding Lights"
-                  className="w-full bg-[#0d0d14] border border-white/[0.08] rounded-xl px-4 py-3 text-white placeholder:text-zinc-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-all"
+                  className="w-full bg-surface-card border border-white/8 rounded-xl px-4 py-3 text-white placeholder:text-zinc-500 focus:outline-none focus:border-teal-500/60 focus:ring-1 focus:ring-teal-500/30 transition-all"
                   autoFocus
                 />
               </div>
@@ -271,16 +270,16 @@ const SongUploadForm = ({ onComplete }) => {
                     <select
                       value={formData.album}
                       onChange={handleInputChange("album")}
-                      className="w-full bg-[#0d0d14] border border-white/[0.08] rounded-xl px-4 py-3 text-sm text-white appearance-none focus:outline-none focus:border-amber-500/60 transition-all"
+                      className="w-full bg-surface-card border border-white/8 rounded-xl px-4 py-3 text-sm text-white appearance-none focus:outline-none focus:border-teal-500/60 transition-all"
                     >
-                      <option value="" className="bg-[#161621]">
+                      <option value="" className="bg-surface-card">
                         Single / No Album
                       </option>
                       {albums.map((album) => (
                         <option
                           key={album._id}
                           value={album._id}
-                          className="bg-[#161621]"
+                          className="bg-surface-card"
                         >
                           {album.name}
                         </option>
@@ -300,16 +299,16 @@ const SongUploadForm = ({ onComplete }) => {
                     <select
                       value={formData.language}
                       onChange={handleInputChange("language")}
-                      className="w-full bg-[#0d0d14] border border-white/[0.08] rounded-xl px-4 py-3 text-sm text-white appearance-none focus:outline-none focus:border-amber-500/60 transition-all"
+                      className="w-full bg-surface-card border border-white/8 rounded-xl px-4 py-3 text-sm text-white appearance-none focus:outline-none focus:border-teal-500/60 transition-all"
                     >
-                      <option value="" className="bg-[#161621]">
+                      <option value="" className="bg-surface-card">
                         Select Language
                       </option>
                       {LANGUAGE_OPTIONS.map((lang) => (
                         <option
                           key={lang.value}
                           value={lang.value}
-                          className="bg-[#161621]"
+                          className="bg-surface-card"
                         >
                           {lang.label}
                         </option>
@@ -330,7 +329,7 @@ const SongUploadForm = ({ onComplete }) => {
                     value={formData.credits}
                     onChange={handleInputChange("credits")}
                     placeholder="e.g. Producer Name, Mixing Engineer"
-                    className="w-full bg-[#0d0d14] border border-white/[0.08] rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-amber-500/60 transition-all"
+                    className="w-full bg-surface-card border border-white/8 rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-teal-500/60 transition-all"
                   />
                 </div>
 
@@ -354,8 +353,8 @@ const SongUploadForm = ({ onComplete }) => {
                           }
                           className={`px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 border ${
                             isSelected
-                              ? "bg-amber-500 text-zinc-950 border-amber-500 shadow-sm"
-                              : "bg-[#0d0d14] text-zinc-300 border-white/[0.08] hover:border-white/25 hover:text-white"
+                              ? "bg-teal-500 text-zinc-950 border-teal-500 shadow-sm"
+                              : "bg-surface-card text-zinc-300 border-white/8 hover:border-white/25 hover:text-white"
                           }`}
                         >
                           <span className="material-symbols-outlined text-sm">
@@ -378,7 +377,7 @@ const SongUploadForm = ({ onComplete }) => {
                     value={formData.lyrics}
                     onChange={handleInputChange("lyrics")}
                     placeholder="Optional song lyrics..."
-                    className="w-full bg-[#0d0d14] border border-white/[0.08] rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-amber-500/60 transition-all resize-y"
+                    className="w-full bg-surface-card border border-white/8 rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-teal-500/60 transition-all resize-y"
                   />
                 </div>
 
@@ -388,7 +387,7 @@ const SongUploadForm = ({ onComplete }) => {
                     type="checkbox"
                     checked={isPublic}
                     onChange={(e) => setIsPublic(e.target.checked)}
-                    className="w-4 h-4 cursor-pointer accent-amber-500 rounded"
+                    className="w-4 h-4 cursor-pointer accent-teal-500 rounded"
                   />
                   <label
                     htmlFor="upload-song-public"
@@ -448,8 +447,8 @@ const SongUploadForm = ({ onComplete }) => {
               />
 
               {imageURL && (
-                <div className="mt-7 p-4 bg-amber-500/10 border border-amber-500/25 rounded-2xl max-w-md w-full text-center">
-                  <p className="text-amber-300 text-sm font-bold">
+                <div className="mt-7 p-4 bg-teal-500/10 border border-teal-500/25 rounded-2xl max-w-md w-full text-center">
+                  <p className="text-teal-300 text-sm font-bold">
                     Ready to Publish
                   </p>
                   <p className="text-zinc-400 text-xs mt-1">
@@ -463,13 +462,13 @@ const SongUploadForm = ({ onComplete }) => {
       </div>
 
       {/* Navigation Footer */}
-      <div className="relative z-10 flex items-center justify-between pt-6 border-t border-white/[0.06]">
+      <div className="relative z-10 flex items-center justify-between pt-6 border-t border-white/6">
         <button
           type="button"
           onClick={handleBack}
           className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
             currentStep > 1
-              ? "text-zinc-300 hover:text-white bg-white/[0.05] hover:bg-white/[0.1]"
+              ? "text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10"
               : "text-zinc-700 cursor-not-allowed opacity-0"
           }`}
           disabled={currentStep === 1 || isFileUploading || isUploading}
@@ -482,7 +481,7 @@ const SongUploadForm = ({ onComplete }) => {
           type="button"
           onClick={handleNext}
           disabled={!canProceed()}
-          className="group flex items-center gap-2 px-7 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition-all disabled:opacity-45 disabled:cursor-not-allowed"
+          className="group flex items-center gap-2 px-7 py-2.5 rounded-full bg-teal-500 hover:bg-teal-400 text-zinc-950 font-bold text-sm shadow-lg shadow-teal-500/20 transition-all disabled:opacity-45 disabled:cursor-not-allowed"
         >
           {isUploading ? (
             <>

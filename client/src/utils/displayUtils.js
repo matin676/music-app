@@ -25,7 +25,11 @@ export const getSongArtists = (input) => {
             ? input.artist[idx]
             : null;
           return fallbackName
-            ? { _id: typeof a === "string" ? a : null, name: fallbackName, verified: false }
+            ? {
+                _id: typeof a === "string" ? a : null,
+                name: fallbackName,
+                verified: false,
+              }
             : null;
         })
         .filter(Boolean);
@@ -39,7 +43,11 @@ export const getSongArtists = (input) => {
       .map((a) => {
         if (typeof a === "object" && a !== null) {
           return a.name
-            ? { _id: a._id || null, name: a.name, verified: Boolean(a.verified) }
+            ? {
+                _id: a._id || null,
+                name: a.name,
+                verified: Boolean(a.verified),
+              }
             : null;
         }
         const name = String(a || "").trim();
@@ -50,7 +58,13 @@ export const getSongArtists = (input) => {
 
   if (typeof input === "object" && input !== null) {
     return input.name
-      ? [{ _id: input._id || null, name: input.name, verified: Boolean(input.verified) }]
+      ? [
+          {
+            _id: input._id || null,
+            name: input.name,
+            verified: Boolean(input.verified),
+          },
+        ]
       : [];
   }
 
@@ -62,7 +76,7 @@ export const getSongArtists = (input) => {
 };
 
 /**
- * Safely display artist name(s) — handles string, object {name}, arrays, or full song object.
+ * Safely display artist name(s) - handles string, object {name}, arrays, or full song object.
  * @param {string|object|Array} artist
  * @returns {string}
  */
@@ -100,12 +114,12 @@ export const getSongGenres = (song) => {
 const OBJECT_ID_REGEX = /^[0-9a-f]{24}$/i;
 
 /**
- * Safely display album name — handles string and object {name}, never leaking raw ObjectIds.
+ * Safely display album name - handles string and object {name}, never leaking raw ObjectIds.
  * @param {string|object} album
  * @param {string} fallback
  * @returns {string}
  */
-export const displayAlbum = (album, fallback = "—") => {
+export const displayAlbum = (album, fallback = "-") => {
   if (!album) return fallback;
   if (typeof album === "object" && album !== null) {
     return album.name || fallback;

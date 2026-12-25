@@ -5,6 +5,7 @@ import { useDeleteSong } from "@/hooks/queries";
 import usePlayerStore from "@/stores/usePlayerStore";
 import { useLibraryActions } from "@/modules/library/useLibraryActions";
 import { displayArtist } from "@/utils/displayUtils";
+import { EXPRESSIVE_SPRING } from "@/utils/motion";
 import ConfirmModal from "@/modules/shared/ConfirmModal";
 import ProgressiveImage from "@/modules/shared/ProgressiveImage";
 import ArtistLinks from "./ArtistLinks";
@@ -38,14 +39,15 @@ function SongCard({
 
   return (
     <motion.article
-      whileTap={{ scale: 0.98 }}
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.97 }}
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.22, delay: Math.min(index, 8) * 0.02 }}
-      className={`relative w-full group flex flex-col gap-2.5 cursor-pointer p-3 rounded-2xl border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+      transition={{ ...EXPRESSIVE_SPRING, delay: Math.min(index, 8) * 0.02 }}
+      className={`relative w-full group flex flex-col gap-2.5 cursor-pointer p-3 rounded-[24px] border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
         isActive
-          ? "bg-amber-500/[0.08] border-amber-500/35"
-          : "bg-[#15151d]/70 hover:bg-[#1c1c26] border-white/[0.06] hover:border-white/14"
+          ? "bg-teal-500/10 border-teal-500/40"
+          : "bg-surface-card hover:bg-surface-high border-white/[0.07] hover:border-white/16"
       }`}
       onClick={type === "song" ? handlePlay : undefined}
       onKeyDown={
@@ -65,7 +67,7 @@ function SongCard({
           : data.name
       }
     >
-      <div className="relative w-full aspect-square rounded-xl overflow-hidden bg-[#101016] shadow-md">
+      <div className="relative w-full aspect-square rounded-[18px] overflow-hidden bg-surface-low">
         <ProgressiveImage
           src={data.imageURL}
           width={400}
@@ -83,7 +85,7 @@ function SongCard({
               : "opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0"
           }`}
         >
-          <span className="w-10 h-10 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center shadow-lg">
+          <span className="w-10 h-10 rounded-full bg-teal-500 text-black flex items-center justify-center shadow-[0_6px_22px_rgba(20,184,166,0.38)]">
             <span className="material-symbols-outlined filled text-[22px]">
               {isActive && isPlaying ? "pause" : "play_arrow"}
             </span>
@@ -100,8 +102,8 @@ function SongCard({
             aria-label={liked ? `Unlike ${data.name}` : `Like ${data.name}`}
             className={`w-8 h-8 rounded-full backdrop-blur-md flex items-center justify-center transition-colors shadow ${
               liked
-                ? "bg-amber-500 text-zinc-950"
-                : "bg-black/55 hover:bg-amber-500 text-white hover:text-zinc-950"
+                ? "bg-teal-500 text-zinc-950"
+                : "bg-black/55 hover:bg-teal-500 text-white hover:text-zinc-950"
             }`}
           >
             <span
@@ -121,7 +123,7 @@ function SongCard({
               toast.success(`Added "${data.name}" to queue`);
             }}
             aria-label={`Add ${data.name} to queue`}
-            className="w-8 h-8 rounded-full bg-black/55 hover:bg-amber-500 text-white hover:text-zinc-950 backdrop-blur-md flex items-center justify-center transition-colors shadow"
+            className="w-8 h-8 rounded-full bg-black/55 hover:bg-teal-500 text-white hover:text-zinc-950 backdrop-blur-md flex items-center justify-center transition-colors shadow"
             title="Add to queue"
           >
             <span className="material-symbols-outlined text-[17px]">
@@ -136,7 +138,7 @@ function SongCard({
               requestPlaylistPicker(data);
             }}
             aria-label={`Add ${data.name} to playlist`}
-            className="w-8 h-8 rounded-full bg-black/55 hover:bg-amber-500 text-white hover:text-zinc-950 backdrop-blur-md flex items-center justify-center transition-colors shadow"
+            className="w-8 h-8 rounded-full bg-black/55 hover:bg-teal-500 text-white hover:text-zinc-950 backdrop-blur-md flex items-center justify-center transition-colors shadow"
             title="Add to Playlist"
           >
             <span className="material-symbols-outlined text-[17px]">
@@ -167,8 +169,8 @@ function SongCard({
         <p
           className={`text-sm font-bold truncate transition-colors ${
             isActive
-              ? "text-amber-300"
-              : "text-zinc-100 group-hover:text-amber-300"
+              ? "text-teal-300"
+              : "text-zinc-100 group-hover:text-teal-300"
           }`}
           title={data.name}
         >

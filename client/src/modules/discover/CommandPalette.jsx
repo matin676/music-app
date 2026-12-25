@@ -6,10 +6,11 @@ import useUIStore from "@/stores/useUIStore";
 import useUserStore from "@/stores/useUserStore";
 import { useSongs, useArtists, useAlbums } from "@/hooks/queries";
 import { displayArtist } from "@/utils/displayUtils";
+import { MODAL_OVERLAY_VARIANTS, MODAL_CARD_VARIANTS } from "@/utils/motion";
 import ProgressiveImage from "@/modules/shared/ProgressiveImage";
 
 /**
- * CommandPalette — Instant Keyboard-First Global Launcher (⌘K / /)
+ * CommandPalette - Instant Keyboard-First Global Launcher (⌘K / /)
  */
 const CommandPalette = ({ isOpen, onClose }) => {
   const navigate = useNavigate();
@@ -230,10 +231,11 @@ const CommandPalette = ({ isOpen, onClose }) => {
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[650] bg-black/75 backdrop-blur-md flex items-start justify-center pt-16 sm:pt-24 px-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-650 bg-black/82 backdrop-blur-xl flex items-start justify-center pt-16 sm:pt-24 px-4"
+          variants={MODAL_OVERLAY_VARIANTS}
+          initial="initial"
+          animate="animate"
+          exit="exit"
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
@@ -242,16 +244,16 @@ const CommandPalette = ({ isOpen, onClose }) => {
           aria-label="Command Search"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: -12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: -12 }}
-            transition={{ duration: 0.16 }}
+            variants={MODAL_CARD_VARIANTS}
+            initial="initial"
+            animate="animate"
+            exit="exit"
             onKeyDown={handleKeyDown}
-            className="w-full max-w-xl rounded-2xl bg-[#14141c] border border-white/14 shadow-2xl overflow-hidden"
+            className="w-full max-w-xl rounded-[26px] bg-surface-low border border-white/12 shadow-[0_28px_75px_rgba(0,0,0,0.95)] overflow-hidden"
           >
             {/* Search Input */}
             <div className="flex items-center gap-3 px-4 h-14 border-b border-white/8">
-              <span className="material-symbols-outlined text-amber-400 text-[22px]">
+              <span className="material-symbols-outlined text-teal-400 text-[22px]">
                 search
               </span>
               <input
@@ -264,9 +266,9 @@ const CommandPalette = ({ isOpen, onClose }) => {
                 className="flex-1 bg-transparent text-sm text-white placeholder:text-zinc-500 outline-none"
               />
               {isFetching && (
-                <div className="w-4 h-4 border-2 border-amber-500 border-t-transparent rounded-full animate-spin" />
+                <div className="w-4 h-4 border-2 border-teal-500 border-t-transparent rounded-full animate-spin" />
               )}
-              <kbd className="px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/10 font-mono text-[10px] text-zinc-400">
+              <kbd className="px-2 py-0.5 rounded-full bg-surface-card border border-white/10 font-mono text-[10px] text-zinc-400">
                 ESC
               </kbd>
             </div>
@@ -283,14 +285,14 @@ const CommandPalette = ({ isOpen, onClose }) => {
                         type="button"
                         onMouseEnter={() => setSelectedIndex(idx)}
                         onClick={item.action}
-                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors ${
+                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-left transition-colors ${
                           active
-                            ? "bg-amber-500/15 text-white border border-amber-500/25"
-                            : "text-zinc-300 hover:bg-white/[0.05] border border-transparent"
+                            ? "bg-teal-500/15 text-white border border-teal-500/30"
+                            : "text-zinc-300 hover:bg-surface-card border border-transparent"
                         }`}
                       >
                         {item.kind === "command" ? (
-                          <div className="w-9 h-9 rounded-lg bg-white/[0.06] text-amber-400 flex items-center justify-center shrink-0">
+                          <div className="w-9 h-9 rounded-full bg-surface-card border border-white/8 text-teal-400 flex items-center justify-center shrink-0">
                             <span className="material-symbols-outlined text-[19px]">
                               {item.icon}
                             </span>
@@ -306,7 +308,7 @@ const CommandPalette = ({ isOpen, onClose }) => {
                             wrapperClassName={`w-9 h-9 shrink-0 ${
                               item.kind === "artist"
                                 ? "rounded-full"
-                                : "rounded-lg"
+                                : "rounded-xl"
                             }`}
                           />
                         )}
@@ -318,7 +320,7 @@ const CommandPalette = ({ isOpen, onClose }) => {
                             {item.subtitle}
                           </p>
                         </div>
-                        <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-white/[0.06] text-zinc-400 shrink-0">
+                        <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-surface-card border border-white/6 text-zinc-400 shrink-0">
                           {item.kind}
                         </span>
                       </button>
@@ -334,17 +336,15 @@ const CommandPalette = ({ isOpen, onClose }) => {
             </div>
 
             {debouncedQuery && (
-              <div className="px-4 py-2.5 border-t border-white/8 bg-white/[0.02] flex items-center justify-between text-xs text-zinc-400">
+              <div className="px-4 py-2.5 border-t border-white/8 bg-surface-low flex items-center justify-between text-xs text-zinc-400">
                 <span>Press Enter on a track to play immediately</span>
                 <button
                   type="button"
                   onClick={() => {
-                    navigate(
-                      `/browse?q=${encodeURIComponent(debouncedQuery)}`,
-                    );
+                    navigate(`/browse?q=${encodeURIComponent(debouncedQuery)}`);
                     onClose();
                   }}
-                  className="text-amber-400 hover:underline font-semibold"
+                  className="text-teal-400 hover:underline font-semibold"
                 >
                   Full Explore Results →
                 </button>

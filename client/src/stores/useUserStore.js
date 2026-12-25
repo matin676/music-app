@@ -1,5 +1,5 @@
 /**
- * User Store — Zustand State for User Session
+ * User Store - Zustand State for User Session
  *
  * Stores the normalized MongoDB user document directly on `user`
  * (`{ _id, name, email, imageURL, role, likedSongs, favouriteArtists, ... }`).
@@ -27,7 +27,17 @@ const useUserStore = create(
 
         setUser: (rawUser) => {
           const normalized = normalizeUser(rawUser);
-          set({ user: normalized, isAuthenticated: !!normalized });
+          set((state) => {
+            const nextAuth = !!normalized;
+            if (
+              !normalized &&
+              !state.user &&
+              state.isAuthenticated === nextAuth
+            ) {
+              return state;
+            }
+            return { user: normalized, isAuthenticated: nextAuth };
+          });
         },
 
         setSelectedGenres: (genres) => set({ selectedGenres: genres }),

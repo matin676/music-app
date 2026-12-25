@@ -10,6 +10,7 @@ import useUserStore from "@/stores/useUserStore";
 import usePlayerStore from "@/stores/usePlayerStore";
 import PageTransition from "@/modules/shared/PageTransition";
 import SEO from "@/modules/shared/SEO";
+import { PILL_SPRING, EXPRESSIVE_SPRING } from "@/utils/motion";
 import { getOptimizedImageUrl } from "@/utils/cloudinary";
 import { displayArtist } from "@/utils/displayUtils";
 
@@ -101,18 +102,18 @@ const UserProfile = () => {
         title="Your Library"
         description="Manage your playlists, albums, followed artists, and liked songs on Apna Player."
       />
-      <div className="flex flex-col h-full w-full overflow-hidden bg-[#09090d]">
+      <div className="flex flex-col h-full w-full overflow-hidden bg-black">
         {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar bg-[#09090d]">
+        <div className="flex-1 overflow-y-auto custom-scrollbar bg-black">
           <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-6 md:py-10 flex flex-col gap-8">
             {/* Profile Header Card */}
-            <div className="relative rounded-3xl border border-white/[0.08] bg-[#13131b] p-6 md:p-8 overflow-hidden shadow-2xl">
-              <div className="absolute -top-24 -right-16 w-72 h-72 rounded-full bg-amber-500/10 blur-[100px] pointer-events-none" />
+            <div className="relative rounded-[28px] border border-white/8 bg-surface-low p-6 md:p-8 overflow-hidden shadow-2xl">
+              <div className="studio-grain absolute inset-0 opacity-50 pointer-events-none" />
               <div className="relative z-10 flex flex-col md:flex-row gap-6 md:gap-8 items-start md:items-end w-full">
                 {/* Avatar */}
                 <div className="relative group shrink-0">
                   <div
-                    className="bg-center bg-no-repeat bg-cover rounded-full size-28 sm:size-36 md:size-44 shadow-2xl shadow-black/60 ring-2 ring-white/10 group-hover:ring-amber-500/50 transition-all bg-[#0d0d14]"
+                    className="bg-center bg-no-repeat bg-cover rounded-full size-28 sm:size-36 md:size-44 shadow-2xl ring-2 ring-white/15 group-hover:ring-teal-500/60 transition-all bg-surface-card"
                     style={{
                       backgroundImage: `url(${userImage})`,
                     }}
@@ -120,7 +121,7 @@ const UserProfile = () => {
                   <Link
                     to="/userprofile/editprofile"
                     aria-label="Edit avatar"
-                    className="absolute bottom-1.5 right-1.5 bg-[#1a1a24] hover:bg-amber-500 text-zinc-200 hover:text-zinc-950 border border-white/10 rounded-full p-2 shadow-lg opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all"
+                    className="absolute bottom-1.5 right-1.5 bg-surface-card hover:bg-teal-500 text-zinc-200 hover:text-black border border-white/15 rounded-full p-2.5 shadow-lg opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all"
                   >
                     <span className="material-symbols-outlined text-lg">
                       edit
@@ -133,7 +134,7 @@ const UserProfile = () => {
                   <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-2">
                       {user?.role === "admin" && (
-                        <span className="bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                        <span className="bg-teal-500/15 border border-teal-500/30 text-teal-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                           Studio Admin
                         </span>
                       )}
@@ -149,7 +150,7 @@ const UserProfile = () => {
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-4 w-full border-t border-white/[0.06] pt-4">
+                  <div className="flex flex-wrap items-center justify-between gap-4 w-full border-t border-white/6 pt-4">
                     {/* Stats */}
                     <div className="flex items-center gap-6">
                       <div className="flex flex-col">
@@ -160,7 +161,7 @@ const UserProfile = () => {
                           Playlists
                         </span>
                       </div>
-                      <div className="w-px h-7 bg-white/[0.08]" />
+                      <div className="w-px h-7 bg-white/8" />
                       <div className="flex flex-col">
                         <span className="font-mono text-white font-bold text-lg">
                           {user?.likedSongs?.length || 0}
@@ -215,35 +216,33 @@ const UserProfile = () => {
 
             {/* Tabs & Content */}
             <div className="flex flex-col gap-6">
-              {/* Tabs Navigation */}
-              <div className="border-b border-white/[0.08] sticky top-0 bg-[#09090d]/90 backdrop-blur-xl z-20 -mx-4 px-4 sm:-mx-6 sm:px-6 md:-mx-10 md:px-10 pt-2">
-                <div className="flex gap-6 sm:gap-8 overflow-x-auto no-scrollbar">
-                  {PROFILE_TABS.map((tab) => (
-                    <button
-                      key={tab.id}
-                      onClick={() => handleTabChange(tab.id)}
-                      className="flex flex-col items-center gap-3 pb-3 group min-w-15 relative shrink-0"
-                      type="button"
-                    >
-                      <span
-                        className={`text-sm font-bold tracking-wide transition-colors ${
-                          activeTab === tab.id
-                            ? "text-white"
-                            : "text-zinc-400 group-hover:text-white"
+              {/* Expressive Pill Tabs Navigation */}
+              <div className="sticky top-0 bg-black/92 backdrop-blur-2xl z-20 py-3 border-b border-white/8">
+                <div className="inline-flex gap-1 p-1 rounded-full bg-surface-low border border-white/8 overflow-x-auto no-scrollbar max-w-full">
+                  {PROFILE_TABS.map((tab) => {
+                    const isActive = activeTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        onClick={() => handleTabChange(tab.id)}
+                        className={`relative px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-colors whitespace-nowrap cursor-pointer ${
+                          isActive
+                            ? "text-black"
+                            : "text-zinc-400 hover:text-white"
                         }`}
+                        type="button"
                       >
-                        {tab.label}
-                      </span>
-                      {activeTab === tab.id ? (
-                        <motion.span
-                          layoutId="activeTabIndicator"
-                          className="absolute bottom-0 w-full h-0.5 bg-amber-500 rounded-t-full shadow-[0_0_10px_rgba(245,158,11,0.5)]"
-                        />
-                      ) : (
-                        <span className="absolute bottom-0 w-full h-0.5 bg-transparent group-hover:bg-white/10 rounded-t-full transition-colors" />
-                      )}
-                    </button>
-                  ))}
+                        {isActive && (
+                          <motion.span
+                            layoutId="activeTabIndicator"
+                            className="absolute inset-0 rounded-full bg-teal-500"
+                            transition={PILL_SPRING}
+                          />
+                        )}
+                        <span className="relative z-10">{tab.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -263,15 +262,15 @@ const UserProfile = () => {
                         to="/library/newPlaylist"
                         className="group cursor-pointer flex flex-col gap-3 text-left"
                       >
-                        <div className="w-full aspect-square rounded-2xl bg-[#13131b] border-2 border-dashed border-white/10 group-hover:border-amber-500/60 group-hover:bg-amber-500/5 flex flex-col items-center justify-center transition-all duration-300 relative overflow-hidden">
-                          <div className="size-12 rounded-full bg-amber-500/15 border border-amber-500/30 flex items-center justify-center group-hover:scale-110 group-hover:bg-amber-500 transition-all duration-300">
-                            <span className="material-symbols-outlined text-amber-400 group-hover:text-zinc-950 text-2xl transition-colors">
+                        <div className="w-full aspect-square rounded-[24px] bg-surface-low border-2 border-dashed border-white/12 group-hover:border-teal-500/65 group-hover:bg-teal-500/5 flex flex-col items-center justify-center transition-all duration-300 relative overflow-hidden">
+                          <div className="size-12 rounded-full bg-teal-500/15 border border-teal-500/30 flex items-center justify-center group-hover:scale-110 group-hover:bg-teal-500 transition-all duration-300">
+                            <span className="material-symbols-outlined text-teal-400 group-hover:text-black text-2xl transition-colors">
                               add
                             </span>
                           </div>
                         </div>
                         <div>
-                          <p className="text-white text-sm font-semibold group-hover:text-amber-400 transition-colors">
+                          <p className="text-white text-sm font-semibold group-hover:text-teal-400 transition-colors">
                             Create Playlist
                           </p>
                           <p className="text-zinc-500 text-xs mt-0.5">
@@ -288,9 +287,9 @@ const UserProfile = () => {
                           className="group cursor-pointer flex flex-col gap-3 text-left"
                         >
                           <Link to={`/playlist/${pl.playlistId || pl._id}`}>
-                            <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-lg shadow-black/40 bg-[#13131b] border border-white/[0.06]">
-                              <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity z-10 flex items-center justify-center backdrop-blur-[2px]">
-                                <span className="size-11 bg-amber-500 rounded-full flex items-center justify-center text-zinc-950 shadow-xl transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                            <div className="relative w-full aspect-square rounded-[24px] overflow-hidden shadow-lg bg-surface-card border border-white/8">
+                              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity z-10 flex items-center justify-center backdrop-blur-[2px]">
+                                <span className="size-11 bg-teal-500 rounded-full flex items-center justify-center text-black shadow-xl transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                                   <span className="material-symbols-outlined filled text-2xl">
                                     play_arrow
                                   </span>
@@ -306,7 +305,7 @@ const UserProfile = () => {
                                   loading="lazy"
                                 />
                               ) : (
-                                <div className="w-full h-full flex items-center justify-center bg-[#161621]">
+                                <div className="w-full h-full flex items-center justify-center bg-surface-card">
                                   <span className="material-symbols-outlined text-4xl text-white/20">
                                     music_note
                                   </span>
@@ -314,7 +313,7 @@ const UserProfile = () => {
                               )}
                             </div>
                             <div className="mt-2.5">
-                              <p className="text-white text-sm font-semibold truncate group-hover:text-amber-400 transition-colors">
+                              <p className="text-white text-sm font-semibold truncate group-hover:text-teal-400 transition-colors">
                                 {pl.name}
                               </p>
                               <p className="text-zinc-500 text-xs mt-0.5 truncate">
@@ -401,10 +400,10 @@ const UserProfile = () => {
                             <button
                               type="button"
                               key={artist._id}
-                              className="flex flex-col items-center gap-3 group cursor-pointer text-left p-3 rounded-2xl hover:bg-white/[0.04] transition-colors"
+                              className="flex flex-col items-center gap-3 group cursor-pointer text-left p-3 rounded-2xl hover:bg-white/4 transition-colors"
                               onClick={() => navigate(`/artist/${artist._id}`)}
                             >
-                              <div className="w-full aspect-square rounded-full overflow-hidden border-2 border-white/[0.08] group-hover:border-amber-500 transition-colors bg-[#13131b]">
+                              <div className="w-full aspect-square rounded-full overflow-hidden border-2 border-white/8 group-hover:border-teal-500 transition-colors bg-surface-card">
                                 <img
                                   src={getOptimizedImageUrl(artist.imageURL, { width: 320 })}
                                   alt={`${artist.name} portrait`}
@@ -412,7 +411,7 @@ const UserProfile = () => {
                                   loading="lazy"
                                 />
                               </div>
-                              <span className="font-semibold text-sm text-center truncate w-full text-zinc-200 group-hover:text-amber-400 transition-colors">
+                              <span className="font-semibold text-sm text-center truncate w-full text-zinc-200 group-hover:text-teal-400 transition-colors">
                                 {artist.name}
                               </span>
                             </button>
@@ -430,7 +429,8 @@ const UserProfile = () => {
                             initial={{ opacity: 0, scale: 0.96 }}
                             animate={{ opacity: 1, scale: 1 }}
                             whileHover={{ y: -4 }}
-                            className="relative w-full bg-[#13131b] border border-white/[0.07] hover:border-amber-500/30 p-3 md:p-4 rounded-2xl shadow-lg transition-all group"
+                            transition={EXPRESSIVE_SPRING}
+                            className="relative w-full bg-surface-card hover:bg-surface-high border border-white/8 hover:border-teal-500/35 p-3 md:p-4 rounded-[24px] shadow-lg transition-colors group"
                           >
                             <button
                               type="button"
@@ -441,15 +441,15 @@ const UserProfile = () => {
                               className="w-full text-left cursor-pointer"
                             >
                               {/* Image */}
-                              <div className="relative w-full aspect-square rounded-xl overflow-hidden shadow-md mb-3 bg-[#0d0d14]">
+                              <div className="relative w-full aspect-square rounded-[18px] overflow-hidden shadow-md mb-3 bg-surface-low">
                                 <img
                                   src={getOptimizedImageUrl(data.imageURL, { width: 400 })}
                                   alt={`${data.name} by ${displayArtist(data)} cover`}
                                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                   loading="lazy"
                                 />
-                                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                  <span className="w-11 h-11 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center shadow-lg">
+                                <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                  <span className="w-11 h-11 rounded-full bg-teal-500 text-black flex items-center justify-center shadow-lg">
                                     <span className="material-symbols-outlined filled text-2xl">
                                       play_arrow
                                     </span>
@@ -459,7 +459,7 @@ const UserProfile = () => {
 
                               {/* Info */}
                               <div className="flex flex-col items-start gap-0.5 w-full">
-                                <p className="text-sm font-bold text-white truncate w-full group-hover:text-amber-400 transition-colors">
+                                <p className="text-sm font-bold text-white truncate w-full group-hover:text-teal-400 transition-colors">
                                   {data.name}
                                 </p>
                                 <p className="text-xs text-zinc-400 font-medium truncate w-full">
@@ -472,7 +472,7 @@ const UserProfile = () => {
                             <button
                               type="button"
                               aria-label={`Remove ${data.name} from favorites`}
-                              className="absolute top-3 right-3 p-1.5 aspect-square bg-black/65 hover:bg-red-500 text-amber-400 hover:text-white rounded-full backdrop-blur-md transition-all z-10 opacity-100 md:opacity-0 md:group-hover:opacity-100"
+                              className="absolute top-3 right-3 p-1.5 aspect-square bg-black/65 hover:bg-red-500 text-teal-400 hover:text-white rounded-full backdrop-blur-md transition-all z-10 opacity-100 md:opacity-0 md:group-hover:opacity-100"
                               onClick={() => toggleLikeSong(data._id)}
                               title="Remove from favorites"
                             >
@@ -486,7 +486,7 @@ const UserProfile = () => {
 
                       {favoriteSongs?.length === 0 && (
                         <div className="flex flex-col items-center justify-center py-20 text-zinc-400 text-center">
-                          <div className="w-16 h-16 bg-white/[0.04] border border-white/[0.08] rounded-full flex items-center justify-center mb-4">
+                          <div className="w-16 h-16 bg-white/4 border border-white/8 rounded-full flex items-center justify-center mb-4">
                             <span className="material-symbols-outlined text-3xl text-zinc-500">
                               favorite_border
                             </span>

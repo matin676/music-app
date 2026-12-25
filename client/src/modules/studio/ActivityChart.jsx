@@ -24,7 +24,7 @@ const ActivityChart = ({ data: providedData, range = "7d" }) => {
   );
 
   return (
-    <div className="w-full h-full p-5 sm:p-6 bg-[#13131b] border border-white/[0.08] rounded-2xl flex flex-col shadow-lg">
+    <div className="w-full h-full p-5 sm:p-6 bg-surface-low border border-white/8 rounded-[24px] flex flex-col shadow-lg">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-7">
         <div>
           <h3 className="font-display text-lg font-bold text-white">
@@ -36,7 +36,7 @@ const ActivityChart = ({ data: providedData, range = "7d" }) => {
         </div>
         <div className="flex gap-4 text-xs font-semibold">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+            <span className="w-2.5 h-2.5 rounded-full bg-teal-500" />
             <span className="text-zinc-300">Plays</span>
           </div>
           <div className="flex items-center gap-2">
@@ -65,7 +65,7 @@ const ActivityChart = ({ data: providedData, range = "7d" }) => {
           </div>
 
           {/* Y-Axis Labels */}
-          <div className="absolute top-0 bottom-0 -left-8 flex flex-col justify-between text-[11px] text-zinc-500 font-mono py-1">
+          <div className="absolute top-0 bottom-0 -left-8 flex flex-col justify-between text-[11px] text-zinc-500 font-mono tabular-nums py-1">
             <span>{hasActivity ? maxPlays : 0}</span>
             <span>{hasActivity ? Math.floor(maxPlays * 0.75) : 0}</span>
             <span>{hasActivity ? Math.floor(maxPlays * 0.5) : 0}</span>
@@ -80,10 +80,10 @@ const ActivityChart = ({ data: providedData, range = "7d" }) => {
             >
               {/* Hover Tooltip Overlay */}
               <div className="absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-[#0d0d14] border border-white/[0.12] px-3 py-2 rounded-xl shadow-xl text-xs whitespace-nowrap z-20">
+                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-surface-card border border-white/12 px-3 py-2 rounded-2xl shadow-xl text-xs whitespace-nowrap z-20">
                   <div className="font-bold text-white mb-1">{item.day}</div>
                   <div className="flex items-center gap-2 text-zinc-300 font-mono">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-teal-500" />
                     <span>{item.plays} Plays</span>
                   </div>
                   <div className="flex items-center gap-2 text-zinc-300 font-mono">
@@ -96,11 +96,11 @@ const ActivityChart = ({ data: providedData, range = "7d" }) => {
               {/* Bars */}
               <div className="w-full max-w-[40px] h-full flex items-end justify-center relative gap-0.5 md:gap-1">
                 <div
-                  className="w-1/2 bg-gradient-to-t from-amber-500/45 to-amber-500 rounded-t-sm transition-all duration-500 group-hover:brightness-110"
+                  className="w-1/2 bg-linear-to-t from-teal-500/45 to-teal-500 rounded-t-sm transition-all duration-500 group-hover:brightness-110"
                   style={{ height: `${((item.plays || 0) / maxPlays) * 100}%` }}
                 />
                 <div
-                  className="w-1/2 bg-gradient-to-t from-sky-400/45 to-sky-400 rounded-t-sm transition-all duration-500 group-hover:brightness-110"
+                  className="w-1/2 bg-linear-to-t from-sky-400/45 to-sky-400 rounded-t-sm transition-all duration-500 group-hover:brightness-110"
                   style={{ height: `${((item.users || 0) / maxPlays) * 100}%` }}
                 />
               </div>

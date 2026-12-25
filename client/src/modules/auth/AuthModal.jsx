@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import useUIStore from "@/stores/useUIStore";
 import { useLibraryActions } from "@/modules/library/useLibraryActions";
+import { MODAL_OVERLAY_VARIANTS, MODAL_CARD_VARIANTS } from "@/utils/motion";
 import { useGoogleAuth } from "./useGoogleAuth";
 
 const GoogleMark = () => (
@@ -79,26 +80,27 @@ const AuthModal = ({ isOpen, onClose }) => {
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[600] bg-black/75 backdrop-blur-md flex items-center justify-center p-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-600 bg-black/84 backdrop-blur-xl flex items-center justify-center p-4"
+          variants={MODAL_OVERLAY_VARIANTS}
+          initial="initial"
+          animate="animate"
+          exit="exit"
           onClick={handleBackdropClick}
           role="dialog"
           aria-modal="true"
           aria-labelledby="auth-modal-title"
         >
           <motion.div
-            className="relative w-full max-w-md rounded-3xl bg-[#15151e] border border-white/12 p-8 shadow-2xl"
-            initial={{ opacity: 0, scale: 0.95, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 16 }}
-            transition={{ type: "spring", damping: 26, stiffness: 320 }}
+            className="relative w-full max-w-md rounded-[28px] bg-surface-low border border-white/12 p-8 shadow-[0_28px_80px_rgba(0,0,0,0.95)]"
+            variants={MODAL_CARD_VARIANTS}
+            initial="initial"
+            animate="animate"
+            exit="exit"
           >
             <button
               type="button"
               aria-label="Close authentication modal"
-              className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/12 text-zinc-400 hover:text-white flex items-center justify-center transition-colors"
+              className="absolute top-5 right-5 w-9 h-9 rounded-full bg-surface-card hover:bg-surface-high border border-white/8 text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
               onClick={onClose}
               disabled={isLoading}
             >
@@ -108,7 +110,7 @@ const AuthModal = ({ isOpen, onClose }) => {
             </button>
 
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-11 h-11 rounded-2xl bg-amber-500 text-zinc-950 flex items-center justify-center shadow-lg">
+              <div className="w-11 h-11 rounded-full bg-teal-500 text-black flex items-center justify-center shadow-[0_0_24px_rgba(20,184,166,0.34)]">
                 <span className="material-symbols-outlined text-2xl filled">
                   graphic_eq
                 </span>
@@ -133,7 +135,7 @@ const AuthModal = ({ isOpen, onClose }) => {
 
             {error && (
               <div
-                className="mb-4 rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-xs text-red-300"
+                className="mb-4 rounded-2xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-xs text-red-300"
                 role="alert"
               >
                 {error}
@@ -144,7 +146,7 @@ const AuthModal = ({ isOpen, onClose }) => {
               type="button"
               onClick={handleGoogleSignIn}
               disabled={isLoading}
-              className="w-full h-12 rounded-xl bg-white hover:bg-zinc-100 text-zinc-950 font-bold text-sm flex items-center justify-center gap-3 shadow-lg transition-all disabled:opacity-60 cursor-pointer"
+              className="w-full h-12 rounded-full bg-white hover:bg-zinc-100 text-black font-bold text-sm flex items-center justify-center gap-3 shadow-lg transition-all disabled:opacity-60 cursor-pointer"
             >
               {isLoading ? (
                 <span className="inline-block w-4 h-4 border-2 border-zinc-950 border-t-transparent rounded-full animate-spin" />

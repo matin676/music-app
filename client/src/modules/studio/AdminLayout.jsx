@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Outlet, NavLink, useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
+import { PILL_SPRING, TAP_SPRING } from "@/utils/motion";
 import useUserStore from "@/stores/useUserStore";
 
 const navItems = [
@@ -36,7 +37,7 @@ const AdminLayout = () => {
   }, []);
 
   return (
-    <div className="flex h-screen w-full bg-[#09090d] text-white overflow-hidden text-sm md:text-base">
+    <div className="flex h-screen w-full bg-black text-white overflow-hidden text-sm md:text-base">
       {/* --- DESKTOP SIDEBAR --- */}
       <motion.aside
         initial={false}
@@ -44,14 +45,14 @@ const AdminLayout = () => {
           width: isMobile ? "0px" : isSidebarOpen ? "248px" : "80px",
           padding: isMobile ? "0px" : "1.25rem 0.875rem",
         }}
-        className="hidden md:flex flex-col bg-[#111118] border-r border-white/[0.07] z-20 shrink-0 overflow-y-auto custom-scrollbar"
+        className="hidden md:flex flex-col bg-surface-low border-r border-white/8 z-20 shrink-0 overflow-y-auto custom-scrollbar"
       >
         {/* Header */}
         <div
           className={`flex items-center ${isSidebarOpen ? "justify-between px-2" : "justify-center"} mb-7`}
         >
           <div className="flex items-center gap-3 overflow-hidden">
-            <span className="w-9 h-9 rounded-xl bg-amber-500 text-zinc-950 flex items-center justify-center shrink-0 shadow-[0_4px_16px_rgba(245,158,11,0.3)]">
+            <span className="w-9 h-9 rounded-full bg-teal-500 text-black flex items-center justify-center shrink-0 shadow-[0_0_22px_rgba(20,184,166,0.34)]">
               <span className="material-symbols-outlined filled text-[20px]">
                 graphic_eq
               </span>
@@ -67,7 +68,7 @@ const AdminLayout = () => {
                   <span className="font-display font-extrabold text-base text-white whitespace-nowrap leading-tight">
                     Studio
                   </span>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-teal-400">
                     Admin Console
                   </span>
                 </motion.div>
@@ -78,7 +79,7 @@ const AdminLayout = () => {
             type="button"
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
             aria-label={isSidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
-            className="text-zinc-400 hover:text-white hover:bg-white/[0.08] p-1.5 rounded-lg transition-colors shrink-0 flex items-center justify-center"
+            className="text-zinc-400 hover:text-white hover:bg-white/8 p-1.5 rounded-lg transition-colors shrink-0 flex items-center justify-center"
           >
             <span className="material-symbols-outlined text-[20px]">
               {isSidebarOpen ? "menu_open" : "menu"}
@@ -90,8 +91,9 @@ const AdminLayout = () => {
         <motion.button
           type="button"
           whileTap={{ scale: 0.96 }}
+          transition={TAP_SPRING}
           onClick={() => navigate("/admin/songs/upload")}
-          className={`flex items-center justify-center gap-2.5 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold rounded-xl shadow-lg shadow-amber-500/20 transition-all mb-6 ${
+          className={`flex items-center justify-center gap-2.5 bg-teal-500 hover:bg-teal-400 text-black font-bold rounded-full shadow-[0_6px_22px_rgba(20,184,166,0.28)] transition-colors mb-6 cursor-pointer ${
             isSidebarOpen ? "py-2.5 px-4 text-sm" : "p-2.5 w-11 h-11 mx-auto"
           }`}
           title="Upload Song"
@@ -122,17 +124,24 @@ const AdminLayout = () => {
               <NavLink
                 key={item.path}
                 to={item.path}
-                className={`flex items-center gap-3.5 rounded-xl font-medium text-sm transition-all group overflow-hidden ${
+                className={`relative flex items-center gap-3.5 rounded-full font-semibold text-sm transition-colors group overflow-hidden ${
                   isActive
-                    ? "bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold"
-                    : "text-zinc-400 hover:text-white hover:bg-white/[0.05] border border-transparent"
-                } ${isSidebarOpen ? "py-2.5 px-3.5" : "p-2.5 w-11 h-11 justify-center mx-auto"}`}
+                    ? "text-black"
+                    : "text-zinc-400 hover:text-white hover:bg-surface-card"
+                } ${isSidebarOpen ? "py-2.5 px-4" : "p-2.5 w-11 h-11 justify-center mx-auto"}`}
                 title={item.label}
               >
+                {isActive && (
+                  <motion.div
+                    layoutId="adminSidebarNavPill"
+                    className="absolute inset-0 rounded-full bg-teal-500"
+                    transition={PILL_SPRING}
+                  />
+                )}
                 <span
-                  className={`material-symbols-outlined text-[20px] shrink-0 transition-colors ${
+                  className={`material-symbols-outlined text-[20px] shrink-0 relative z-10 transition-colors ${
                     isActive
-                      ? "text-amber-400 filled"
+                      ? "text-black filled"
                       : "text-zinc-400 group-hover:text-white"
                   }`}
                 >
@@ -144,7 +153,7 @@ const AdminLayout = () => {
                       initial={{ opacity: 0, width: 0 }}
                       animate={{ opacity: 1, width: "auto" }}
                       exit={{ opacity: 0, width: 0 }}
-                      className="whitespace-nowrap"
+                      className="whitespace-nowrap relative z-10"
                     >
                       {item.label}
                     </motion.span>
@@ -156,7 +165,7 @@ const AdminLayout = () => {
         </nav>
 
         {/* User + Back to App */}
-        <div className="mt-6 pt-4 border-t border-white/[0.06] space-y-2.5">
+        <div className="mt-6 pt-4 border-t border-white/6 space-y-2.5">
           {isSidebarOpen && user && (
             <div className="flex items-center gap-2.5 px-2 py-1.5">
               <img
@@ -177,12 +186,12 @@ const AdminLayout = () => {
 
           <NavLink
             to="/"
-            className={`flex items-center gap-3 py-2.5 rounded-xl font-semibold text-sm transition-all bg-white/[0.05] hover:bg-white/[0.1] text-zinc-200 hover:text-white border border-white/[0.08] overflow-hidden ${
+            className={`flex items-center gap-3 py-2.5 rounded-xl font-semibold text-sm transition-all bg-white/5 hover:bg-white/10 text-zinc-200 hover:text-white border border-white/8 overflow-hidden ${
               isSidebarOpen ? "px-3.5" : "w-11 h-11 justify-center mx-auto"
             }`}
             title="Back to Player"
           >
-            <span className="material-symbols-outlined text-[20px] shrink-0 text-amber-400">
+            <span className="material-symbols-outlined text-[20px] shrink-0 text-teal-400">
               arrow_back
             </span>
             <AnimatePresence>
@@ -204,7 +213,7 @@ const AdminLayout = () => {
       {/* --- MOBILE BOTTOM NAV --- */}
       <nav
         aria-label="Mobile admin navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-[#111118]/95 backdrop-blur-xl border-t border-white/[0.08] z-50 flex items-center justify-between gap-1 px-2 overflow-x-auto no-scrollbar pb-safe shadow-[0_-8px_24px_rgba(0,0,0,0.5)]"
+        className="md:hidden fixed bottom-2.5 left-3 right-3 h-15 bg-surface-low/95 backdrop-blur-2xl border border-white/10 rounded-full z-50 flex items-center justify-between gap-1 px-2 overflow-x-auto no-scrollbar shadow-[0_12px_40px_rgba(0,0,0,0.9)]"
       >
         {navItems.map((item) => {
           const isActive = item.exact
@@ -215,18 +224,18 @@ const AdminLayout = () => {
             <NavLink
               key={item.path}
               to={item.path}
-              className="flex flex-col items-center justify-center min-w-[58px] flex-1 h-12 rounded-xl relative shrink-0"
+              className="flex flex-col items-center justify-center min-w-[54px] flex-1 h-11 rounded-full relative shrink-0"
             >
               <span
-                className={`material-symbols-outlined text-[21px] ${
-                  isActive ? "text-amber-400 filled" : "text-zinc-400"
+                className={`material-symbols-outlined text-[20px] ${
+                  isActive ? "text-teal-400 filled" : "text-zinc-400"
                 }`}
               >
                 {item.icon}
               </span>
               <span
                 className={`text-[10px] mt-0.5 font-semibold ${
-                  isActive ? "text-amber-300" : "text-zinc-500"
+                  isActive ? "text-teal-300" : "text-zinc-500"
                 }`}
               >
                 {item.label}
@@ -237,9 +246,9 @@ const AdminLayout = () => {
       </nav>
 
       {/* --- MOBILE TOP HEADER --- */}
-      <div className="md:hidden fixed top-0 left-0 right-0 h-14 bg-[#09090d]/92 backdrop-blur-xl z-40 flex items-center justify-between px-4 border-b border-white/[0.07]">
+      <div className="md:hidden fixed top-0 left-0 right-0 h-14 bg-black/92 backdrop-blur-2xl z-40 flex items-center justify-between px-4 border-b border-white/8">
         <div className="flex items-center gap-2.5">
-          <span className="w-8 h-8 rounded-lg bg-amber-500 text-zinc-950 flex items-center justify-center shrink-0">
+          <span className="w-8 h-8 rounded-full bg-teal-500 text-black flex items-center justify-center shrink-0">
             <span className="material-symbols-outlined filled text-[18px]">
               graphic_eq
             </span>
@@ -253,7 +262,7 @@ const AdminLayout = () => {
             type="button"
             onClick={() => navigate("/admin/songs/upload")}
             aria-label="Upload new song"
-            className="h-9 px-3 rounded-full bg-amber-500 text-zinc-950 font-bold text-xs flex items-center gap-1 shadow-md"
+            className="h-9 px-3.5 rounded-full bg-teal-500 text-black font-bold text-xs flex items-center gap-1 shadow-md cursor-pointer"
           >
             <span className="material-symbols-outlined text-[17px]">add</span>
             <span>Upload</span>
@@ -262,7 +271,7 @@ const AdminLayout = () => {
             type="button"
             onClick={() => navigate("/")}
             aria-label="Back to Player"
-            className="w-9 h-9 rounded-full bg-white/[0.06] border border-white/[0.08] text-zinc-200 flex items-center justify-center hover:bg-white/[0.12]"
+            className="w-9 h-9 rounded-full bg-surface-card border border-white/8 text-zinc-200 flex items-center justify-center hover:bg-surface-high cursor-pointer"
           >
             <span className="material-symbols-outlined text-[18px]">home</span>
           </button>
@@ -270,7 +279,7 @@ const AdminLayout = () => {
       </div>
 
       {/* --- MAIN CONTENT --- */}
-      <main className="flex-1 w-full h-full overflow-y-auto custom-scrollbar bg-[#09090d] pt-20 pb-22 px-4 sm:px-6 md:p-8">
+      <main className="flex-1 min-w-0 w-full h-full overflow-y-auto overflow-x-hidden custom-scrollbar bg-black pt-20 pb-24 px-4 sm:px-6 md:p-8">
         <Outlet />
       </main>
     </div>

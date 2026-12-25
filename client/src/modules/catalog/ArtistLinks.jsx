@@ -21,7 +21,7 @@ const ArtistLinks = ({ song, className = "", linkClassName = "" }) => {
                 e.stopPropagation();
                 navigate(`/artist/${artist._id}`);
               }}
-              className={`hover:underline hover:text-amber-300 transition-colors text-left cursor-pointer ${linkClassName}`}
+              className={`hover:underline hover:text-teal-300 transition-colors text-left cursor-pointer ${linkClassName}`}
             >
               {artist.name}
             </button>

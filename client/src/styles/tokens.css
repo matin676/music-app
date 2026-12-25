@@ -1,24 +1,23 @@
 /**
- * Apna Player — Studio Obsidian & Warm Amber Design Tokens
+ * Apna Player - Pure Dark AMOLED & Material Design 3 Expressive Tokens
  *
- * Tactile dark surface hierarchy, crisp hairline borders, expressive Syne display
- * typography paired with Plus Jakarta Sans UI copy and JetBrains Mono metrics.
+ * True #000000 OLED canvas with ultra-deep tonal charcoal tiers (#0A0A0A, #121212, #1A1A1A),
+ * crisp hairline borders, expressive pill/squircle geometry, and warm amber contrast.
  */
 
 :root {
-  /* Primary Accent — Warm Amber Copper */
-  --color-primary: #f59e0b;
-  --color-primary-hover: #fbbf24;
-  --color-primary-container: rgba(245, 158, 11, 0.16);
-  --color-on-primary: #09090d;
-  --color-on-primary-container: #fde68a;
-  --color-primary-glow: rgba(245, 158, 11, 0.35);
-  --color-primary-raw: 245, 158, 11;
+  /* Primary Accent - Studio Signal Teal (--color-primary defined in @theme) */
+  --color-primary-hover: #2dd4bf;
+  --color-primary-container: rgba(20, 184, 166, 0.14);
+  --color-on-primary: #000000;
+  --color-on-primary-container: #99f6e4;
+  --color-primary-glow: rgba(20, 184, 166, 0.32);
+  --color-primary-raw: 20, 184, 166;
 
   /* Secondary & Semantic Accents */
   --color-secondary: #34d399;
-  --color-secondary-container: rgba(245, 158, 11, 0.14);
-  --color-on-secondary-container: #fde68a;
+  --color-secondary-container: rgba(52, 211, 153, 0.14);
+  --color-on-secondary-container: #a7f3d0;
   --color-tertiary: #38bdf8;
   --color-tertiary-container: rgba(56, 189, 248, 0.14);
 
@@ -26,43 +25,43 @@
   --color-info: #38bdf8;
   --color-warning: #fbbf24;
   --color-error: #f87171;
-  --color-on-error: #2b0909;
-  --color-error-container: rgba(248, 113, 113, 0.15);
+  --color-on-error: #1f0505;
+  --color-error-container: rgba(248, 113, 113, 0.14);
 
-  /* Obsidian Surface Scale */
-  --md3-surface: #13131a;
-  --md3-surface-dim: #0c0c11;
-  --md3-surface-bright: #2a2a36;
-  --md3-surface-container-lowest: #09090d;
-  --md3-surface-container-low: #101016;
-  --md3-surface-container: #15151d;
-  --md3-surface-container-high: #1c1c26;
-  --md3-surface-container-highest: #242431;
+  /* Pure Dark AMOLED Surface Scale */
+  --md3-surface: #09090b;
+  --md3-surface-dim: #000000;
+  --md3-surface-bright: #222228;
+  --md3-surface-container-lowest: #000000;
+  --md3-surface-container-low: #09090b;
+  --md3-surface-container: #111114;
+  --md3-surface-container-high: #18181c;
+  --md3-surface-container-highest: #222228;
 
-  /* Text Hierarchy */
+  /* High-Contrast OLED Text Hierarchy */
   --md3-on-surface: #f4f4f6;
-  --md3-on-surface-variant: #a1a1b0;
-  --md3-outline: #717182;
+  --md3-on-surface-variant: #a1a1aa;
+  --md3-outline: #71717a;
   --md3-outline-variant: rgba(255, 255, 255, 0.08);
 
   /* Semantic Aliases */
-  --color-bg-primary: #09090d;
-  --color-bg-secondary: #101016;
-  --color-bg-elevated: #1c1c26;
-  --color-bg-player: #13131b;
-  --color-bg-card: #15151d;
-  --color-bg-glass: rgba(255, 255, 255, 0.04);
-  --color-bg-overlay: rgba(5, 5, 9, 0.72);
-  --color-bg-hover: rgba(255, 255, 255, 0.07);
+  --color-bg-primary: #000000;
+  --color-bg-secondary: #09090b;
+  --color-bg-elevated: #18181c;
+  --color-bg-player: #09090b;
+  --color-bg-card: #111114;
+  --color-bg-glass: rgba(9, 9, 11, 0.8);
+  --color-bg-overlay: rgba(0, 0, 0, 0.84);
+  --color-bg-hover: rgba(255, 255, 255, 0.06);
 
-  --color-text-primary: #f4f4f6;
-  --color-text-secondary: #a1a1b0;
-  --color-text-muted: #717182;
-  --color-text-inverse: #09090d;
+  --color-text-primary: #f5f5f7;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #71717a;
+  --color-text-inverse: #000000;
 
   --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-light: rgba(255, 255, 255, 0.06);
-  --color-border-hover: rgba(255, 255, 255, 0.16);
+  --color-border-light: rgba(255, 255, 255, 0.07);
+  --color-border-hover: rgba(255, 255, 255, 0.18);
 
   /* Z-Index Scale */
   --z-base: 1;
@@ -81,108 +80,97 @@
   --player-height: 84px;
   --bottom-nav-height: 76px;
 
-  /* Typography */
-  --font-display: "Syne", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-heading: "Syne", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* Typography (--font-display / --font-sans / --font-mono defined in @theme) */
+  --font-heading: var(--font-display);
+  --font-body: var(--font-sans);
 
-  /* Radii */
+  /* Material 3 Expressive Radii */
   --radius-none: 0px;
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-2xl: 28px;
   --radius-full: 9999px;
 
-  /* Motion */
+  /* Liquid Motion Curves */
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: 150ms var(--ease-standard);
-  --transition-normal: 250ms var(--ease-standard);
-  --transition-slow: 400ms var(--ease-emphasized);
+  --transition-fast: 160ms var(--ease-standard);
+  --transition-normal: 260ms var(--ease-standard);
+  --transition-slow: 420ms var(--ease-emphasized);
 
-  /* Elevation */
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.58);
-  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.72);
+  /* Subtle OLED Depth */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.65);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.78);
+  --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.86);
+  --shadow-xl: 0 28px 72px rgba(0, 0, 0, 0.94);
   --md3-shadow-1: var(--shadow-sm);
   --md3-shadow-2: var(--shadow-md);
   --md3-shadow-3: var(--shadow-lg);
 }
 
-/* Material Symbols Outlined */
-.material-symbols-outlined {
-  font-family: "Material Symbols Outlined";
-  font-weight: normal;
-  font-style: normal;
-  font-size: 24px;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
-  display: inline-block;
-  white-space: nowrap;
-  word-wrap: normal;
-  direction: ltr;
-  -webkit-font-feature-settings: "liga";
-  font-feature-settings: "liga";
-  -webkit-font-smoothing: antialiased;
+/* Material Symbols Outlined Filled Variant */
+@layer components {
+  .material-symbols-outlined.filled {
+    font-variation-settings:
+      "FILL" 1,
+      "wght" 500;
+  }
 }
 
-.material-symbols-outlined.filled {
-  font-variation-settings: "FILL" 1, "wght" 500;
-}
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar,
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
 
-/* Surface helpers */
-.studio-card {
-  background: var(--md3-surface-container);
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-lg);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-}
+  .no-scrollbar,
+  .scrollbar-hide {
+    scrollbar-width: none;
+  }
 
-.studio-card:hover {
-  background: var(--md3-surface-container-high);
-  border-color: var(--color-border-hover);
-}
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+    scrollbar-gutter: stable;
+  }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
 
-.no-scrollbar::-webkit-scrollbar,
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
 
-.no-scrollbar,
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 9999px;
+  }
 
-.custom-scrollbar::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(45, 212, 191, 0.45);
+  }
 
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-}
+  .animate-eq-1 {
+    animation: eq-bar 0.72s ease-in-out infinite;
+  }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
-  border-radius: 9999px;
-}
+  .animate-eq-2 {
+    animation: eq-bar 0.92s ease-in-out 0.14s infinite;
+  }
 
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 158, 11, 0.45);
+  .animate-eq-3 {
+    animation: eq-bar 0.78s ease-in-out 0.28s infinite;
+  }
 }
 
 @keyframes eq-bar {
-  0%, 100% {
+  0%,
+  100% {
     transform: scaleY(0.28);
   }
   50% {
@@ -190,12 +178,11 @@
   }
 }
 
-.animate-eq-1 {
-  animation: eq-bar 0.75s ease-in-out infinite;
-}
-.animate-eq-2 {
-  animation: eq-bar 0.95s ease-in-out 0.15s infinite;
-}
-.animate-eq-3 {
-  animation: eq-bar 0.8s ease-in-out 0.3s infinite;
+@keyframes shimmer {
+  0% {
+    transform: translateX(-200%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
 }

@@ -1,12 +1,13 @@
 import { motion } from "framer-motion";
+import { PAGE_TRANSITION } from "@/utils/motion";
 
 const PageTransition = ({ children, className = "" }) => (
   <motion.div
-    initial={{ opacity: 0, y: 12 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -6 }}
-    transition={{ duration: 0.22, ease: "easeOut" }}
-    className={`w-full min-h-full ${className}`}
+    variants={PAGE_TRANSITION}
+    initial="initial"
+    animate="animate"
+    exit="exit"
+    className={`w-full min-h-full bg-black ${className}`}
   >
     {children}
   </motion.div>

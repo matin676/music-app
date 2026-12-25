@@ -67,9 +67,9 @@ const RecentlyPlayed = () => {
         </div>
       </div>
 
-      <div className="flex gap-4 overflow-x-auto pb-3 scrollbar-hide">
+      <div className="flex gap-4 overflow-x-auto pb-3 scrollbar-hide snap-x snap-mandatory">
         {songs.slice(0, 12).map((song, idx) => (
-          <div key={song._id} className="w-40 sm:w-44 md:w-48 shrink-0">
+          <div key={song._id} className="w-40 sm:w-44 md:w-48 shrink-0 snap-start">
             <SongCard
               data={song}
               index={idx}

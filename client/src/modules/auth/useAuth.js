@@ -37,6 +37,8 @@ export const syncFirebaseSession = async (userCred) => {
 export const useAuth = () => {
   const firebaseAuth = getAuth(app);
   const navigate = useNavigate();
+  const navigateRef = useRef(navigate);
+  navigateRef.current = navigate;
   const queryClient = useQueryClient();
   const setUser = useUserStore((s) => s.setUser);
   const [isSyncing, setIsSyncing] = useState(true);
@@ -59,7 +61,7 @@ export const useAuth = () => {
         window.localStorage.setItem("auth", "true");
 
         if (window.location.pathname === "/welcome") {
-          navigate("/", { replace: true });
+          navigateRef.current("/", { replace: true });
         }
       } catch (error) {
         if (authSeqRef.current !== seq) return;
@@ -77,7 +79,7 @@ export const useAuth = () => {
         }
       }
     },
-    [navigate, setUser],
+    [setUser],
   );
 
   useEffect(() => {

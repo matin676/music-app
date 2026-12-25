@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 import { useArtists, useUpdateAlbum } from "@/hooks/queries";
@@ -73,10 +73,10 @@ const EditAlbum = ({ data, close, refreshData }) => {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 12 }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-[#12121a] w-full max-w-2xl h-[85vh] md:h-auto md:max-h-[88vh] rounded-t-3xl md:rounded-2xl flex flex-col shadow-2xl relative border border-white/[0.1] overflow-hidden"
+        className="bg-surface-low w-full max-w-2xl h-[85vh] md:h-auto md:max-h-[88vh] rounded-t-3xl md:rounded-2xl flex flex-col shadow-2xl relative border border-white/10 overflow-hidden"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 md:px-6 md:py-5 border-b border-white/[0.06] shrink-0">
+        <div className="flex items-center justify-between px-5 py-4 md:px-6 md:py-5 border-b border-white/6 shrink-0">
           <p className="font-display text-lg md:text-xl font-bold text-white">
             Edit Album
           </p>
@@ -84,7 +84,7 @@ const EditAlbum = ({ data, close, refreshData }) => {
             type="button"
             onClick={close}
             aria-label="Close edit album modal"
-            className="w-9 h-9 rounded-full text-zinc-400 hover:text-white hover:bg-white/[0.08] flex items-center justify-center transition-colors"
+            className="w-9 h-9 rounded-full text-zinc-400 hover:text-white hover:bg-white/8 flex items-center justify-center transition-colors"
           >
             <span className="material-symbols-outlined text-xl">close</span>
           </button>
@@ -109,13 +109,13 @@ const EditAlbum = ({ data, close, refreshData }) => {
 
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-              Album Name <span className="text-amber-400">*</span>
+              Album Name <span className="text-teal-400">*</span>
             </label>
             <input
               type="text"
               maxLength={200}
               placeholder="e.g. Dark Side of the Moon"
-              className="w-full px-4 py-3 rounded-xl text-sm md:text-base font-semibold text-white outline-none border border-white/[0.08] bg-[#0d0d14] placeholder:text-zinc-500 focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-all"
+              className="w-full px-4 py-3 rounded-xl text-sm md:text-base font-semibold text-white outline-none border border-white/8 bg-surface-card placeholder:text-zinc-500 focus:border-teal-500/60 focus:ring-1 focus:ring-teal-500/30 transition-all"
               value={albumName}
               onChange={(e) => setAlbumName(e.target.value)}
             />
@@ -131,7 +131,7 @@ const EditAlbum = ({ data, close, refreshData }) => {
                 list="edit-album-artists"
                 maxLength={200}
                 placeholder="Select or type artist name"
-                className="w-full px-4 py-3 rounded-xl border border-white/[0.08] bg-[#0d0d14] text-sm font-medium text-white placeholder:text-zinc-500 outline-none focus:border-amber-500/60 transition-all"
+                className="w-full px-4 py-3 rounded-xl border border-white/8 bg-surface-card text-sm font-medium text-white placeholder:text-zinc-500 outline-none focus:border-teal-500/60 transition-all"
                 value={artistName}
                 onChange={(e) => setArtistName(e.target.value)}
               />
@@ -151,7 +151,7 @@ const EditAlbum = ({ data, close, refreshData }) => {
                 min={1900}
                 max={2100}
                 placeholder="e.g. 2024"
-                className="w-full px-4 py-3 rounded-xl border border-white/[0.08] bg-[#0d0d14] text-sm font-mono text-white placeholder:text-zinc-500 outline-none focus:border-amber-500/60 transition-all"
+                className="w-full px-4 py-3 rounded-xl border border-white/8 bg-surface-card text-sm font-mono text-white placeholder:text-zinc-500 outline-none focus:border-teal-500/60 transition-all"
                 value={releaseYear}
                 onChange={(e) => setReleaseYear(e.target.value)}
               />
@@ -166,7 +166,7 @@ const EditAlbum = ({ data, close, refreshData }) => {
               rows="3"
               maxLength={2000}
               placeholder="Write notes or background about this album..."
-              className="w-full bg-[#0d0d14] border border-white/[0.08] rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-all resize-none"
+              className="w-full bg-surface-card border border-white/8 rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-teal-500/60 focus:ring-1 focus:ring-teal-500/30 transition-all resize-none"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
             />
@@ -179,12 +179,12 @@ const EditAlbum = ({ data, close, refreshData }) => {
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-4 md:px-6 border-t border-white/[0.06] bg-[#0d0d14]/80 shrink-0 flex items-center justify-end gap-2.5">
+        <div className="px-5 py-4 md:px-6 border-t border-white/6 bg-surface-card/80 shrink-0 flex items-center justify-end gap-2.5">
           <button
             type="button"
             onClick={close}
             disabled={isSaving}
-            className="px-5 py-2 rounded-full text-sm font-semibold text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors"
+            className="px-5 py-2 rounded-full text-sm font-semibold text-zinc-400 hover:text-white hover:bg-white/6 transition-colors"
           >
             Cancel
           </button>
@@ -193,7 +193,7 @@ const EditAlbum = ({ data, close, refreshData }) => {
             whileTap={{ scale: 0.97 }}
             disabled={isSaving}
             onClick={updateAlbumData}
-            className="px-6 py-2 rounded-full text-zinc-950 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-amber-500/20 text-sm font-bold transition-all"
+            className="px-6 py-2 rounded-full text-zinc-950 bg-teal-500 hover:bg-teal-400 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-teal-500/20 text-sm font-bold transition-all"
           >
             {isSaving ? "Updating..." : "Save Changes"}
           </motion.button>

@@ -11,18 +11,21 @@ build/
 client/dist/
 client/dev-dist/
 server/dist/
+.next/
+out/
+
+# Companion Android workspace (excluded from web git commits/pushes)
+android/
 android/build/
 android/app/build/
 android/.gradle/
-.next/
-out/
 
 # Testing & coverage
 coverage/
 client/coverage/
 server/coverage/
 
-# Environment variables & local secrets (keep .env.example / local.properties.example tracked)
+# Environment variables & local secrets (keep .env.example tracked)
 .env
 .env.*
 !.env.example
@@ -33,7 +36,6 @@ server/.env
 server/.env.*
 !server/.env.example
 **/local.properties
-android/app/google-services.json
 *.keystore
 *.jks
 

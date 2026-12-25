@@ -1,19 +1,18 @@
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 import usePlayerStore from "@/stores/usePlayerStore";
 import useUIStore from "@/stores/useUIStore";
 import { useSimilarSongs } from "@/hooks/queries";
 import { displayArtist } from "@/utils/displayUtils";
+import { PILL_SPRING } from "@/utils/motion";
 import ProgressiveImage from "@/modules/shared/ProgressiveImage";
 import ArtistLinks from "@/modules/catalog/ArtistLinks";
 import LyricsView from "./LyricsView";
 
 /**
- * SessionDeck — Persistent Desktop Live Listening Inspector (xl+)
- *
- * Keeps Queue, Similar Radio recommendations, and Lyrics visible
- * side-by-side without interrupting browsing.
+ * SessionDeck - Pure AMOLED Persistent Desktop Live Listening Inspector (xl+)
  */
 const SessionDeck = () => {
   const navigate = useNavigate();
@@ -61,14 +60,14 @@ const SessionDeck = () => {
   return (
     <aside
       aria-label="Live listening session deck"
-      className="hidden xl:flex flex-col w-84 shrink-0 border-l border-white/[0.06] bg-[#0d0d13]/95 pt-18 pb-24 h-full overflow-hidden"
+      className="hidden xl:flex flex-col w-84 shrink-0 border-l border-white/8 bg-surface-low pt-18 pb-24 h-full overflow-hidden"
     >
       {/* Active Track Card */}
-      <div className="px-4 py-3 border-b border-white/[0.06]">
-        <div className="flex items-center justify-between mb-2.5">
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-amber-400">
+      <div className="px-4 py-3.5 border-b border-white/8">
+        <div className="flex items-center justify-between mb-3">
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-teal-400">
             <span
-              className={`w-1.5 h-1.5 rounded-full bg-amber-400 ${
+              className={`w-1.5 h-1.5 rounded-full bg-teal-400 ${
                 isPlaying ? "animate-pulse" : "opacity-50"
               }`}
             />
@@ -78,7 +77,7 @@ const SessionDeck = () => {
             <button
               type="button"
               onClick={() => navigate("/player")}
-              className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors"
+              className="w-8 h-8 rounded-full text-zinc-400 hover:text-white hover:bg-surface-high flex items-center justify-center transition-colors cursor-pointer"
               title="Open Cinema Player"
               aria-label="Open Cinema Player"
             >
@@ -89,7 +88,7 @@ const SessionDeck = () => {
             <button
               type="button"
               onClick={toggleSessionDeck}
-              className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors"
+              className="w-8 h-8 rounded-full text-zinc-400 hover:text-white hover:bg-surface-high flex items-center justify-center transition-colors cursor-pointer"
               title="Collapse Session Deck (Q)"
               aria-label="Collapse Session Deck"
             >
@@ -100,12 +99,12 @@ const SessionDeck = () => {
           </div>
         </div>
 
-        <div className="flex items-center gap-3 p-2.5 rounded-xl bg-white/[0.035] border border-white/[0.06]">
+        <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-surface-card border border-white/8">
           <ProgressiveImage
             src={currentSong.imageURL}
             width={140}
             alt={`${currentSong.name} cover`}
-            wrapperClassName="w-12 h-12 rounded-lg shrink-0"
+            wrapperClassName="w-12 h-12 rounded-xl shrink-0"
           />
           <div className="min-w-0 flex-1">
             <p className="text-sm font-bold text-white truncate">
@@ -117,30 +116,33 @@ const SessionDeck = () => {
           </div>
         </div>
 
-        {/* Mode Switch */}
-        <div className="grid grid-cols-2 gap-1.5 mt-3 p-1 rounded-xl bg-white/[0.04]">
-          <button
-            type="button"
-            onClick={() => setActiveTab("queue")}
-            className={`py-1.5 rounded-lg text-xs font-bold transition-colors ${
-              activeTab === "queue"
-                ? "bg-amber-500 text-zinc-950"
-                : "text-zinc-400 hover:text-white"
-            }`}
-          >
-            Up Next ({upNext.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("lyrics")}
-            className={`py-1.5 rounded-lg text-xs font-bold transition-colors ${
-              activeTab === "lyrics"
-                ? "bg-amber-500 text-zinc-950"
-                : "text-zinc-400 hover:text-white"
-            }`}
-          >
-            Lyrics
-          </button>
+        {/* Expressive Liquid Mode Switch */}
+        <div className="grid grid-cols-2 gap-1 mt-3 p-1 rounded-full bg-surface-card border border-white/6">
+          {[
+            { id: "queue", label: `Up Next (${upNext.length})` },
+            { id: "lyrics", label: "Lyrics" },
+          ].map((tab) => {
+            const selected = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`relative py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                  selected ? "text-black" : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                {selected && (
+                  <motion.div
+                    layoutId="sessionDeckTabPill"
+                    className="absolute inset-0 rounded-full bg-teal-500"
+                    transition={PILL_SPRING}
+                  />
+                )}
+                <span className="relative z-10">{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -157,7 +159,7 @@ const SessionDeck = () => {
                   <button
                     type="button"
                     onClick={clearUpcoming}
-                    className="text-[11px] font-semibold text-zinc-400 hover:text-amber-300 transition-colors"
+                    className="text-[11px] font-semibold text-zinc-400 hover:text-teal-300 transition-colors cursor-pointer"
                   >
                     Clear
                   </button>
@@ -168,7 +170,7 @@ const SessionDeck = () => {
                     return (
                       <div
                         key={`${song._id}-${actualIdx}`}
-                        className="group flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/[0.06] transition-colors"
+                        className="group flex items-center gap-2.5 p-2 rounded-2xl hover:bg-surface-card transition-colors"
                       >
                         <button
                           type="button"
@@ -176,13 +178,13 @@ const SessionDeck = () => {
                             setCurrentIndex(actualIdx);
                             setPlaying(true);
                           }}
-                          className="flex items-center gap-2.5 flex-1 min-w-0 text-left"
+                          className="flex items-center gap-2.5 flex-1 min-w-0 text-left cursor-pointer"
                         >
                           <ProgressiveImage
                             src={song.imageURL}
                             width={100}
                             alt={song.name}
-                            wrapperClassName="w-9 h-9 rounded-lg shrink-0"
+                            wrapperClassName="w-9 h-9 rounded-xl shrink-0"
                           />
                           <div className="min-w-0 flex-1">
                             <p className="text-xs font-semibold text-zinc-100 truncate">
@@ -197,7 +199,7 @@ const SessionDeck = () => {
                           type="button"
                           onClick={() => removeFromQueue(actualIdx)}
                           aria-label={`Remove ${song.name}`}
-                          className="opacity-0 group-hover:opacity-100 p-1 rounded-md text-zinc-500 hover:text-red-400 transition-all"
+                          className="opacity-0 group-hover:opacity-100 p-1.5 rounded-full text-zinc-500 hover:text-red-400 hover:bg-red-500/10 transition-all"
                         >
                           <span className="material-symbols-outlined text-[15px]">
                             close
@@ -209,7 +211,7 @@ const SessionDeck = () => {
                 </div>
               </div>
             ) : (
-              <div className="text-center py-6 px-3 rounded-xl bg-white/[0.025] border border-white/[0.05]">
+              <div className="text-center py-6 px-3 rounded-2xl bg-surface-card border border-white/6">
                 <span className="material-symbols-outlined text-2xl text-zinc-600 mb-1">
                   queue_music
                 </span>
@@ -219,23 +221,22 @@ const SessionDeck = () => {
               </div>
             )}
 
-            {/* Instant Radio Queue Additions */}
             {suggestedAdditions.length > 0 && (
-              <div className="pt-2 border-t border-white/[0.06]">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-amber-400/90 px-1.5 mb-2">
+              <div className="pt-3 border-t border-white/8">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-teal-400/90 px-1.5 mb-2">
                   Similar Radio • Quick Queue
                 </p>
                 <div className="space-y-1">
                   {suggestedAdditions.map((song) => (
                     <div
                       key={song._id}
-                      className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/[0.05] transition-colors"
+                      className="flex items-center gap-2.5 p-2 rounded-2xl hover:bg-surface-card transition-colors"
                     >
                       <ProgressiveImage
                         src={song.imageURL}
                         width={100}
                         alt={song.name}
-                        wrapperClassName="w-9 h-9 rounded-lg shrink-0"
+                        wrapperClassName="w-9 h-9 rounded-xl shrink-0"
                       />
                       <div className="min-w-0 flex-1">
                         <p className="text-xs font-semibold text-zinc-200 truncate">
@@ -252,7 +253,7 @@ const SessionDeck = () => {
                           toast.success(`Queued "${song.name}"`);
                         }}
                         aria-label={`Queue ${song.name}`}
-                        className="w-7 h-7 rounded-full bg-white/[0.06] hover:bg-amber-500 hover:text-zinc-950 text-zinc-300 flex items-center justify-center transition-colors shrink-0"
+                        className="w-8 h-8 rounded-full bg-surface-high hover:bg-teal-500 hover:text-black text-zinc-300 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                         title="Add to queue"
                       >
                         <span className="material-symbols-outlined text-[16px]">

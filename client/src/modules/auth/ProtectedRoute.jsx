@@ -8,9 +8,9 @@ const ProtectedRoute = ({ children, adminOnly = false }) => {
 
   if (!user) {
     return (
-      <section className="min-h-[60vh] w-full flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md rounded-3xl bg-[#14141d] border border-white/10 p-8 text-center shadow-2xl">
-          <div className="w-12 h-12 mx-auto mb-4 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center">
+      <section className="min-h-[60vh] w-full flex items-center justify-center px-4 py-12 bg-black">
+        <div className="w-full max-w-md rounded-[28px] bg-surface-low border border-white/10 p-8 text-center shadow-2xl">
+          <div className="w-13 h-13 mx-auto mb-4 rounded-full bg-teal-500/15 border border-teal-500/30 text-teal-400 flex items-center justify-center">
             <span className="material-symbols-outlined text-2xl">lock</span>
           </div>
           <h1 className="font-display text-2xl font-bold text-white mb-2">
@@ -23,7 +23,7 @@ const ProtectedRoute = ({ children, adminOnly = false }) => {
 
           {error && (
             <div
-              className="mb-4 rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-xs text-red-300"
+              className="mb-4 rounded-2xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-xs text-red-300"
               role="alert"
             >
               {error}
@@ -35,10 +35,10 @@ const ProtectedRoute = ({ children, adminOnly = false }) => {
               type="button"
               onClick={() => signInWithGoogle()}
               disabled={isLoading}
-              className="w-full h-11 rounded-full bg-amber-500 hover:bg-amber-400 text-[#09090d] font-bold text-sm flex items-center justify-center gap-2 transition disabled:opacity-60 cursor-pointer"
+              className="w-full h-11 rounded-full bg-teal-500 hover:bg-teal-400 text-black font-bold text-sm flex items-center justify-center gap-2 transition disabled:opacity-60 cursor-pointer"
             >
               {isLoading ? (
-                <span className="inline-block w-4 h-4 border-2 border-[#09090d] border-t-transparent rounded-full animate-spin" />
+                <span className="inline-block w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
               ) : (
                 <span className="material-symbols-outlined text-lg">login</span>
               )}

@@ -53,11 +53,10 @@ export const useSongDurations = (songs) => {
 
   useEffect(() => {
     if (!songs || songs.length === 0) {
-      setResolvedSongs([]);
+      songsKeyRef.current = "";
+      setResolvedSongs((prev) => (prev.length === 0 ? prev : []));
       return;
     }
-
-    const key = songs.map((s) => s._id).join(",");
 
     const merged = songs.map((s) => {
       if (s.duration && s.duration > 0) return s;
@@ -65,10 +64,21 @@ export const useSongDurations = (songs) => {
       if (cached && cached > 0) return { ...s, duration: cached };
       return s;
     });
-    setResolvedSongs(merged);
 
-    if (key === songsKeyRef.current) return;
-    songsKeyRef.current = key;
+    const resolvedKey = merged
+      .map((s) => `${s._id}:${s.duration || 0}`)
+      .join(",");
+
+    setResolvedSongs((prev) => {
+      const prevKey = prev
+        .map((s) => `${s._id}:${s.duration || 0}`)
+        .join(",");
+      return prevKey === resolvedKey ? prev : merged;
+    });
+
+    const idKey = songs.map((s) => s._id).join(",");
+    if (idKey === songsKeyRef.current) return;
+    songsKeyRef.current = idKey;
 
     const needResolving = songs.filter(
       (s) => !s.duration && s.songURL && !durationCache.has(s._id),

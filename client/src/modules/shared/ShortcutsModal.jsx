@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
+import { MODAL_OVERLAY_VARIANTS, MODAL_CARD_VARIANTS } from "@/utils/motion";
 
 const SHORTCUTS = [
   { keys: ["⌘K", "/"], label: "Open instant Command Search" },
@@ -17,10 +18,11 @@ const ShortcutsModal = ({ isOpen, onClose }) => {
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[600] bg-black/75 backdrop-blur-md flex items-center justify-center p-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-600 bg-black/82 backdrop-blur-xl flex items-center justify-center p-4"
+          variants={MODAL_OVERLAY_VARIANTS}
+          initial="initial"
+          animate="animate"
+          exit="exit"
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
@@ -29,16 +31,19 @@ const ShortcutsModal = ({ isOpen, onClose }) => {
           aria-labelledby="shortcuts-modal-title"
         >
           <motion.div
-            className="w-full max-w-md rounded-3xl bg-[#15151e] border border-white/12 p-6 shadow-2xl"
-            initial={{ opacity: 0, scale: 0.95, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 12 }}
+            className="w-full max-w-md rounded-[28px] bg-surface-low border border-white/12 p-6 shadow-2xl"
+            variants={MODAL_CARD_VARIANTS}
+            initial="initial"
+            animate="animate"
+            exit="exit"
           >
             <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/8">
               <div className="flex items-center gap-2.5">
-                <span className="material-symbols-outlined text-amber-400">
-                  keyboard
-                </span>
+                <div className="w-9 h-9 rounded-full bg-teal-500/15 border border-teal-500/25 flex items-center justify-center">
+                  <span className="material-symbols-outlined text-teal-400 text-[18px]">
+                    keyboard
+                  </span>
+                </div>
                 <h2
                   id="shortcuts-modal-title"
                   className="font-display text-lg font-bold text-white"
@@ -50,7 +55,7 @@ const ShortcutsModal = ({ isOpen, onClose }) => {
                 type="button"
                 onClick={onClose}
                 aria-label="Close shortcuts dialog"
-                className="w-8 h-8 rounded-full bg-white/6 hover:bg-white/12 text-zinc-400 hover:text-white flex items-center justify-center"
+                className="w-9 h-9 rounded-full bg-surface-card hover:bg-surface-high border border-white/8 text-zinc-400 hover:text-white flex items-center justify-center transition-colors"
               >
                 <span className="material-symbols-outlined text-[18px]">
                   close
@@ -69,7 +74,7 @@ const ShortcutsModal = ({ isOpen, onClose }) => {
                     {item.keys.map((k) => (
                       <kbd
                         key={k}
-                        className="px-2 py-0.5 rounded-md bg-white/8 border border-white/15 font-mono text-xs text-amber-300 font-semibold"
+                        className="px-2.5 py-0.5 rounded-full bg-surface-card border border-white/12 font-mono text-xs text-teal-300 font-semibold"
                       >
                         {k}
                       </kbd>

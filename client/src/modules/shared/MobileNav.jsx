@@ -2,6 +2,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import useUIStore from "@/stores/useUIStore";
 import { prefetchRoute } from "@/app/routes";
+import { PILL_SPRING } from "@/utils/motion";
 
 const MobileNav = () => {
   const location = useLocation();
@@ -16,10 +17,10 @@ const MobileNav = () => {
 
   return (
     <nav
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-white/8 backdrop-blur-xl bg-[#0b0b10]/95"
+      className="md:hidden fixed bottom-2.5 left-3 right-3 z-40 rounded-full border border-white/10 backdrop-blur-2xl bg-surface-low/95 shadow-[0_12px_40px_rgba(0,0,0,0.9)]"
       aria-label="Mobile navigation"
     >
-      <div className="flex items-center justify-around h-18 px-2">
+      <div className="flex items-center justify-around h-15 px-2">
         {tabs.map((tab) => {
           if (tab.action === "search") {
             return (
@@ -27,10 +28,10 @@ const MobileNav = () => {
                 key={tab.label}
                 type="button"
                 onClick={() => setCommandPaletteOpen(true)}
-                className="flex flex-col items-center justify-center gap-1 w-16 py-1 text-zinc-400 active:text-amber-300"
+                className="flex flex-col items-center justify-center gap-0.5 w-16 py-1 text-zinc-400 active:text-teal-300"
                 aria-label="Open command search"
               >
-                <div className="flex items-center justify-center w-12 h-8 rounded-xl">
+                <div className="flex items-center justify-center w-12 h-8 rounded-full">
                   <span className="material-symbols-outlined text-[21px]">
                     {tab.icon}
                   </span>
@@ -56,23 +57,23 @@ const MobileNav = () => {
               key={tab.label}
               to={tab.to}
               onTouchStart={() => prefetchRoute(tab.to)}
-              className="relative flex flex-col items-center justify-center gap-1 w-16 py-1"
+              className="relative flex flex-col items-center justify-center gap-0.5 w-16 py-1"
               aria-label={tab.label}
             >
               <div
-                className={`relative flex items-center justify-center w-12 h-8 rounded-xl transition-colors ${
-                  isActive ? "text-amber-300" : "text-zinc-400"
+                className={`relative flex items-center justify-center w-12 h-8 rounded-full transition-colors ${
+                  isActive ? "text-black" : "text-zinc-400"
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="mobileNavPill"
-                    className="absolute inset-0 rounded-xl bg-amber-500/15 border border-amber-500/25"
-                    transition={{ type: "spring", stiffness: 500, damping: 35 }}
+                    className="absolute inset-0 rounded-full bg-teal-500"
+                    transition={PILL_SPRING}
                   />
                 )}
                 <span
-                  className={`material-symbols-outlined text-[21px] relative z-10 ${
+                  className={`material-symbols-outlined text-[20px] relative z-10 ${
                     isActive ? "filled" : ""
                   }`}
                 >
@@ -81,7 +82,7 @@ const MobileNav = () => {
               </div>
               <span
                 className={`text-[10.5px] font-semibold tracking-wide ${
-                  isActive ? "text-amber-300" : "text-zinc-500"
+                  isActive ? "text-teal-400" : "text-zinc-500"
                 }`}
               >
                 {tab.label}

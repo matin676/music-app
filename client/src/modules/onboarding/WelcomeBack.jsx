@@ -16,17 +16,17 @@ const WelcomeBack = () => {
   }, [navigate]);
 
   return (
-    <div className="h-screen w-full bg-[#09090d] text-white flex items-center justify-center relative overflow-hidden">
-      <div className="absolute top-[-20%] right-[-20%] w-[50%] h-[50%] bg-amber-500/15 blur-[130px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-[-20%] left-[-20%] w-[50%] h-[50%] bg-white/[0.04] blur-[130px] rounded-full pointer-events-none" />
+    <div className="h-screen w-full bg-black text-white flex items-center justify-center relative overflow-hidden">
+      <div className="studio-grain absolute inset-0 opacity-60 pointer-events-none" />
+      <div className="absolute top-[-20%] right-[-20%] w-[50%] h-[50%] bg-teal-500/12 blur-[130px] rounded-full pointer-events-none" />
 
       <motion.div
         initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
         className="z-10 text-center px-6"
       >
-        <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-amber-500 flex items-center justify-center shadow-lg shadow-amber-500/25">
-          <span className="material-symbols-outlined text-[#09090d] text-4xl font-bold">
+        <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-teal-500 flex items-center justify-center shadow-[0_0_32px_rgba(20,184,166,0.38)]">
+          <span className="material-symbols-outlined text-black text-4xl font-bold">
             check
           </span>
         </div>

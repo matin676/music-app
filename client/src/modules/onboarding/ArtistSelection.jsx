@@ -66,14 +66,14 @@ const ArtistSelection = ({
       className={
         embedded
           ? "w-full text-white"
-          : "min-h-screen w-full bg-[#09090d] text-white flex flex-col p-6 md:p-12 pb-28 relative overflow-y-auto"
+          : "min-h-screen w-full bg-black text-white flex flex-col p-6 md:p-12 pb-28 relative overflow-y-auto"
       }
     >
       <div className="max-w-5xl mx-auto w-full mb-8">
         {!embedded && (
           <div className="flex justify-between items-center mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+              <div className="w-8 h-8 rounded-lg bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-400">
                 <span className="material-symbols-outlined text-sm">
                   graphic_eq
                 </span>
@@ -85,7 +85,7 @@ const ArtistSelection = ({
             <div className="flex items-center gap-3 text-xs font-mono text-zinc-400">
               <span>Step 2 of 2</span>
               <div className="w-28 h-1 bg-white/10 rounded-full overflow-hidden">
-                <div className="h-full w-full bg-amber-500 rounded-full" />
+                <div className="h-full w-full bg-teal-500 rounded-full" />
               </div>
             </div>
           </div>
@@ -104,7 +104,7 @@ const ArtistSelection = ({
           ? [...Array(10)].map((_, i) => (
               <div
                 key={i}
-                className="aspect-square rounded-full bg-white/[0.06] animate-pulse"
+                className="aspect-square rounded-full bg-white/6 animate-pulse"
               />
             ))
           : artists.map((artist) => {
@@ -120,7 +120,7 @@ const ArtistSelection = ({
                   <div
                     className={`relative w-full aspect-square rounded-full overflow-hidden border-2 transition-all duration-300 ${
                       isSelected
-                        ? "border-amber-500 shadow-lg shadow-amber-500/20"
+                        ? "border-teal-500 shadow-lg shadow-teal-500/20"
                         : "border-white/10 group-hover:border-white/30"
                     }`}
                   >
@@ -134,8 +134,8 @@ const ArtistSelection = ({
                       loading="lazy"
                     />
                     {isSelected && (
-                      <div className="absolute inset-0 bg-amber-500/35 flex items-center justify-center backdrop-blur-[2px]">
-                        <span className="material-symbols-outlined text-[#09090d] bg-amber-400 rounded-full p-1.5 text-2xl font-bold">
+                      <div className="absolute inset-0 bg-teal-500/35 flex items-center justify-center backdrop-blur-[2px]">
+                        <span className="material-symbols-outlined text-black bg-teal-400 rounded-full p-1.5 text-2xl font-bold">
                           check
                         </span>
                       </div>
@@ -144,7 +144,7 @@ const ArtistSelection = ({
                   <span
                     className={`text-sm font-semibold text-center truncate w-full ${
                       isSelected
-                        ? "text-amber-400"
+                        ? "text-teal-400"
                         : "text-zinc-300 group-hover:text-white"
                     }`}
                   >
@@ -156,7 +156,7 @@ const ArtistSelection = ({
       </div>
 
       {!embedded && (
-        <div className="fixed bottom-0 left-0 right-0 p-6 z-40 bg-gradient-to-t from-[#09090d] via-[#09090d]/90 to-transparent">
+        <div className="fixed bottom-0 left-0 right-0 p-6 z-40 bg-linear-to-t from-black via-black/92 to-transparent">
           <div className="max-w-5xl mx-auto flex items-center justify-between">
             <button
               type="button"
@@ -172,8 +172,8 @@ const ArtistSelection = ({
               disabled={!canProceed}
               className={`px-7 py-3 rounded-full font-bold text-sm transition-all flex items-center gap-2 ${
                 canProceed
-                  ? "bg-amber-500 hover:bg-amber-400 text-[#09090d] shadow-lg shadow-amber-500/20"
-                  : "bg-white/10 text-zinc-500 cursor-not-allowed"
+                  ? "bg-teal-500 hover:bg-teal-400 text-black shadow-[0_6px_24px_rgba(20,184,166,0.3)] cursor-pointer"
+                  : "bg-surface-card text-zinc-500 border border-white/8 cursor-not-allowed"
               }`}
             >
               Finish

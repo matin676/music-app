@@ -39,8 +39,8 @@ export default defineConfig({
         short_name: "Apna Player",
         description:
           "Stream your favorite tracks, build custom playlists, and explore curated music on Apna Player.",
-        theme_color: "#f59e0b",
-        background_color: "#09090d",
+        theme_color: "#14b8a6",
+        background_color: "#000000",
         display: "standalone",
         orientation: "portrait",
         scope: "/",
@@ -66,24 +66,13 @@ export default defineConfig({
       },
       workbox: {
         maximumFileSizeToCacheInBytes: 6000000,
+        cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
+        // Never let Workbox intercept cross-origin /api/* XHR/fetch requests (signed/encrypted API traffic)
+        navigateFallbackDenylist: [/^\/api\//],
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
         runtimeCaching: [
-          {
-            // Cache public unauthenticated catalog responses only (never private/admin/session routes)
-            urlPattern:
-              /^https?:\/\/.*\/api\/(discover|songs|artists|albums|playlists\/public)(\/.*|\?.*)?$/i,
-            handler: "NetworkFirst",
-            options: {
-              cacheName: "api-cache",
-              expiration: {
-                maxEntries: 100,
-                maxAgeSeconds: 60 * 60 * 24, // 24 hours
-              },
-              cacheableResponse: {
-                statuses: [200],
-              },
-            },
-          },
           {
             // Cache Cloudinary audio files
             urlPattern: /^https:\/\/res\.cloudinary\.com\/.*/i,
@@ -101,8 +90,10 @@ export default defineConfig({
             },
           },
           {
-            // Cache images
-            urlPattern: /\.(?:png|jpg|jpeg|svg|gif|webp)$/i,
+            // Cache static images (excluding Render/API hosts)
+            urlPattern: ({ url }) =>
+              !/\/api\//i.test(url.pathname) &&
+              /\.(?:png|jpg|jpeg|svg|gif|webp)$/i.test(url.pathname),
             handler: "CacheFirst",
             options: {
               cacheName: "image-cache",
@@ -115,7 +106,7 @@ export default defineConfig({
         ],
       },
       devOptions: {
-        enabled: true,
+        enabled: false,
       },
     }),
   ],

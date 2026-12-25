@@ -87,7 +87,7 @@ export default function EditProfile() {
   };
 
   return (
-    <div className="w-full min-h-full flex flex-col items-center justify-center p-6 bg-[#09090d] relative overflow-hidden">
+    <div className="w-full min-h-full flex flex-col items-center justify-center p-6 bg-black relative overflow-hidden">
       <SEO
         title="Edit Profile"
         description="Update your personal information and profile picture."
@@ -97,17 +97,17 @@ export default function EditProfile() {
         onSubmit={handleSave}
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-lg bg-[#12121a] border border-white/[0.08] shadow-2xl rounded-3xl p-8 flex flex-col items-center gap-7"
+        className="w-full max-w-lg bg-surface-low border border-white/10 shadow-2xl rounded-[28px] p-8 flex flex-col items-center gap-7"
       >
         <h2 className="font-display text-2xl font-bold text-white">
           Edit Profile
         </h2>
 
         <div className="relative group">
-          <div className="w-36 h-36 rounded-full overflow-hidden border-2 border-white/15 shadow-xl relative bg-[#181822]">
+          <div className="w-36 h-36 rounded-full overflow-hidden border-2 border-white/15 shadow-xl relative bg-surface-card">
             {isUploading ? (
               <div className="w-full h-full flex items-center justify-center">
-                <div className="w-7 h-7 border-2 border-amber-500 border-t-transparent rounded-full animate-spin" />
+                <div className="w-7 h-7 border-2 border-teal-500 border-t-transparent rounded-full animate-spin" />
               </div>
             ) : (
               <img

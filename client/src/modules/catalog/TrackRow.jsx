@@ -54,9 +54,9 @@ const TrackRow = ({
       <div className="track-index">
         {isCurrentSong && isPlaying ? (
           <div className="flex gap-0.5 items-end h-3.5" aria-hidden="true">
-            <div className="w-0.5 h-full bg-amber-400 rounded-full animate-eq-1" />
-            <div className="w-0.5 h-full bg-amber-400 rounded-full animate-eq-2" />
-            <div className="w-0.5 h-full bg-amber-400 rounded-full animate-eq-3" />
+            <div className="w-0.5 h-full bg-teal-400 rounded-full animate-eq-1" />
+            <div className="w-0.5 h-full bg-teal-400 rounded-full animate-eq-2" />
+            <div className="w-0.5 h-full bg-teal-400 rounded-full animate-eq-3" />
           </div>
         ) : (
           <>
@@ -88,7 +88,7 @@ const TrackRow = ({
       </div>
 
       {showAlbum && (
-        <div className="track-album">
+        <div className="track-album hidden md:block">
           <span>{displayAlbum(song.album, "Single")}</span>
         </div>
       )}
@@ -115,11 +115,9 @@ const TrackRow = ({
           </span>
         </button>
 
-        <span className="track-duration">{formatDuration(song.duration)}</span>
-
         <button
           type="button"
-          className="more-btn"
+          className="more-btn hidden sm:flex"
           onClick={(e) => {
             e.stopPropagation();
             addToQueue(song);
@@ -149,6 +147,8 @@ const TrackRow = ({
         </button>
 
         {rightSlot}
+
+        <span className="track-duration">{formatDuration(song.duration)}</span>
       </div>
     </motion.div>
   );

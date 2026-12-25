@@ -39,44 +39,52 @@ if (isProd) {
   app.set("trust proxy", 1);
 }
 
-// Security headers
+// Security headers (allow cross-origin API/media consumption from Netlify frontend)
 app.use(
   helmet({
     contentSecurityPolicy: isProd ? undefined : false,
     crossOriginEmbedderPolicy: false,
+    crossOriginResourcePolicy: { policy: "cross-origin" },
     crossOriginOpenerPolicy: { policy: "same-origin-allow-popups" },
     referrerPolicy: { policy: "strict-origin-when-cross-origin" },
   }),
 );
 
+// Strict CORS allowlist (runs before body parsing, rate limiting, and auth/signing checks)
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Allow non-browser clients (health checks, native mobile apps, curl) without Origin header
+    if (!origin) return callback(null, true);
+    if (securityConfig.allowedOrigins.has(origin)) {
+      return callback(null, true);
+    }
+    logger.warn(`CORS blocked origin: ${origin}`);
+    return callback(new Error("Origin not allowed by CORS"));
+  },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: [
+    "Content-Type",
+    "Authorization",
+    "Accept",
+    "X-Requested-With",
+    "Cache-Control",
+    "X-Timestamp",
+    "X-Nonce",
+    "X-Signature",
+    "X-Payload-Encrypted",
+  ],
+  exposedHeaders: ["X-Payload-Encrypted"],
+  // Auth uses Firebase Bearer tokens in Authorization header rather than cookies
+  credentials: false,
+  maxAge: 600,
+  optionsSuccessStatus: 204,
+};
+
+app.use(cors(corsOptions));
+app.options("/{*splat}", cors(corsOptions));
+
 // Response compression
 app.use(compression());
-
-// Strict CORS allowlist (no wildcard, no implicit localhost in production)
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin) return callback(null, true);
-      if (securityConfig.allowedOrigins.has(origin)) {
-        return callback(null, true);
-      }
-      return callback(new Error("Origin not allowed by CORS"));
-    },
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: [
-      "Content-Type",
-      "Authorization",
-      "X-Timestamp",
-      "X-Nonce",
-      "X-Signature",
-      "X-Payload-Encrypted",
-    ],
-    exposedHeaders: ["X-Payload-Encrypted"],
-    credentials: true,
-    maxAge: 600,
-    optionsSuccessStatus: 204,
-  }),
-);
 
 app.use(
   express.json({

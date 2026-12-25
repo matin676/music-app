@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import SEO from "@/modules/shared/SEO";
 import ConfirmModal from "@/modules/shared/ConfirmModal";
 import TrackRow from "@/modules/catalog/TrackRow";
+import TrackListHeader from "@/modules/catalog/TrackListHeader";
 import EditPlaylist from "./EditPlaylist";
 import OfflineButton from "@/modules/library/OfflineButton";
 import {
@@ -22,6 +23,8 @@ import usePlayerStore from "@/stores/usePlayerStore";
 import useUserStore from "@/stores/useUserStore";
 import PageTransition from "@/modules/shared/PageTransition";
 import { getOptimizedImageUrl } from "@/utils/cloudinary";
+import { useArtworkAmbience } from "@/utils/artworkAmbience";
+import { EXPRESSIVE_SPRING } from "@/utils/motion";
 import {
   HeroSkeleton,
   SongRowSkeleton,
@@ -50,6 +53,7 @@ export default function PlaylistSongs({ isShared = false }) {
   const selectedPlaylist = activeQuery.data;
   const isLoading = activeQuery.isLoading;
   const isError = activeQuery.isError;
+  const { glowRgba } = useArtworkAmbience(selectedPlaylist?.imageURL);
 
   const removeSongMutation = useRemoveSongFromPlaylist();
   const deletePlaylistMutation = useDeletePlaylist();
@@ -155,7 +159,7 @@ export default function PlaylistSongs({ isShared = false }) {
   if (isLoading) {
     return (
       <PageTransition>
-        <div className="p-6 md:p-10 space-y-8 bg-[#09090d] min-h-full">
+        <div className="p-6 md:p-10 space-y-8 bg-black min-h-full">
           <HeroSkeleton />
           <div className="space-y-3">
             {[...Array(5)].map((_, i) => (
@@ -169,7 +173,7 @@ export default function PlaylistSongs({ isShared = false }) {
 
   if (isError || !selectedPlaylist) {
     return (
-      <div className="flex flex-col items-center justify-center h-full text-zinc-400 gap-3 bg-[#09090d] p-6 text-center">
+      <div className="flex flex-col items-center justify-center h-full text-zinc-400 gap-3 bg-black p-6 text-center">
         <span className="material-symbols-outlined text-6xl opacity-40">
           queue_music
         </span>
@@ -181,7 +185,7 @@ export default function PlaylistSongs({ isShared = false }) {
         </p>
         <button
           onClick={() => navigate("/")}
-          className="mt-2 px-5 py-2 rounded-full bg-amber-500 text-[#09090d] font-bold text-sm"
+          className="mt-2 px-5 py-2 rounded-full bg-teal-500 text-black font-bold text-sm cursor-pointer"
         >
           Go Home
         </button>
@@ -200,12 +204,12 @@ export default function PlaylistSongs({ isShared = false }) {
         image={selectedPlaylist.imageURL}
       />
 
-      <div className="min-h-full bg-[#09090d] p-6 md:p-10 pb-20 max-w-7xl mx-auto">
+      <div className="min-h-full bg-black p-6 md:p-10 pb-20 max-w-7xl mx-auto">
         <button
           type="button"
           onClick={() => navigate(-1)}
           aria-label="Go back"
-          className="mb-5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-xs font-semibold text-zinc-300 hover:text-white transition-colors"
+          className="mb-5 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-card hover:bg-surface-high border border-white/8 text-xs font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer"
         >
           <span className="material-symbols-outlined text-[16px]">
             arrow_back
@@ -213,11 +217,17 @@ export default function PlaylistSongs({ isShared = false }) {
           Back
         </button>
         {/* Header */}
-        <div className="flex flex-col md:flex-row items-start md:items-end gap-6 md:gap-8 pb-8 border-b border-white/[0.06]">
+        <div
+          style={{
+            backgroundImage: `radial-gradient(circle at 12% 20%, ${glowRgba(0.2)} 0%, rgba(9,9,11, 0.96) 62%)`,
+          }}
+          className="flex flex-col md:flex-row items-start md:items-end gap-6 md:gap-8 p-6 md:p-8 rounded-[28px] bg-surface-low border border-white/8 shadow-2xl"
+        >
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="w-44 h-44 md:w-56 md:h-56 rounded-2xl overflow-hidden shadow-2xl border border-white/10 shrink-0 bg-[#12121a]"
+            transition={EXPRESSIVE_SPRING}
+            className="w-44 h-44 md:w-56 md:h-56 rounded-[22px] overflow-hidden shadow-2xl border border-white/12 shrink-0 bg-surface-card"
           >
             <img
               src={
@@ -231,7 +241,7 @@ export default function PlaylistSongs({ isShared = false }) {
 
           <div className="flex flex-col gap-3 min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-widest text-amber-400">
+              <span className="text-xs font-bold uppercase tracking-widest text-teal-400">
                 {selectedPlaylist.isPublic ? "Public Playlist" : "Private Playlist"}
               </span>
               {selectedPlaylist.shareId && (
@@ -272,7 +282,7 @@ export default function PlaylistSongs({ isShared = false }) {
                 type="button"
                 onClick={handlePlayAll}
                 disabled={selectedSongs.length === 0}
-                className="h-11 px-6 rounded-full bg-amber-500 hover:bg-amber-400 text-[#09090d] font-bold text-sm flex items-center gap-2 shadow-lg shadow-amber-500/20 disabled:opacity-40 transition-colors"
+                className="h-11 px-6 rounded-full bg-teal-500 hover:bg-teal-400 text-black font-bold text-sm flex items-center gap-2 shadow-[0_6px_26px_rgba(20,184,166,0.34)] disabled:opacity-40 transition-colors cursor-pointer"
               >
                 <span className="material-symbols-outlined filled text-[22px]">
                   play_arrow
@@ -284,7 +294,7 @@ export default function PlaylistSongs({ isShared = false }) {
                 type="button"
                 onClick={handleShuffle}
                 disabled={selectedSongs.length < 2}
-                className="h-11 px-4 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] text-white text-sm font-medium flex items-center gap-2 disabled:opacity-40 transition-colors"
+                className="h-11 px-4 rounded-full bg-surface-card hover:bg-surface-high border border-white/10 text-white text-sm font-semibold flex items-center gap-2 disabled:opacity-40 transition-colors cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px]">
                   shuffle
@@ -296,7 +306,7 @@ export default function PlaylistSongs({ isShared = false }) {
                 type="button"
                 onClick={handleQueueAll}
                 disabled={selectedSongs.length === 0}
-                className="h-11 px-4 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-zinc-200 text-sm font-medium flex items-center gap-2 disabled:opacity-40 transition-colors"
+                className="h-11 px-4 rounded-full bg-surface-card hover:bg-surface-high border border-white/8 text-zinc-200 text-sm font-medium flex items-center gap-2 disabled:opacity-40 transition-colors cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px]">
                   playlist_add
@@ -318,7 +328,7 @@ export default function PlaylistSongs({ isShared = false }) {
                   <button
                     type="button"
                     onClick={() => setShowEditModal(true)}
-                    className="h-11 px-4 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-zinc-200 text-sm font-medium flex items-center gap-1.5 transition-colors"
+                    className="h-11 px-4 rounded-full bg-white/4 hover:bg-white/10 border border-white/8 text-zinc-200 text-sm font-medium flex items-center gap-1.5 transition-colors"
                   >
                     <span className="material-symbols-outlined text-[18px]">
                       edit
@@ -329,7 +339,7 @@ export default function PlaylistSongs({ isShared = false }) {
                   <button
                     type="button"
                     onClick={handleCopyShareLink}
-                    className="h-11 px-4 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-zinc-200 text-sm font-medium flex items-center gap-1.5 transition-colors"
+                    className="h-11 px-4 rounded-full bg-white/4 hover:bg-white/10 border border-white/8 text-zinc-200 text-sm font-medium flex items-center gap-1.5 transition-colors"
                   >
                     <span className="material-symbols-outlined text-[18px]">
                       share
@@ -341,7 +351,7 @@ export default function PlaylistSongs({ isShared = false }) {
                     <button
                       type="button"
                       onClick={handleRevokeShare}
-                      className="h-11 px-4 rounded-full bg-white/[0.04] hover:bg-red-500/15 border border-white/[0.08] text-zinc-400 hover:text-red-400 text-xs font-medium transition-colors"
+                      className="h-11 px-4 rounded-full bg-white/4 hover:bg-red-500/15 border border-white/8 text-zinc-400 hover:text-red-400 text-xs font-medium transition-colors"
                     >
                       Revoke Link
                     </button>
@@ -351,7 +361,7 @@ export default function PlaylistSongs({ isShared = false }) {
                     type="button"
                     onClick={() => setConfirmDeleteOpen(true)}
                     aria-label="Delete playlist"
-                    className="w-11 h-11 rounded-full bg-white/[0.04] hover:bg-red-500/20 border border-white/[0.08] text-zinc-400 hover:text-red-400 flex items-center justify-center transition-colors"
+                    className="w-11 h-11 rounded-full bg-white/4 hover:bg-red-500/20 border border-white/8 text-zinc-400 hover:text-red-400 flex items-center justify-center transition-colors"
                     title="Delete playlist"
                   >
                     <span className="material-symbols-outlined text-[18px]">
@@ -367,47 +377,43 @@ export default function PlaylistSongs({ isShared = false }) {
         {/* Song List */}
         <div className="mt-6">
           {selectedSongs.length > 0 ? (
-            <>
-              <div className="flex items-center text-[11px] font-bold uppercase tracking-wider text-zinc-500 px-4 py-2 border-b border-white/[0.06] mb-1">
-                <span className="w-10 text-center">#</span>
-                <span className="flex-1">Title</span>
-                <span className="w-44 hidden md:block">Album</span>
-                <span className="w-24 text-right hidden sm:block">Plays</span>
-                <span className="w-16 text-right">Duration</span>
-                {isOwner && <span className="w-10" />}
-              </div>
+            <div
+              className={`track-list-scope track-list-scope--with-album ${
+                isOwner ? "track-list-scope--with-extra" : ""
+              }`}
+            >
+              <TrackListHeader showAlbum className="mb-1" />
 
               <div className="flex flex-col">
                 {selectedSongs.map((song, index) => (
-                  <div
+                  <TrackRow
                     key={`${song._id}-${index}`}
-                    className="group/row flex items-center gap-1"
-                  >
-                    <div className="flex-1 min-w-0">
-                      <TrackRow
-                        song={song}
-                        index={index}
-                        showAlbum
-                        onPlay={() => play(song, selectedSongs, index)}
-                      />
-                    </div>
-                    {isOwner && (
-                      <button
-                        type="button"
-                        aria-label={`Remove ${song.name} from playlist`}
-                        onClick={() => setSongToRemove(song)}
-                        className="p-2 rounded-lg text-zinc-500 hover:text-red-400 hover:bg-red-500/10 opacity-70 group-hover/row:opacity-100 transition-all shrink-0"
-                        title="Remove from playlist"
-                      >
-                        <span className="material-symbols-outlined text-[18px]">
-                          remove_circle_outline
-                        </span>
-                      </button>
-                    )}
-                  </div>
+                    song={song}
+                    index={index}
+                    showAlbum
+                    onPlay={() => play(song, selectedSongs, index)}
+                    rightSlot={
+                      isOwner ? (
+                        <button
+                          type="button"
+                          aria-label={`Remove ${song.name} from playlist`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSongToRemove(song);
+                          }}
+                          className="more-btn hover:text-red-400 hover:bg-red-500/10"
+                          title="Remove from playlist"
+                        >
+                          <span className="material-symbols-outlined text-[18px]">
+                            remove_circle_outline
+                          </span>
+                        </button>
+                      ) : null
+                    }
+                  />
                 ))}
               </div>
-            </>
+            </div>
           ) : (
             <div className="flex flex-col items-center justify-center py-20 text-zinc-400 text-center">
               <span className="material-symbols-outlined text-5xl opacity-35 mb-3">
@@ -421,7 +427,7 @@ export default function PlaylistSongs({ isShared = false }) {
               </p>
               <button
                 onClick={() => navigate("/browse")}
-                className="px-5 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.14] text-white text-sm font-semibold transition-colors"
+                className="px-5 py-2 rounded-full bg-white/8 hover:bg-white/[0.14] text-white text-sm font-semibold transition-colors"
               >
                 Browse Music
               </button>

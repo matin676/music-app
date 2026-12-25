@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { usePlaylists, useAddSongToPlaylist } from "@/hooks/queries";
+import { MODAL_OVERLAY_VARIANTS, MODAL_CARD_VARIANTS } from "@/utils/motion";
 import { getOptimizedImageUrl } from "@/utils/cloudinary";
 
 export default function AddToPlaylistModal({ song, closeModal }) {
@@ -41,16 +42,18 @@ export default function AddToPlaylistModal({ song, closeModal }) {
     <AnimatePresence>
       <motion.div
         className="modal-overlay"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
+        variants={MODAL_OVERLAY_VARIANTS}
+        initial="initial"
+        animate="animate"
+        exit="exit"
         onClick={closeModal}
       >
         <motion.div
           className="modal-container"
-          initial={{ opacity: 0, scale: 0.95, y: 16 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 16 }}
+          variants={MODAL_CARD_VARIANTS}
+          initial="initial"
+          animate="animate"
+          exit="exit"
           onClick={(e) => e.stopPropagation()}
           role="dialog"
           aria-modal="true"
@@ -126,7 +129,7 @@ export default function AddToPlaylistModal({ song, closeModal }) {
                       {pl.songs?.length || 0} songs
                     </span>
                   </div>
-                  <span className="material-symbols-outlined text-lg text-amber-400">
+                  <span className="material-symbols-outlined text-lg text-teal-400">
                     {isLoading ? "hourglass_top" : isAdded ? "check" : "add"}
                   </span>
                 </button>

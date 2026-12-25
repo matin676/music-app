@@ -96,15 +96,45 @@ const requestSigningWindowMs =
     ? parsedWindowSec * 1000
     : 60 * 1000;
 
-const devFallbackOrigins = ["http://localhost:5173", "http://localhost:3000"];
-const envOrigins = (process.env.ALLOWED_ORIGINS || "")
-  .split(",")
-  .map((o) => o.trim().replace(/\/+$/, ""))
+const normalizeOrigin = (rawOrigin) => {
+  if (!rawOrigin || typeof rawOrigin !== "string") return "";
+  const cleaned = rawOrigin.trim().replace(/^['"]|['"]$/g, "").replace(/\/+$/, "");
+  if (!cleaned || cleaned === "*") return "";
+  // Keep wildcard pattern intact except lowercasing scheme/host part cleanly
+  if (cleaned.includes("*")) {
+    return cleaned.toLowerCase();
+  }
+  try {
+    const parsed = new URL(cleaned);
+    return `${parsed.protocol}//${parsed.host}`.toLowerCase();
+  } catch {
+    return cleaned.toLowerCase();
+  }
+};
+
+const devFallbackOrigins = [
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "http://localhost:5174",
+  "http://localhost:4173",
+  "http://localhost:3000",
+];
+const rawOriginSources = [
+  process.env.ALLOWED_ORIGINS,
+  process.env.CORS_ORIGINS,
+  process.env.CLIENT_URL,
+]
+  .filter(Boolean)
+  .join(",");
+
+const envOrigins = rawOriginSources
+  .split(/[\s,;]+/)
+  .map(normalizeOrigin)
   .filter(Boolean);
 
-const configuredOrigins = isProd
-  ? envOrigins
-  : [...devFallbackOrigins, ...envOrigins];
+const configuredOrigins = Array.from(
+  new Set(isProd ? envOrigins : [...devFallbackOrigins, ...envOrigins]),
+);
 
 const exactOrigins = new Set(configuredOrigins.filter((o) => !o.includes("*")));
 const wildcardOriginRegexes = configuredOrigins
@@ -112,15 +142,15 @@ const wildcardOriginRegexes = configuredOrigins
   .map((pattern) => {
     const escaped = pattern
       .replace(/[.+?^${}()|[\]\\]/g, "\\$&")
-      .replace(/\\\*/g, "[a-zA-Z0-9-]+");
-    return new RegExp(`^${escaped}$`);
+      .replace(/\*/g, "[a-zA-Z0-9-]+");
+    return new RegExp(`^${escaped}$`, "i");
   });
 
 const allowedOrigins = {
   size: exactOrigins.size + wildcardOriginRegexes.length,
   has: (origin) => {
-    if (!origin || typeof origin !== "string") return false;
-    const normalized = origin.trim().replace(/\/+$/, "");
+    const normalized = normalizeOrigin(origin);
+    if (!normalized) return false;
     if (exactOrigins.has(normalized)) return true;
     return wildcardOriginRegexes.some((rx) => rx.test(normalized));
   },
@@ -167,7 +197,7 @@ const validateSecurityConfig = () => {
 
   if (securityConfig.isProd && securityConfig.allowedOrigins.size === 0) {
     console.warn(
-      "[Security Warning] NODE_ENV=production and ALLOWED_ORIGINS is empty; all browser CORS requests will be blocked.",
+      "[Security Warning] NODE_ENV=production and ALLOWED_ORIGINS/CORS_ORIGINS/CLIENT_URL are empty; all browser CORS requests will be blocked.",
     );
   }
 };

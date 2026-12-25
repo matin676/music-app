@@ -58,7 +58,7 @@ export const MultiArtistSelector = ({
         <button
           type="button"
           onClick={() => setIsOpen((v) => !v)}
-          className="text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors"
+          className="text-xs font-semibold text-teal-400 hover:text-teal-300 transition-colors"
         >
           {isOpen ? "Hide list" : "+ Select artists"}
         </button>
@@ -70,7 +70,7 @@ export const MultiArtistSelector = ({
           {selectedArtists.map((artist, idx) => (
             <span
               key={artist._id}
-              className="inline-flex items-center gap-1.5 pl-1.5 pr-2 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-sm text-white"
+              className="inline-flex items-center gap-1.5 pl-1.5 pr-2 py-1 rounded-full bg-teal-500/15 border border-teal-500/35 text-sm text-white"
             >
               {artist.imageURL ? (
                 <img
@@ -89,7 +89,7 @@ export const MultiArtistSelector = ({
                 {artist.name}
               </span>
               {idx === 0 && (
-                <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold">
+                <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 font-bold">
                   Primary
                 </span>
               )}
@@ -108,7 +108,7 @@ export const MultiArtistSelector = ({
 
       {/* Searchable Multi-Select Panel */}
       <div className="relative">
-        <div className="flex items-center bg-[#0d0d14] border border-white/[0.08] rounded-xl px-3 focus-within:border-amber-500/60 focus-within:ring-1 focus-within:ring-amber-500/30 transition-colors">
+        <div className="flex items-center bg-surface-low border border-white/9 rounded-2xl px-3.5 focus-within:border-teal-500/70 focus-within:bg-surface-card focus-within:ring-2 focus-within:ring-teal-500/20 transition-all">
           <span className="material-symbols-outlined text-zinc-500 text-lg mr-2">
             search
           </span>
@@ -137,7 +137,7 @@ export const MultiArtistSelector = ({
         </div>
 
         {isOpen && (
-          <div className="mt-1.5 max-h-48 overflow-y-auto rounded-xl border border-white/[0.08] bg-[#161621] p-1.5 shadow-xl space-y-0.5 custom-scrollbar">
+          <div className="mt-2 max-h-48 overflow-y-auto rounded-2xl border border-white/10 bg-surface-low p-1.5 shadow-2xl space-y-0.5 custom-scrollbar">
             {filteredArtists.length === 0 ? (
               <p className="text-xs text-zinc-400 px-3 py-2 text-center">
                 No matching artists found
@@ -152,8 +152,8 @@ export const MultiArtistSelector = ({
                     onClick={() => toggleArtist(artist._id)}
                     className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-left text-sm transition-colors ${
                       isSelected
-                        ? "bg-amber-500/15 text-white border border-amber-500/25"
-                        : "hover:bg-white/[0.06] text-zinc-200 border border-transparent"
+                        ? "bg-teal-500/15 text-white border border-teal-500/25"
+                        : "hover:bg-white/6 text-zinc-200 border border-transparent"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -170,14 +170,14 @@ export const MultiArtistSelector = ({
                       )}
                       <span className="truncate font-medium">{artist.name}</span>
                       {artist.verified && (
-                        <span className="material-symbols-outlined filled text-amber-400 text-[15px] shrink-0">
+                        <span className="material-symbols-outlined filled text-teal-400 text-[15px] shrink-0">
                           verified
                         </span>
                       )}
                     </div>
                     <span
                       className={`material-symbols-outlined text-lg shrink-0 ${
-                        isSelected ? "text-amber-400" : "text-zinc-500"
+                        isSelected ? "text-teal-400" : "text-zinc-500"
                       }`}
                     >
                       {isSelected ? "check_circle" : "add_circle_outline"}
@@ -243,10 +243,10 @@ export const MultiGenreSelector = ({ selectedGenres = [], onChange }) => {
               type="button"
               onClick={() => toggleGenre(genre.id)}
               aria-pressed={isSelected}
-              className={`px-3 py-1.5 rounded-full text-xs md:text-sm font-semibold transition-all border ${
+              className={`px-3.5 py-1.5 rounded-full text-xs md:text-sm font-semibold transition-all border cursor-pointer ${
                 isSelected
-                  ? "bg-amber-500 text-zinc-950 border-amber-500 shadow-sm"
-                  : "bg-[#0d0d14] text-zinc-300 border-white/[0.08] hover:border-white/25 hover:text-white"
+                  ? "bg-teal-500 text-black border-teal-500 shadow-sm"
+                  : "bg-surface-low text-zinc-300 border-white/9 hover:border-white/25 hover:text-white hover:bg-surface-card"
               }`}
             >
               {genre.name}
@@ -258,7 +258,7 @@ export const MultiGenreSelector = ({ selectedGenres = [], onChange }) => {
         {customTags.map((tag) => (
           <span
             key={tag}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs md:text-sm font-semibold bg-amber-500 text-zinc-950"
+            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs md:text-sm font-semibold bg-teal-500 text-black"
           >
             <span>{formatGenreLabel(tag)}</span>
             <button
@@ -288,13 +288,13 @@ export const MultiGenreSelector = ({ selectedGenres = [], onChange }) => {
           }}
           placeholder="Add custom genre (e.g. Synthwave, Lo-Fi)"
           aria-label="Custom genre"
-          className="flex-1 bg-[#0d0d14] border border-white/[0.08] rounded-xl px-3.5 py-2 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-colors"
+          className="flex-1 bg-surface-low border border-white/9 rounded-2xl px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:bg-surface-card focus:border-teal-500/70 focus:ring-2 focus:ring-teal-500/20 transition-all"
         />
         <button
           type="button"
           onClick={addCustomGenre}
           disabled={!customInput.trim()}
-          className="px-4 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/[0.08] disabled:opacity-40 text-sm font-semibold text-white transition-colors"
+          className="px-5 py-2.5 rounded-full bg-surface-card hover:bg-teal-500 hover:text-black border border-white/10 disabled:opacity-40 text-sm font-semibold text-white transition-colors cursor-pointer"
         >
           Add
         </button>

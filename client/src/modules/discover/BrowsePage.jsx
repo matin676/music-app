@@ -110,7 +110,7 @@ const BrowsePage = () => {
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-6 md:py-8">
         <div className="relative group mb-6">
-          <span className="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-zinc-400 group-focus-within:text-amber-400 transition-colors text-xl">
+          <span className="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-zinc-400 group-focus-within:text-teal-400 transition-colors text-xl">
             search
           </span>
           <input
@@ -119,7 +119,7 @@ const BrowsePage = () => {
             value={inputValue}
             placeholder="Search by title, artist, genre, or language..."
             aria-label="Search songs, artists, albums"
-            className="w-full h-12 md:h-13 pl-12 pr-12 bg-[#14141c] border border-white/10 rounded-2xl text-white placeholder-zinc-500 focus:outline-none focus:bg-[#191924] focus:border-amber-500/45 transition-all text-sm md:text-base font-medium"
+            className="w-full h-12 md:h-13 pl-12 pr-12 bg-surface-low border border-white/10 rounded-full text-white placeholder-zinc-500 focus:outline-none focus:bg-surface-card focus:border-teal-500/60 transition-all text-sm md:text-base font-medium"
             onChange={(e) => handleInputChange(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Escape") clearSearch();
@@ -129,7 +129,7 @@ const BrowsePage = () => {
             <button
               type="button"
               onClick={clearSearch}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-white/6 hover:bg-white/12 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-surface-high hover:bg-white/15 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
               aria-label="Clear search"
             >
               <span className="material-symbols-outlined text-lg">close</span>
@@ -145,7 +145,7 @@ const BrowsePage = () => {
               </h2>
               <button
                 type="button"
-                className="text-xs text-zinc-500 hover:text-amber-300 transition-colors font-semibold"
+                className="text-xs text-zinc-500 hover:text-teal-300 transition-colors font-semibold"
                 onClick={clearAllRecent}
               >
                 Clear all
@@ -155,7 +155,7 @@ const BrowsePage = () => {
               {recentSearches.map((term) => (
                 <div
                   key={term}
-                  className="group/pill flex items-center gap-1 pl-3 pr-1.5 py-1.5 rounded-xl bg-white/[0.045] hover:bg-white/[0.08] border border-white/8 transition-colors"
+                  className="group/pill flex items-center gap-1 pl-3.5 pr-2 py-1.5 rounded-full bg-surface-low hover:bg-surface-card border border-white/8 transition-colors"
                 >
                   <button
                     type="button"

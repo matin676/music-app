@@ -20,7 +20,7 @@ const AdminDashboard = () => {
       change: statsData?.periodChange?.songs?.change ?? 0,
       trend: statsData?.periodChange?.songs?.trend || "neutral",
       icon: "music_note",
-      color: "#f59e0b",
+      color: "#14b8a6",
     },
     {
       title: "Categories",
@@ -68,14 +68,14 @@ const AdminDashboard = () => {
   if (isLoading) {
     return (
       <div className="w-full h-full flex items-center justify-center">
-        <div className="w-10 h-10 border-4 border-amber-500/30 border-t-amber-500 rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-teal-500/30 border-t-teal-500 rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
     <motion.div
-      className="w-full h-full flex flex-col gap-7 overflow-auto"
+      className="w-full min-w-0 flex flex-col gap-7 pb-6"
       variants={containerVariants}
       initial="hidden"
       animate="visible"
@@ -86,7 +86,7 @@ const AdminDashboard = () => {
         variants={itemVariants}
       >
         <div>
-          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-amber-400 font-bold">
+          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-teal-400 font-bold">
             Studio Telemetry
           </span>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1">
@@ -97,7 +97,7 @@ const AdminDashboard = () => {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex bg-[#13131b] rounded-xl p-1 border border-white/[0.08]">
+          <div className="flex bg-surface-low rounded-full p-1 border border-white/8">
             <select
               value={range}
               onChange={(e) => setRange(e.target.value)}
@@ -109,16 +109,16 @@ const AdminDashboard = () => {
                 backgroundPosition: "right 0.65rem center",
               }}
             >
-              <option value="7d" className="bg-[#161621] text-zinc-200">
+              <option value="7d" className="bg-surface-card text-zinc-200">
                 Last 7 days
               </option>
-              <option value="30d" className="bg-[#161621] text-zinc-200">
+              <option value="30d" className="bg-surface-card text-zinc-200">
                 Last 30 days
               </option>
-              <option value="90d" className="bg-[#161621] text-zinc-200">
+              <option value="90d" className="bg-surface-card text-zinc-200">
                 Last 90 days
               </option>
-              <option value="1y" className="bg-[#161621] text-zinc-200">
+              <option value="1y" className="bg-surface-card text-zinc-200">
                 Last year
               </option>
             </select>
@@ -126,7 +126,7 @@ const AdminDashboard = () => {
           <button
             type="button"
             onClick={() => navigate("/admin/songs/upload")}
-            className="h-10 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 shadow-lg shadow-amber-500/20 transition-colors"
+            className="h-10 px-5 rounded-full bg-teal-500 hover:bg-teal-400 text-black font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 shadow-[0_6px_22px_rgba(20,184,166,0.3)] transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[18px]">add</span>
             Upload Track
@@ -146,16 +146,16 @@ const AdminDashboard = () => {
 
       {/* Charts & Tables Section */}
       <motion.div
-        className="grid grid-cols-1 lg:grid-cols-3 gap-6"
+        className="grid grid-cols-1 lg:grid-cols-3 gap-6 min-w-0"
         variants={itemVariants}
       >
         {/* Main Chart */}
-        <div className="lg:col-span-2 h-[400px]">
+        <div className="lg:col-span-2 min-h-[340px] lg:h-[400px] min-w-0">
           <ActivityChart data={statsData?.dailyActivity} range={range} />
         </div>
 
         {/* Top Songs Table */}
-        <div className="lg:col-span-1 bg-[#13131b] border border-white/[0.08] rounded-2xl p-5 sm:p-6 flex flex-col h-[400px] shadow-lg">
+        <div className="lg:col-span-1 bg-surface-low border border-white/8 rounded-[24px] p-5 sm:p-6 flex flex-col lg:h-[400px] min-w-0 shadow-lg">
           <div className="flex justify-between items-center mb-4">
             <h3 className="font-display text-lg font-bold text-white">
               Top Songs
@@ -163,12 +163,12 @@ const AdminDashboard = () => {
             <button
               type="button"
               onClick={() => navigate("/admin/songs")}
-              className="text-xs font-bold text-amber-400 hover:text-amber-300 transition-colors uppercase tracking-wider"
+              className="text-xs font-bold text-teal-400 hover:text-teal-300 transition-colors uppercase tracking-wider whitespace-nowrap shrink-0 cursor-pointer"
             >
               View All
             </button>
           </div>
-          <div className="flex-1 overflow-y-auto pr-1 custom-scrollbar">
+          <div className="flex-1 lg:overflow-y-auto pr-1 custom-scrollbar">
             <TopSongsTable songs={statsData?.topSongs || []} />
           </div>
         </div>

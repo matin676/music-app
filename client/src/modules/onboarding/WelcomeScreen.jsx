@@ -12,7 +12,7 @@ const slides = [
     subtitle:
       "Stream curated tracks, studio releases, and lossless mixes built around your taste.",
     icon: "music_note",
-    accent: "from-amber-500 to-orange-600",
+    accent: "from-teal-500 to-orange-600",
   },
   {
     id: 2,
@@ -20,7 +20,7 @@ const slides = [
     subtitle:
       "Fluid cross-route playback with instant queue control, synced lyrics, and keyboard navigation.",
     icon: "headphones",
-    accent: "from-amber-400 to-yellow-600",
+    accent: "from-teal-400 to-yellow-600",
   },
   {
     id: 3,
@@ -67,16 +67,16 @@ const WelcomeScreen = ({ onComplete }) => {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#09090d] text-white flex flex-col justify-between p-6 md:p-10 relative overflow-hidden">
-      {/* Studio ambient backdrop */}
-      <div className="absolute top-[-15%] right-[-10%] w-[45%] h-[45%] bg-amber-500/10 blur-[140px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-[-15%] left-[-10%] w-[45%] h-[45%] bg-white/[0.04] blur-[140px] rounded-full pointer-events-none" />
+    <div className="min-h-screen w-full bg-black text-white flex flex-col justify-between p-6 md:p-10 relative overflow-hidden">
+      {/* AMOLED Studio Ambient Spotlight */}
+      <div className="studio-grain absolute inset-0 opacity-60 pointer-events-none" />
+      <div className="absolute top-[-15%] right-[-10%] w-[45%] h-[45%] bg-teal-500/10 blur-[140px] rounded-full pointer-events-none" />
 
       {/* Brand */}
       <div className="relative z-10 flex items-center justify-between max-w-5xl mx-auto w-full">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
-            <span className="material-symbols-outlined text-[20px]">
+          <div className="w-10 h-10 rounded-full bg-teal-500 text-black flex items-center justify-center shadow-[0_0_24px_rgba(20,184,166,0.34)]">
+            <span className="material-symbols-outlined filled text-[20px]">
               graphic_eq
             </span>
           </div>
@@ -106,9 +106,9 @@ const WelcomeScreen = ({ onComplete }) => {
               className="flex flex-col items-center text-center max-w-xl"
             >
               <div
-                className={`w-20 h-20 rounded-2xl bg-gradient-to-br ${slides[currentStep].accent} flex items-center justify-center shadow-2xl mb-8`}
+                className={`w-20 h-20 rounded-[24px] bg-linear-to-br ${slides[currentStep].accent} flex items-center justify-center shadow-2xl mb-8`}
               >
-                <span className="material-symbols-outlined text-[#09090d] text-4xl font-bold">
+                <span className="material-symbols-outlined text-black text-4xl font-bold">
                   {slides[currentStep].icon}
                 </span>
               </div>
@@ -150,9 +150,9 @@ const WelcomeScreen = ({ onComplete }) => {
               onClick={() => setCurrentStep(i)}
               className={`h-1.5 rounded-full transition-all ${
                 i === currentStep
-                  ? "w-8 bg-amber-500"
+                  ? "w-8 bg-teal-500"
                   : i < currentStep
-                    ? "w-3 bg-amber-500/40"
+                    ? "w-3 bg-teal-500/40"
                     : "w-3 bg-white/15"
               }`}
             />
@@ -164,7 +164,7 @@ const WelcomeScreen = ({ onComplete }) => {
             <button
               type="button"
               onClick={handleBack}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-colors"
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold text-zinc-300 hover:text-white hover:bg-white/6 transition-colors"
             >
               <span className="material-symbols-outlined text-[18px]">
                 chevron_left
@@ -179,7 +179,7 @@ const WelcomeScreen = ({ onComplete }) => {
             type="button"
             onClick={handleNext}
             whileTap={{ scale: 0.97 }}
-            className="flex items-center gap-2 px-7 py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-[#09090d] font-bold text-sm shadow-lg shadow-amber-500/20 transition-colors"
+            className="flex items-center gap-2 px-7 py-3 rounded-full bg-teal-500 hover:bg-teal-400 text-black font-bold text-sm shadow-[0_6px_24px_rgba(20,184,166,0.3)] transition-colors cursor-pointer"
           >
             {currentStep === totalSteps - 1 ? "Start Listening" : "Continue"}
             <span className="material-symbols-outlined text-[18px]">

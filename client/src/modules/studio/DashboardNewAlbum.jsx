@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { useArtists, useCreateAlbum } from "@/hooks/queries";
@@ -57,14 +57,14 @@ const DashboardNewAlbum = () => {
       <button
         type="button"
         onClick={() => navigate("/admin/albums")}
-        className="mb-5 self-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-xs font-semibold text-zinc-300 hover:text-white transition-colors"
+        className="mb-5 self-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/8 text-xs font-semibold text-zinc-300 hover:text-white transition-colors"
       >
         <span className="material-symbols-outlined text-[16px]">arrow_back</span>
         Back to Albums
       </button>
 
       <header className="w-full mb-8">
-        <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-amber-400 font-bold">
+        <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-teal-400 font-bold">
           Catalog Creator
         </span>
         <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1">
@@ -78,7 +78,7 @@ const DashboardNewAlbum = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full">
         {/* Left Column: Cover Image */}
         <div className="lg:col-span-4 flex flex-col items-center">
-          <div className="sticky top-8 flex flex-col items-center w-full bg-[#13131b] border border-white/[0.08] rounded-2xl p-6">
+          <div className="sticky top-8 flex flex-col items-center w-full bg-surface-low border border-white/8 rounded-2xl p-6">
             <div className="mb-3">
               <MediaDropzone
                 mediaType="image"
@@ -97,10 +97,10 @@ const DashboardNewAlbum = () => {
 
         {/* Right Column: Form Data */}
         <div className="lg:col-span-8">
-          <div className="flex flex-col gap-7 bg-[#13131b] p-6 md:p-8 rounded-2xl border border-white/[0.08] shadow-xl">
+          <div className="flex flex-col gap-7 bg-surface-low p-6 md:p-8 rounded-2xl border border-white/8 shadow-xl">
             <div className="space-y-5">
               <h3 className="font-display text-lg font-bold text-white flex items-center gap-2">
-                <span className="material-symbols-outlined text-amber-400">
+                <span className="material-symbols-outlined text-teal-400">
                   album
                 </span>
                 Album Information
@@ -108,13 +108,13 @@ const DashboardNewAlbum = () => {
 
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-                  Album Name <span className="text-amber-400">*</span>
+                  Album Name <span className="text-teal-400">*</span>
                 </label>
                 <input
                   type="text"
                   maxLength={200}
                   placeholder="e.g. Dark Side of the Moon"
-                  className="w-full bg-[#0d0d14] border border-white/[0.08] rounded-xl px-4 py-3 text-sm sm:text-base font-semibold text-white placeholder:text-zinc-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-all"
+                  className="w-full bg-surface-card border border-white/8 rounded-xl px-4 py-3 text-sm sm:text-base font-semibold text-white placeholder:text-zinc-500 focus:outline-none focus:border-teal-500/60 focus:ring-1 focus:ring-teal-500/30 transition-all"
                   value={albumName}
                   onChange={(e) => setAlbumName(e.target.value)}
                 />
@@ -130,7 +130,7 @@ const DashboardNewAlbum = () => {
                     list="new-album-artists"
                     maxLength={200}
                     placeholder="Select or type artist name"
-                    className="w-full bg-[#0d0d14] border border-white/[0.08] rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-amber-500/60 transition-all"
+                    className="w-full bg-surface-card border border-white/8 rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-teal-500/60 transition-all"
                     value={artistName}
                     onChange={(e) => setArtistName(e.target.value)}
                   />
@@ -150,7 +150,7 @@ const DashboardNewAlbum = () => {
                     min={1900}
                     max={2100}
                     placeholder="e.g. 2024"
-                    className="w-full bg-[#0d0d14] border border-white/[0.08] rounded-xl px-4 py-3 text-sm font-mono text-white placeholder:text-zinc-500 focus:outline-none focus:border-amber-500/60 transition-all"
+                    className="w-full bg-surface-card border border-white/8 rounded-xl px-4 py-3 text-sm font-mono text-white placeholder:text-zinc-500 focus:outline-none focus:border-teal-500/60 transition-all"
                     value={releaseYear}
                     onChange={(e) => setReleaseYear(e.target.value)}
                   />
@@ -165,7 +165,7 @@ const DashboardNewAlbum = () => {
                   rows="4"
                   maxLength={2000}
                   placeholder="Write notes or background about this album..."
-                  className="w-full bg-[#0d0d14] border border-white/[0.08] rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-all resize-none"
+                  className="w-full bg-surface-card border border-white/8 rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-teal-500/60 focus:ring-1 focus:ring-teal-500/30 transition-all resize-none"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                 />
@@ -177,11 +177,11 @@ const DashboardNewAlbum = () => {
               </div>
             </div>
 
-            <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-4 border-t border-white/[0.06]">
+            <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-4 border-t border-white/6">
               <button
                 type="button"
                 disabled={isSaving}
-                className="w-full sm:w-auto px-6 py-2.5 rounded-full text-zinc-400 text-sm font-semibold hover:text-white hover:bg-white/[0.06] transition-colors"
+                className="w-full sm:w-auto px-6 py-2.5 rounded-full text-zinc-400 text-sm font-semibold hover:text-white hover:bg-white/6 transition-colors"
                 onClick={() => navigate("/admin/albums")}
               >
                 Cancel
@@ -189,7 +189,7 @@ const DashboardNewAlbum = () => {
               <button
                 type="button"
                 disabled={isSaving}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:cursor-not-allowed text-zinc-950 px-7 py-2.5 rounded-full text-sm font-bold shadow-lg shadow-amber-500/20 transition-all"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-teal-500 hover:bg-teal-400 disabled:opacity-50 disabled:cursor-not-allowed text-zinc-950 px-7 py-2.5 rounded-full text-sm font-bold shadow-lg shadow-teal-500/20 transition-all"
                 onClick={saveAlbum}
               >
                 <span className="material-symbols-outlined text-[19px]">save</span>

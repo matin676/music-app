@@ -1,31 +1,35 @@
 import { Suspense } from "react";
 import { Route, Routes, Navigate } from "react-router-dom";
-import { AnimatePresence, MotionConfig } from "framer-motion";
+import { AnimatePresence, LayoutGroup, MotionConfig } from "framer-motion";
 
 import { Pages } from "@/app/routes";
 import { ShellLayout, Loader, ErrorBoundary } from "@/modules/shared";
 import { ProtectedRoute, useAuth } from "@/modules/auth";
 import { AudioController } from "@/modules/playback";
 
-function App() {
-  // Runs non-blocking background Firebase session verification
+function AuthSessionSync() {
   useAuth();
+  return null;
+}
 
+function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <AnimatePresence mode="wait">
-        <div className="app-container">
+      <LayoutGroup>
+        <div className="app-container bg-black min-h-screen">
+          <AuthSessionSync />
           <AudioController />
 
           <ErrorBoundary message="Something went wrong loading this page.">
             <Suspense
               fallback={
-                <div className="h-screen w-full flex items-center justify-center bg-[#09090d]">
+                <div className="h-screen w-full flex items-center justify-center bg-black">
                   <Loader />
                 </div>
               }
             >
-              <Routes>
+              <AnimatePresence mode="wait">
+                <Routes>
                 <Route path="/welcome" element={<Pages.WelcomeScreen />} />
                 <Route path="/player" element={<Pages.ExpandedPlayer />} />
 
@@ -136,10 +140,11 @@ function App() {
 
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
+              </AnimatePresence>
             </Suspense>
           </ErrorBoundary>
         </div>
-      </AnimatePresence>
+      </LayoutGroup>
     </MotionConfig>
   );
 }

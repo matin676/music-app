@@ -6,6 +6,7 @@ import usePlayerStore from "@/stores/usePlayerStore";
 import { getOptimizedImageUrl } from "@/utils/cloudinary";
 import { displayArtist, getSongArtists } from "@/utils/displayUtils";
 import { SongCard, ArtistLinks } from "@/modules/catalog";
+import { SongCardSkeleton } from "@/modules/shared/Skeleton";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -90,10 +91,10 @@ const SearchResults = ({ query }) => {
   if (isLoading) {
     return (
       <div className="flex flex-col gap-10 pb-12">
-        <div className="h-28 rounded-2xl bg-white/5 animate-pulse max-w-2xl" />
+        <div className="h-32 rounded-[26px] bg-surface-low border border-white/6 animate-pulse max-w-2xl" />
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {Array.from({ length: 10 }).map((_, i) => (
-            <div key={i} className="aspect-square rounded-xl bg-white/5 animate-pulse" />
+          {Array.from({ length: 12 }).map((_, i) => (
+            <SongCardSkeleton key={i} />
           ))}
         </div>
       </div>
@@ -150,7 +151,7 @@ const SearchResults = ({ query }) => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={handlePlayAll}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-[#09090d] font-bold text-sm transition-colors shadow-lg shadow-amber-500/20"
+          className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-teal-500 hover:bg-teal-400 text-black font-bold text-sm transition-colors shadow-[0_6px_24px_rgba(20,184,166,0.3)] cursor-pointer"
         >
           <span className="material-symbols-outlined filled text-lg">
             play_arrow
@@ -163,22 +164,22 @@ const SearchResults = ({ query }) => {
         <section>
           <h2 className="text-white text-xl font-bold mb-4">Top Result</h2>
           <motion.div
-            className="flex items-center gap-5 p-5 bg-white/5 border border-white/8 rounded-2xl hover:bg-white/8 transition-colors cursor-pointer group max-w-2xl"
+            className="flex items-center gap-5 p-5 bg-surface-low hover:bg-surface-card border border-white/9 hover:border-teal-500/35 rounded-[26px] transition-colors cursor-pointer group max-w-2xl"
             variants={itemVariants}
-            whileHover={{ scale: 1.01 }}
+            whileHover={{ y: -2 }}
             onClick={() => play(songs[0], songs, 0)}
           >
             <img
               src={getOptimizedImageUrl(songs[0].imageURL, { width: 260 })}
               alt={`${songs[0].name} by ${displayArtist(songs[0])} cover`}
-              className="w-20 h-20 md:w-28 md:h-28 rounded-xl object-cover shadow-lg shrink-0"
+              className="w-20 h-20 md:w-28 md:h-28 rounded-[18px] object-cover shadow-lg shrink-0"
             />
             <div className="flex flex-col gap-1.5 min-w-0 flex-1">
-              <h3 className="text-xl md:text-2xl font-bold text-white truncate group-hover:text-amber-400 transition-colors">
+              <h3 className="text-xl md:text-2xl font-bold text-white truncate group-hover:text-teal-400 transition-colors">
                 {songs[0].name}
               </h3>
               <p className="text-zinc-300 font-medium flex items-center gap-2 text-sm flex-wrap">
-                <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded-full text-zinc-200 uppercase tracking-wider font-bold">
+                <span className="text-[10px] bg-surface-card border border-white/10 px-2.5 py-0.5 rounded-full text-zinc-200 uppercase tracking-wider font-bold">
                   Song
                 </span>
                 <span className="text-zinc-600">•</span>
@@ -193,8 +194,8 @@ const SearchResults = ({ query }) => {
                 )}
               </p>
             </div>
-            <div className="w-12 h-12 rounded-full bg-amber-500 flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-all shrink-0">
-              <span className="material-symbols-outlined filled text-[#09090d] text-2xl ml-0.5">
+            <div className="w-12 h-12 rounded-full bg-teal-500 flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-all shrink-0">
+              <span className="material-symbols-outlined filled text-black text-2xl ml-0.5">
                 play_arrow
               </span>
             </div>
@@ -227,14 +228,14 @@ const SearchResults = ({ query }) => {
             {artists.map((artist) => (
               <motion.div
                 key={artist.name}
-                className="flex flex-col items-center gap-3 p-3 rounded-2xl hover:bg-white/5 transition-colors cursor-pointer group"
+                className="flex flex-col items-center gap-3 p-3.5 rounded-[24px] hover:bg-surface-card border border-transparent hover:border-white/8 transition-colors cursor-pointer group"
                 variants={itemVariants}
-                whileHover={{ scale: 1.03 }}
+                whileHover={{ y: -3 }}
                 onClick={() => {
                   if (artist._id) navigate(`/artist/${artist._id}`);
                 }}
               >
-                <div className="w-20 h-20 md:w-28 md:h-28 rounded-full bg-white/5 flex items-center justify-center shadow-lg overflow-hidden border border-white/8">
+                <div className="w-20 h-20 md:w-28 md:h-28 rounded-full bg-surface-low flex items-center justify-center shadow-lg overflow-hidden border border-white/10">
                   {artist.imageURL ? (
                     <img
                       src={getOptimizedImageUrl(artist.imageURL, { width: 240 })}
@@ -249,11 +250,11 @@ const SearchResults = ({ query }) => {
                   )}
                 </div>
                 <div className="flex items-center justify-center gap-1 w-full">
-                  <span className="text-white text-sm font-bold truncate group-hover:text-amber-400 transition-colors">
+                  <span className="text-white text-sm font-bold truncate group-hover:text-teal-400 transition-colors">
                     {artist.name}
                   </span>
                   {artist.verified && (
-                    <span className="material-symbols-outlined filled text-amber-400 shrink-0 text-[15px]">
+                    <span className="material-symbols-outlined filled text-teal-400 shrink-0 text-[15px]">
                       verified
                     </span>
                   )}
@@ -271,16 +272,16 @@ const SearchResults = ({ query }) => {
             {albums.map((album) => (
               <motion.div
                 key={album._id || album.name}
-                className="flex flex-col gap-3 p-3 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group"
+                className="flex flex-col gap-3 p-3 rounded-[24px] bg-surface-low hover:bg-surface-card border border-white/6 hover:border-white/[0.14] transition-colors cursor-pointer group"
                 variants={itemVariants}
-                whileHover={{ scale: 1.03 }}
+                whileHover={{ y: -3 }}
                 onClick={() =>
                   navigate(
                     `/album/${album._id || encodeURIComponent(album.name)}`,
                   )
                 }
               >
-                <div className="w-full aspect-square rounded-lg overflow-hidden bg-linear-to-br from-[#16161f] to-[#0f0f15] flex items-center justify-center shadow-lg border border-white/5">
+                <div className="w-full aspect-square rounded-[18px] overflow-hidden bg-surface-card flex items-center justify-center shadow-lg border border-white/6">
                   {album.imageURL ? (
                     <img
                       src={getOptimizedImageUrl(album.imageURL, { width: 320 })}
@@ -294,7 +295,7 @@ const SearchResults = ({ query }) => {
                     </span>
                   )}
                 </div>
-                <span className="text-white text-sm font-medium truncate group-hover:text-amber-400 transition-colors">
+                <span className="text-white text-sm font-medium truncate group-hover:text-teal-400 transition-colors">
                   {album.name}
                 </span>
               </motion.div>

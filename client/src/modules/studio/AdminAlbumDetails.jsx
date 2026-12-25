@@ -7,12 +7,15 @@ import { useSongs } from "@/hooks/queries";
 import { useSongDurations } from "@/hooks/useSongDurations";
 import usePlayerStore from "@/stores/usePlayerStore";
 import TrackRow from "@/modules/catalog/TrackRow";
+import TrackListHeader from "@/modules/catalog/TrackListHeader";
 import EditAlbum from "./EditAlbum";
 import ConfirmModal from "@/modules/shared/ConfirmModal";
 import {
   HeroSkeleton,
   SongRowSkeleton,
 } from "@/modules/shared/Skeleton";
+
+const EMPTY_LIST = [];
 
 const AdminAlbumDetails = () => {
   const { id } = useParams();
@@ -24,7 +27,7 @@ const AdminAlbumDetails = () => {
   const [showEditModal, setShowEditModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const songParams = useMemo(() => ({ limit: 200 }), []);
-  const { data: allSongs = [], isLoading: songsLoading } = useSongs(songParams);
+  const { data: allSongs = EMPTY_LIST, isLoading: songsLoading } = useSongs(songParams);
 
   const albumSongs = useMemo(() => {
     if (!album || !allSongs) return [];
@@ -56,7 +59,7 @@ const AdminAlbumDetails = () => {
 
   if (albumLoading || songsLoading) {
     return (
-      <div className="p-4 sm:p-8 space-y-8 bg-[#09090d] min-h-screen text-white">
+      <div className="p-4 sm:p-8 space-y-8 bg-black min-h-screen text-white">
         <HeroSkeleton />
         <div className="space-y-3">
           {[...Array(6)].map((_, i) => (
@@ -77,7 +80,7 @@ const AdminAlbumDetails = () => {
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="mt-4 px-5 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-amber-400 text-sm font-semibold transition-colors"
+          className="mt-4 px-5 py-2 rounded-full bg-white/6 hover:bg-white/12 text-teal-400 text-sm font-semibold transition-colors"
         >
           Go Back
         </button>
@@ -89,14 +92,14 @@ const AdminAlbumDetails = () => {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="flex flex-col min-h-screen bg-[#09090d] text-white"
+      className="flex flex-col min-h-screen bg-black text-white"
     >
       {/* Header / Breadcrumbs */}
       <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 mb-6">
         <button
           type="button"
           onClick={() => navigate("/admin/albums")}
-          className="hover:text-amber-400 transition-colors"
+          className="hover:text-teal-400 transition-colors"
         >
           Albums
         </button>
@@ -108,7 +111,7 @@ const AdminAlbumDetails = () => {
         <motion.div
           initial={{ scale: 0.94, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          className="w-48 md:w-60 aspect-square rounded-2xl overflow-hidden shadow-2xl shadow-black/60 border border-white/[0.08] shrink-0 bg-[#13131b]"
+          className="w-48 md:w-60 aspect-square rounded-2xl overflow-hidden shadow-2xl shadow-black/60 border border-white/8 shrink-0 bg-surface-low"
         >
           <img
             src={album.imageURL || "/logo512.png"}
@@ -118,14 +121,14 @@ const AdminAlbumDetails = () => {
         </motion.div>
 
         <div className="flex flex-col justify-end gap-2.5 min-w-0">
-          <span className="text-amber-400 font-bold uppercase tracking-widest text-[11px] font-mono">
+          <span className="text-teal-400 font-bold uppercase tracking-widest text-[11px] font-mono">
             Album Profile
           </span>
           <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white truncate">
             {album.name}
           </h1>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm text-zinc-400 font-medium">
-            <span className="text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
+            <span className="text-teal-300 bg-teal-500/15 border border-teal-500/30 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
               Studio Release
             </span>
             <div className="flex items-center gap-1 text-zinc-200">
@@ -158,13 +161,13 @@ const AdminAlbumDetails = () => {
       </div>
 
       {/* Actions Bar */}
-      <div className="flex items-center gap-3 py-5 border-t border-white/[0.06] mb-2">
+      <div className="flex items-center gap-3 py-5 border-t border-white/6 mb-2">
         <button
           type="button"
           aria-label="Play album"
           onClick={() => play(albumSongs[0], albumSongs, 0)}
           disabled={albumSongs.length === 0}
-          className="h-11 px-6 rounded-full bg-amber-500 hover:bg-amber-400 flex items-center justify-center gap-2 text-zinc-950 font-bold text-sm shadow-lg shadow-amber-500/20 hover:scale-[1.02] transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+          className="h-11 px-6 rounded-full bg-teal-500 hover:bg-teal-400 flex items-center justify-center gap-2 text-zinc-950 font-bold text-sm shadow-lg shadow-teal-500/20 hover:scale-[1.02] transition-all disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <span className="material-symbols-outlined text-xl filled">
             play_arrow
@@ -175,7 +178,7 @@ const AdminAlbumDetails = () => {
           type="button"
           aria-label="Edit album"
           onClick={() => setShowEditModal(true)}
-          className="flex items-center justify-center w-10 h-10 rounded-full bg-white/[0.05] border border-white/[0.08] text-zinc-300 hover:text-amber-400 hover:border-amber-500/40 transition-all"
+          className="flex items-center justify-center w-10 h-10 rounded-full bg-white/5 border border-white/8 text-zinc-300 hover:text-teal-400 hover:border-teal-500/40 transition-all"
         >
           <span className="material-symbols-outlined text-[19px]">edit</span>
         </button>
@@ -183,22 +186,17 @@ const AdminAlbumDetails = () => {
           type="button"
           aria-label="Delete album"
           onClick={() => setShowDeleteModal(true)}
-          className="flex items-center justify-center w-10 h-10 rounded-full bg-white/[0.05] border border-white/[0.08] text-zinc-300 hover:text-red-400 hover:bg-red-500/15 hover:border-red-500/30 transition-all"
+          className="flex items-center justify-center w-10 h-10 rounded-full bg-white/5 border border-white/8 text-zinc-300 hover:text-red-400 hover:bg-red-500/15 hover:border-red-500/30 transition-all"
         >
           <span className="material-symbols-outlined text-[19px]">delete</span>
         </button>
       </div>
 
       {/* Tracks List */}
-      <div className="flex flex-col gap-1">
-        <div className="grid grid-cols-[auto_1fr_auto] md:grid-cols-[auto_1fr_1fr_auto] gap-4 px-4 py-2.5 text-[11px] uppercase font-bold text-zinc-500 border-b border-white/[0.06] tracking-wider">
-          <span className="w-8 text-center">#</span>
-          <span>Title</span>
-          <span className="hidden md:block">Moods</span>
-          <span className="text-right">Dur</span>
-        </div>
+      <div className="flex flex-col gap-1 track-list-scope">
+        <TrackListHeader durationLabel="Dur" />
 
-        <div className="mt-2">
+        <div className="mt-1">
           {albumSongsWithDuration.map((song, index) => (
             <TrackRow
               key={song._id}

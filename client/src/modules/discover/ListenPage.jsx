@@ -20,7 +20,11 @@ import {
   SongRowSkeleton,
 } from "@/modules/shared";
 import { SongCard, ArtistLinks } from "@/modules/catalog";
-import { MOODS } from "@/constants/musicData";
+import { useArtworkAmbience } from "@/utils/artworkAmbience";
+import { EXPRESSIVE_SPRING, TAP_SPRING } from "@/utils/motion";
+import { MOODS, GENRES } from "@/constants/musicData";
+import { getSongGenres } from "@/utils/displayUtils";
+import { formatGenreLabel, formatDuration } from "@/utils/catalogValidation";
 import RecentlyPlayed from "./RecentlyPlayed";
 import ForYouSection from "./ForYouSection";
 
@@ -52,6 +56,7 @@ const ListenPage = () => {
     [feed?.publicPlaylists],
   );
   const featuredSong = feed?.featured || trending[0] || newReleases[0] || null;
+  const { glowRgba } = useArtworkAmbience(featuredSong?.imageURL);
 
   const quickDeckSongs = useMemo(() => trending.slice(0, 4), [trending]);
 
@@ -76,35 +81,103 @@ const ListenPage = () => {
         ) : (
           <section
             aria-label="Featured studio stage"
-            className="relative rounded-3xl overflow-hidden border border-white/[0.08] bg-[#13131b] p-5 sm:p-7 md:p-8 shadow-2xl"
+            style={{
+              backgroundImage: `radial-gradient(circle at 82% 20%, ${glowRgba(0.22)} 0%, ${glowRgba(0.06)} 44%, rgba(9,9,11, 0.98) 80%)`,
+            }}
+            className="relative rounded-[28px] overflow-hidden border border-white/9 bg-surface-low p-5 sm:p-7 md:p-8 shadow-[0_24px_70px_rgba(0,0,0,0.85)]"
           >
-            <div className="absolute -top-28 -right-16 w-80 h-80 rounded-full bg-amber-500/12 blur-[110px] pointer-events-none" />
-            <div className="absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-emerald-500/8 blur-[110px] pointer-events-none" />
+            <div className="studio-grain absolute inset-0 opacity-60 pointer-events-none" />
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
               {/* Left Stage Narrative */}
               <div className="lg:col-span-7 space-y-4">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/12 border border-amber-500/25 text-amber-300 text-[11px] font-bold uppercase tracking-widest">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/25 text-teal-300 text-[11px] font-bold uppercase tracking-widest">
+                    <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
                     {getGreeting()}
                   </span>
-                  <span className="text-xs font-mono text-zinc-500">
-                    {trending.length} active chart tracks
+                  <span className="text-xs font-mono tabular-nums text-zinc-400">
+                    {trending.length} active chart tracks · {albums.length} albums
                   </span>
                 </div>
 
-                <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.06] tracking-tight">
-                  Ready to spin,{" "}
-                  <span className="text-amber-400">
-                    {user?.name?.split(" ")[0] || "Listener"}
-                  </span>
-                </h1>
+                {featuredSong ? (
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => play(featuredSong, trending, 0)}
+                      className="group relative w-24 h-24 sm:w-28 sm:h-28 rounded-[20px] overflow-hidden border border-white/12 bg-surface-card shrink-0 cursor-pointer shadow-lg"
+                      aria-label={`Play featured track ${featuredSong.name}`}
+                    >
+                      <ProgressiveImage
+                        src={featuredSong.imageURL}
+                        width={280}
+                        priority
+                        alt={`${featuredSong.name} artwork`}
+                        wrapperClassName="w-full h-full"
+                        className="group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <span className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span className="w-10 h-10 rounded-full bg-teal-400 text-black flex items-center justify-center shadow-lg">
+                          <span className="material-symbols-outlined filled text-xl">
+                            play_arrow
+                          </span>
+                        </span>
+                      </span>
+                    </button>
 
-                <p className="text-zinc-400 text-sm sm:text-base max-w-xl leading-relaxed">
-                  Uninterrupted studio playback with instant queue control,
-                  multi-artist catalogs, and personalized rotation.
-                </p>
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <p className="text-[11px] font-mono uppercase tracking-widest text-teal-400 font-semibold">
+                        Featured Spotlight ·{" "}
+                        {user?.name?.split(" ")[0] || "Listener"}
+                      </p>
+                      <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-[1.08] tracking-tight truncate">
+                        {featuredSong.name}
+                      </h1>
+                      <div className="text-sm text-zinc-300 truncate">
+                        <ArtistLinks song={featuredSong} />
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs font-mono tabular-nums text-zinc-400">
+                        <span>
+                          {(featuredSong.playCount || 0).toLocaleString()} plays
+                        </span>
+                        {featuredSong.duration > 0 && (
+                          <>
+                            <span className="text-zinc-600">·</span>
+                            <span>{formatDuration(featuredSong.duration)}</span>
+                          </>
+                        )}
+                        {getSongGenres(featuredSong)
+                          .slice(0, 2)
+                          .map((g) => (
+                            <button
+                              key={g}
+                              type="button"
+                              onClick={() =>
+                                navigate(`/browse?genre=${encodeURIComponent(g)}`)
+                              }
+                              className="px-2.5 py-0.5 rounded-full bg-white/6 hover:bg-teal-500/20 border border-white/8 text-[11px] font-sans font-semibold text-zinc-200 hover:text-teal-300 transition-colors cursor-pointer"
+                            >
+                              {formatGenreLabel(g)}
+                            </button>
+                          ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.06] tracking-tight">
+                      Studio Listening,{" "}
+                      <span className="text-teal-400">
+                        {user?.name?.split(" ")[0] || "Ready"}
+                      </span>
+                    </h1>
+                    <p className="text-zinc-400 text-sm sm:text-base max-w-xl leading-relaxed">
+                      Uninterrupted studio playback with instant queue control,
+                      multi-artist catalogs, and personalized rotation.
+                    </p>
+                  </>
+                )}
 
                 <div className="flex flex-wrap items-center gap-2.5 pt-1">
                   {featuredSong && (
@@ -142,32 +215,46 @@ const ListenPage = () => {
                   </GlassButton>
                 </div>
 
-                {/* Mood Frequency Strip */}
+                {/* Genre & Mood Filter Rail */}
                 <div className="flex items-center gap-2 pt-2 overflow-x-auto scrollbar-hide">
                   <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 shrink-0 mr-1">
-                    Tune Vibe:
+                    Vibe:
                   </span>
-                  {MOODS.slice(0, 6).map((mood) => (
-                    <button
+                  {MOODS.slice(0, 5).map((mood) => (
+                    <motion.button
+                      whileTap={{ scale: 0.95 }}
+                      transition={TAP_SPRING}
                       key={mood.id}
                       type="button"
                       onClick={() => navigate(`/browse?mood=${mood.id}`)}
-                      className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-amber-500/15 border border-white/[0.07] hover:border-amber-500/35 text-xs font-medium text-zinc-300 hover:text-amber-300 transition-colors cursor-pointer"
+                      className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-card hover:bg-teal-500/15 border border-white/8 hover:border-teal-500/40 text-xs font-semibold text-zinc-300 hover:text-teal-300 transition-colors cursor-pointer"
                     >
-                      <span className="material-symbols-outlined text-[14px] text-amber-400">
+                      <span className="material-symbols-outlined text-[14px] text-teal-400">
                         {mood.icon}
                       </span>
                       {mood.name}
-                    </button>
+                    </motion.button>
+                  ))}
+                  {GENRES.slice(0, 4).map((genre) => (
+                    <motion.button
+                      whileTap={{ scale: 0.95 }}
+                      transition={TAP_SPRING}
+                      key={genre.id}
+                      type="button"
+                      onClick={() => navigate(`/browse?genre=${genre.id}`)}
+                      className="shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-white/4 hover:bg-white/10 border border-white/8 text-xs font-medium text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                    >
+                      {genre.name}
+                    </motion.button>
                   ))}
                 </div>
               </div>
 
               {/* Right Quick-Play Numbered Stage Deck */}
               {quickDeckSongs.length > 0 && (
-                <div className="lg:col-span-5 rounded-2xl bg-[#0b0b11]/85 border border-white/[0.07] p-3.5 space-y-1.5 backdrop-blur-md">
-                  <div className="flex items-center justify-between px-2 pb-1.5 border-b border-white/[0.06]">
-                    <span className="text-[10.5px] font-bold uppercase tracking-widest text-amber-400">
+                <div className="lg:col-span-5 rounded-[22px] bg-black/80 border border-white/8 p-3.5 space-y-1.5 backdrop-blur-xl">
+                  <div className="flex items-center justify-between px-2 pb-1.5 border-b border-white/6">
+                    <span className="text-[10.5px] font-bold uppercase tracking-widest text-teal-400">
                       Instant Stage Deck
                     </span>
                     <button
@@ -186,8 +273,8 @@ const ListenPage = () => {
                         key={song._id}
                         className={`group flex items-center gap-3 p-2 rounded-xl transition-colors ${
                           active
-                            ? "bg-amber-500/12 border border-amber-500/25"
-                            : "hover:bg-white/[0.05] border border-transparent"
+                            ? "bg-teal-500/12 border border-teal-500/25"
+                            : "hover:bg-white/5 border border-transparent"
                         }`}
                       >
                         <button
@@ -195,9 +282,9 @@ const ListenPage = () => {
                           onClick={() => play(song, trending, idx)}
                           className="flex items-center gap-3 flex-1 min-w-0 text-left cursor-pointer"
                         >
-                          <span className="w-5 text-xs font-mono font-bold text-zinc-500 group-hover:text-amber-400 text-center shrink-0">
+                          <span className="w-5 text-xs font-mono font-bold text-zinc-500 group-hover:text-teal-400 text-center shrink-0">
                             {active && isPlaying ? (
-                              <span className="material-symbols-outlined text-base text-amber-400">
+                              <span className="material-symbols-outlined text-base text-teal-400">
                                 graphic_eq
                               </span>
                             ) : (
@@ -214,7 +301,7 @@ const ListenPage = () => {
                           <div className="min-w-0 flex-1">
                             <p
                               className={`text-sm font-semibold truncate ${
-                                active ? "text-amber-300" : "text-white"
+                                active ? "text-teal-300" : "text-white"
                               }`}
                             >
                               {song.name}
@@ -256,7 +343,7 @@ const ListenPage = () => {
         <section aria-labelledby="trending-chart-heading">
           <div className="flex items-end justify-between mb-5">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-widest text-amber-400">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-teal-400">
                 Most Streamed
               </p>
               <h2
@@ -285,7 +372,7 @@ const ListenPage = () => {
               ))}
             </div>
           ) : trending.length === 0 ? (
-            <div className="rounded-2xl bg-[#14141c] border border-white/8 p-10 text-center text-zinc-400">
+            <div className="rounded-[24px] bg-surface-low border border-white/8 p-10 text-center text-zinc-400">
               No public tracks published yet.
             </div>
           ) : (
@@ -296,17 +383,18 @@ const ListenPage = () => {
                 return (
                   <motion.div
                     key={song._id}
-                    whileHover={{ x: 2 }}
-                    className={`group flex items-center gap-3 p-2.5 rounded-2xl border transition-all cursor-pointer ${
+                    whileHover={{ x: 3 }}
+                    transition={EXPRESSIVE_SPRING}
+                    className={`group flex items-center gap-3 p-2.5 rounded-2xl border transition-colors cursor-pointer ${
                       active
-                        ? "bg-amber-500/10 border-amber-500/35"
-                        : "bg-[#13131b]/80 hover:bg-[#1a1a24] border-white/[0.06] hover:border-white/14"
+                        ? "bg-teal-500/10 border-teal-500/35"
+                        : "bg-surface-low hover:bg-surface-card border-white/[0.07] hover:border-white/[0.14]"
                     }`}
                     onClick={() => play(song, trending, idx)}
                   >
                     <span className="w-7 text-xs font-mono font-bold text-zinc-500 text-center shrink-0">
                       {active && isPlaying ? (
-                        <span className="material-symbols-outlined text-lg text-amber-400">
+                        <span className="material-symbols-outlined text-lg text-teal-400">
                           equalizer
                         </span>
                       ) : (
@@ -324,7 +412,7 @@ const ListenPage = () => {
                     <div className="min-w-0 flex-1">
                       <p
                         className={`text-sm font-bold truncate ${
-                          active ? "text-amber-300" : "text-white"
+                          active ? "text-teal-300" : "text-white"
                         }`}
                       >
                         {song.name}
@@ -334,7 +422,7 @@ const ListenPage = () => {
                       </div>
                     </div>
 
-                    <span className="hidden sm:inline text-[11px] font-mono text-zinc-500 tabular-nums px-2">
+                    <span className="hidden sm:inline text-[11px] font-mono text-zinc-500 tabular-nums px-2 shrink-0 whitespace-nowrap">
                       {(song.playCount || 0).toLocaleString()}
                     </span>
 
@@ -348,7 +436,7 @@ const ListenPage = () => {
                         aria-label={liked ? `Unlike ${song.name}` : `Like ${song.name}`}
                         className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
                           liked
-                            ? "text-amber-400"
+                            ? "text-teal-400"
                             : "text-zinc-500 hover:text-white"
                         }`}
                       >
@@ -383,7 +471,7 @@ const ListenPage = () => {
           )}
         </section>
 
-        {/* Fresh Drops */}
+        {/* Fresh Drops (Horizontal Snap Carousel) */}
         {newReleases.length > 0 && (
           <section aria-labelledby="fresh-drops-heading">
             <div className="flex items-end justify-between mb-5">
@@ -393,27 +481,38 @@ const ListenPage = () => {
                 </p>
                 <h2
                   id="fresh-drops-heading"
-                  className="font-display text-2xl md:text-3xl font-extrabold text-white mt-0.5"
+                  className="font-display text-2xl md:text-3xl font-bold text-white mt-0.5"
                 >
                   Fresh Drops
                 </h2>
               </div>
+              <GlassButton
+                variant="ghost"
+                size="sm"
+                onClick={() => navigate("/browse")}
+              >
+                Explore All
+                <span className="material-symbols-outlined text-base">
+                  arrow_forward
+                </span>
+              </GlassButton>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-              {newReleases.slice(0, 6).map((song, i) => (
-                <SongCard
-                  key={song._id}
-                  data={song}
-                  index={i}
-                  onPlay={() => play(song, newReleases, i)}
-                />
+            <div className="flex gap-4 overflow-x-auto pb-3 scrollbar-hide snap-x snap-mandatory">
+              {newReleases.slice(0, 10).map((song, i) => (
+                <div key={song._id} className="w-42 sm:w-46 md:w-48 shrink-0 snap-start">
+                  <SongCard
+                    data={song}
+                    index={i}
+                    onPlay={() => play(song, newReleases, i)}
+                  />
+                </div>
               ))}
             </div>
           </section>
         )}
 
-        {/* Featured Artists */}
+        {/* Featured Artists (Snap Carousel) */}
         <section aria-labelledby="artists-heading">
           <div className="flex justify-between items-end mb-5">
             <div>
@@ -422,21 +521,21 @@ const ListenPage = () => {
               </p>
               <h2
                 id="artists-heading"
-                className="font-display text-2xl md:text-3xl font-extrabold text-white mt-0.5"
+                className="font-display text-2xl md:text-3xl font-bold text-white mt-0.5"
               >
                 Featured Artists
               </h2>
             </div>
           </div>
 
-          <div className="flex gap-5 overflow-x-auto pb-3 scrollbar-hide">
+          <div className="flex gap-5 overflow-x-auto pb-3 scrollbar-hide snap-x snap-mandatory">
             {isLoading && !feed
               ? [...Array(6)].map((_, i) => <ArtistCardSkeleton key={i} />)
-              : artists.slice(0, 10).map((artist) => (
+              : artists.slice(0, 12).map((artist) => (
                   <button
                     key={artist._id}
                     type="button"
-                    className="shrink-0 flex flex-col items-center gap-2.5 w-32 group cursor-pointer text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-2xl p-1.5"
+                    className="shrink-0 snap-start flex flex-col items-center gap-2.5 w-32 group cursor-pointer text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded-2xl p-1.5"
                     onClick={() => navigate(`/artist/${artist._id}`)}
                     aria-label={`View artist ${artist.name}`}
                   >
@@ -445,16 +544,16 @@ const ListenPage = () => {
                       width={260}
                       fallbackIcon="person"
                       alt={`${artist.name} portrait`}
-                      wrapperClassName="w-28 h-28 rounded-full border-2 border-white/10 group-hover:border-amber-400 transition-colors shadow-lg"
+                      wrapperClassName="w-28 h-28 rounded-full border-2 border-white/10 group-hover:border-teal-400 transition-colors shadow-lg"
                       className="group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="flex items-center justify-center gap-1 w-full px-1">
-                      <span className="text-sm font-semibold truncate text-zinc-100 group-hover:text-amber-300 transition-colors">
+                      <span className="text-sm font-semibold truncate text-zinc-100 group-hover:text-teal-300 transition-colors">
                         {artist.name}
                       </span>
                       {artist.verified && (
                         <span
-                          className="material-symbols-outlined filled text-amber-400 shrink-0 text-[15px]"
+                          className="material-symbols-outlined filled text-teal-400 shrink-0 text-[15px]"
                           title="Verified Artist"
                         >
                           verified
@@ -466,7 +565,7 @@ const ListenPage = () => {
           </div>
         </section>
 
-        {/* Albums */}
+        {/* Albums (Horizontal Snap Rail) */}
         <section aria-labelledby="albums-heading">
           <div className="flex justify-between items-end mb-5">
             <div>
@@ -475,29 +574,34 @@ const ListenPage = () => {
               </p>
               <h2
                 id="albums-heading"
-                className="font-display text-2xl md:text-3xl font-extrabold text-white mt-0.5"
+                className="font-display text-2xl md:text-3xl font-bold text-white mt-0.5"
               >
                 New Albums
               </h2>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          <div className="flex gap-4 overflow-x-auto pb-3 scrollbar-hide snap-x snap-mandatory">
             {isLoading && !feed
-              ? [...Array(6)].map((_, i) => <SongCardSkeleton key={i} />)
-              : albums.slice(0, 6).map((album) => (
-                  <GlassCard
-                    key={album._id}
-                    image={album.imageURL}
-                    title={album.name}
-                    subtitle={
-                      typeof album.artist === "object"
-                        ? album.artist?.name
-                        : album.artist || "Album"
-                    }
-                    onClick={() => navigate(`/album/${album._id}`)}
-                    className="group"
-                  />
+              ? [...Array(6)].map((_, i) => (
+                  <div key={i} className="w-42 sm:w-46 md:w-48 shrink-0">
+                    <SongCardSkeleton />
+                  </div>
+                ))
+              : albums.slice(0, 10).map((album) => (
+                  <div key={album._id} className="w-42 sm:w-46 md:w-48 shrink-0 snap-start">
+                    <GlassCard
+                      image={album.imageURL}
+                      title={album.name}
+                      subtitle={
+                        typeof album.artist === "object"
+                          ? album.artist?.name
+                          : album.artist || "Album"
+                      }
+                      onClick={() => navigate(`/album/${album._id}`)}
+                      className="group"
+                    />
+                  </div>
                 ))}
           </div>
         </section>
@@ -512,23 +616,24 @@ const ListenPage = () => {
                 </p>
                 <h2
                   id="playlists-heading"
-                  className="font-display text-2xl md:text-3xl font-extrabold text-white mt-0.5"
+                  className="font-display text-2xl md:text-3xl font-bold text-white mt-0.5"
                 >
                   Public Playlists
                 </h2>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-              {publicPlaylists.slice(0, 6).map((pl) => (
-                <GlassCard
-                  key={pl._id}
-                  image={pl.imageURL || "/logo512.png"}
-                  title={pl.name}
-                  subtitle={`${pl.songs?.length || 0} tracks`}
-                  onClick={() => navigate(`/playlist/${pl._id}`)}
-                  className="group"
-                />
+            <div className="flex gap-4 overflow-x-auto pb-3 scrollbar-hide snap-x snap-mandatory">
+              {publicPlaylists.slice(0, 10).map((pl) => (
+                <div key={pl._id} className="w-42 sm:w-46 md:w-48 shrink-0 snap-start">
+                  <GlassCard
+                    image={pl.imageURL || "/logo512.png"}
+                    title={pl.name}
+                    subtitle={`${pl.songs?.length || 0} tracks`}
+                    onClick={() => navigate(`/playlist/${pl._id}`)}
+                    className="group"
+                  />
+                </div>
               ))}
             </div>
           </section>

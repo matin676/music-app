@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+﻿import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 import { useArtists, useAlbums } from "@/hooks/queries";
@@ -172,10 +172,10 @@ const EditSong = ({ data, close, refreshData }) => {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 12 }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-[#12121a] w-full max-w-3xl h-[90vh] md:h-auto md:max-h-[90vh] rounded-t-3xl md:rounded-2xl flex flex-col shadow-2xl relative overflow-hidden border border-white/[0.1]"
+        className="bg-surface-low w-full max-w-3xl h-[90vh] md:h-auto md:max-h-[90vh] rounded-t-3xl md:rounded-2xl flex flex-col shadow-2xl relative overflow-hidden border border-white/10"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 md:px-6 md:py-5 border-b border-white/[0.06] shrink-0">
+        <div className="flex items-center justify-between px-5 py-4 md:px-6 md:py-5 border-b border-white/6 shrink-0">
           <div>
             <p className="font-display text-lg md:text-xl font-bold text-white">
               Edit Track
@@ -190,7 +190,7 @@ const EditSong = ({ data, close, refreshData }) => {
             type="button"
             onClick={close}
             aria-label="Close edit song modal"
-            className="w-9 h-9 rounded-full text-zinc-400 hover:text-white hover:bg-white/[0.08] flex items-center justify-center transition-colors"
+            className="w-9 h-9 rounded-full text-zinc-400 hover:text-white hover:bg-white/8 flex items-center justify-center transition-colors"
           >
             <span className="material-symbols-outlined text-xl">close</span>
           </button>
@@ -206,7 +206,7 @@ const EditSong = ({ data, close, refreshData }) => {
               type="text"
               maxLength={200}
               placeholder="Song Name"
-              className="w-full px-4 py-3 rounded-xl text-sm md:text-base font-semibold text-white outline-none border border-white/[0.08] bg-[#0d0d14] placeholder:text-zinc-500 focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-all"
+              className="w-full px-4 py-3 rounded-xl text-sm md:text-base font-semibold text-white outline-none border border-white/8 bg-surface-card placeholder:text-zinc-500 focus:border-teal-500/60 focus:ring-1 focus:ring-teal-500/30 transition-all"
               value={songName}
               onChange={(e) => setSongName(e.target.value)}
             />
@@ -232,16 +232,16 @@ const EditSong = ({ data, close, refreshData }) => {
                 value={selectedAlbumId}
                 onChange={(e) => setSelectedAlbumId(e.target.value)}
                 aria-label="Select Album"
-                className="w-full px-4 py-3 rounded-xl border border-white/[0.08] bg-[#0d0d14] text-sm text-white outline-none focus:border-amber-500/60"
+                className="w-full px-4 py-3 rounded-xl border border-white/8 bg-surface-card text-sm text-white outline-none focus:border-teal-500/60"
               >
-                <option value="" className="bg-[#12121a]">
+                <option value="" className="bg-surface-low">
                   Single / No Album
                 </option>
                 {allAlbums.map((album) => (
                   <option
                     key={album._id}
                     value={album._id}
-                    className="bg-[#12121a]"
+                    className="bg-surface-low"
                   >
                     {album.name}
                   </option>
@@ -257,23 +257,23 @@ const EditSong = ({ data, close, refreshData }) => {
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
                 aria-label="Select Language"
-                className="w-full px-4 py-3 rounded-xl border border-white/[0.08] bg-[#0d0d14] text-sm text-white outline-none focus:border-amber-500/60"
+                className="w-full px-4 py-3 rounded-xl border border-white/8 bg-surface-card text-sm text-white outline-none focus:border-teal-500/60"
               >
-                <option value="" className="bg-[#12121a]">
+                <option value="" className="bg-surface-low">
                   Select Language
                 </option>
                 {LANGUAGE_OPTIONS.map((lang) => (
                   <option
                     key={lang.value}
                     value={lang.value}
-                    className="bg-[#12121a]"
+                    className="bg-surface-low"
                   >
                     {lang.label}
                   </option>
                 ))}
                 {language &&
                   !LANGUAGE_OPTIONS.some((l) => l.value === language) && (
-                    <option value={language} className="bg-[#12121a]">
+                    <option value={language} className="bg-surface-low">
                       {language}
                     </option>
                   )}
@@ -302,8 +302,8 @@ const EditSong = ({ data, close, refreshData }) => {
                     }}
                     className={`px-3 py-1.5 rounded-full text-xs md:text-sm font-semibold transition-all flex items-center gap-1.5 border ${
                       isSelected
-                        ? "bg-amber-500 text-zinc-950 border-amber-500 shadow-sm"
-                        : "bg-[#0d0d14] text-zinc-300 border-white/[0.08] hover:border-white/25 hover:text-white"
+                        ? "bg-teal-500 text-zinc-950 border-teal-500 shadow-sm"
+                        : "bg-surface-card text-zinc-300 border-white/8 hover:border-white/25 hover:text-white"
                     }`}
                   >
                     <span className="material-symbols-outlined text-sm">
@@ -363,7 +363,7 @@ const EditSong = ({ data, close, refreshData }) => {
               <input
                 type="text"
                 placeholder="e.g. Producer Name, Mixing Engineer"
-                className="w-full px-4 py-2.5 rounded-xl border border-white/[0.08] bg-[#0d0d14] text-sm text-white placeholder:text-zinc-500 outline-none focus:border-amber-500/60 transition-all"
+                className="w-full px-4 py-2.5 rounded-xl border border-white/8 bg-surface-card text-sm text-white placeholder:text-zinc-500 outline-none focus:border-teal-500/60 transition-all"
                 value={creditsInput}
                 onChange={(e) => setCreditsInput(e.target.value)}
               />
@@ -377,7 +377,7 @@ const EditSong = ({ data, close, refreshData }) => {
                 min={0}
                 max={86400}
                 placeholder="Auto-detected"
-                className="w-full px-4 py-2.5 rounded-xl border border-white/[0.08] bg-[#0d0d14] text-sm font-mono text-white placeholder:text-zinc-500 outline-none focus:border-amber-500/60 transition-all"
+                className="w-full px-4 py-2.5 rounded-xl border border-white/8 bg-surface-card text-sm font-mono text-white placeholder:text-zinc-500 outline-none focus:border-teal-500/60 transition-all"
                 value={duration ?? ""}
                 onChange={(e) =>
                   setDuration(e.target.value === "" ? null : Number(e.target.value))
@@ -395,7 +395,7 @@ const EditSong = ({ data, close, refreshData }) => {
               rows={3}
               maxLength={20000}
               placeholder="Optional song lyrics..."
-              className="w-full px-4 py-3 rounded-xl border border-white/[0.08] bg-[#0d0d14] text-sm text-white placeholder:text-zinc-500 outline-none focus:border-amber-500/60 transition-all resize-y"
+              className="w-full px-4 py-3 rounded-xl border border-white/8 bg-surface-card text-sm text-white placeholder:text-zinc-500 outline-none focus:border-teal-500/60 transition-all resize-y"
               value={lyrics}
               onChange={(e) => setLyrics(e.target.value)}
             />
@@ -403,13 +403,13 @@ const EditSong = ({ data, close, refreshData }) => {
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-4 md:px-6 border-t border-white/[0.06] bg-[#0d0d14]/80 shrink-0 flex items-center justify-between gap-4">
+        <div className="px-5 py-4 md:px-6 border-t border-white/6 bg-surface-card/80 shrink-0 flex items-center justify-between gap-4">
           <label className="flex items-center gap-2.5 cursor-pointer">
             <input
               type="checkbox"
               checked={isPublic}
               onChange={() => setIsPublic(!isPublic)}
-              className="w-4 h-4 cursor-pointer accent-amber-500 rounded"
+              className="w-4 h-4 cursor-pointer accent-teal-500 rounded"
             />
             <span className="text-sm font-semibold text-zinc-200">
               Public visibility
@@ -421,7 +421,7 @@ const EditSong = ({ data, close, refreshData }) => {
               type="button"
               onClick={close}
               disabled={isSaving}
-              className="px-5 py-2 rounded-full text-sm font-semibold text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors"
+              className="px-5 py-2 rounded-full text-sm font-semibold text-zinc-400 hover:text-white hover:bg-white/6 transition-colors"
             >
               Cancel
             </button>
@@ -429,7 +429,7 @@ const EditSong = ({ data, close, refreshData }) => {
               type="button"
               whileTap={{ scale: 0.97 }}
               disabled={isSaving}
-              className="px-6 py-2 rounded-full text-zinc-950 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-amber-500/20 text-sm font-bold transition-all"
+              className="px-6 py-2 rounded-full text-zinc-950 bg-teal-500 hover:bg-teal-400 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-teal-500/20 text-sm font-bold transition-all"
               onClick={updateSongData}
             >
               {isSaving ? "Updating..." : "Save Changes"}
