@@ -1,4 +1,4 @@
-# Apna Player — Full-Stack MERN Music Streaming App
+# Apna Player - Full-Stack MERN Music Streaming App
 
 A full-stack MERN music streaming platform built with a **Pure Dark AMOLED & Material 3 Expressive (Signal Teal)** design system, persistent cross-route audio playback, **Firebase Google OAuth**, **Cloudinary** adaptive media delivery, multi-artist & multi-genre catalog support, and production deployment configurations for **Netlify** (`./client`) and **Render** (`./server`).
 
@@ -66,10 +66,10 @@ npm run dev
 
 Available backend scripts:
 
-- `npm start` — Run production server (`0.0.0.0:$PORT`, health check at `/api/health`, graceful `SIGTERM`/`SIGINT` shutdown)
-- `npm run check` — Syntax-check `app.js`
-- `npm run verify:security` — Run AES-256-GCM, NoSQL sanitization, HMAC signing/replay, and SSRF checks
-- `npm run audit:ci` — Check production dependencies for high/critical vulnerabilities
+- `npm start` - Run production server (`0.0.0.0:$PORT`, health check at `/api/health`, graceful `SIGTERM`/`SIGINT` shutdown)
+- `npm run check` - Syntax-check `app.js`
+- `npm run verify:security` - Run AES-256-GCM, NoSQL sanitization, HMAC signing/replay, and SSRF checks
+- `npm run audit:ci` - Check production dependencies for high/critical vulnerabilities
 
 ### 3. Client (`./client`)
 
@@ -83,9 +83,9 @@ npm start
 
 Available frontend scripts:
 
-- `npm run build` — Build production bundle to `client/dist`
-- `npm run preview` — Preview production build locally
-- `npm run audit:ci` — Check production dependencies for high/critical vulnerabilities
+- `npm run build` - Build production bundle to `client/dist`
+- `npm run preview` - Preview production build locally
+- `npm run audit:ci` - Check production dependencies for high/critical vulnerabilities
 
 ## Environment Variables
 
